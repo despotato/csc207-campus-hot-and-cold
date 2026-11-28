@@ -609,6 +609,17 @@ public final class Expedition {
         return new ZoneClue(map, zone, target.buildingId()).text();
     }
 
+    /**
+     * The zone clue (photographed building, written clue) for any zone and target on the map, e.g. a practice round the
+     * page runs itself. Same rules as a real round's {@link #clueBuilding()} and {@link #clueText()}.
+     */
+    public record ClueFor(Optional<Integer> building, Optional<String> text) { }
+
+    public static ClueFor clueFor(CampusMap map, Zone zone, int targetBuilding) {
+        ZoneClue clue = new ZoneClue(map, zone, targetBuilding);
+        return new ClueFor(clue.building(), clue.text());
+    }
+
     /** The badges this round has earned so far, in {@link Achievement} order. */
     public List<Achievement> achievements() {
         Score score = score();

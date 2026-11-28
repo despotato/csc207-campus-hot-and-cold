@@ -12,7 +12,17 @@ import java.util.Map;
 
 /** Turns explore responses into view models; holds the latest one for the controller's caller. */
 public final class ExplorePresenter implements ExploreOutputBoundary {
+    private final CluePhotoViews cluePhotos;
     private ExploreViewModel viewModel = new ExploreViewModel(400, Map.of("error", "No action yet."));
+
+    public ExplorePresenter() {
+        this(CluePhotoViews.NONE);
+    }
+
+    /** {@code cluePhotos}: how clue photos are shown to the page (which never learns the photographed building). */
+    public ExplorePresenter(CluePhotoViews cluePhotos) {
+        this.cluePhotos = java.util.Objects.requireNonNull(cluePhotos);
+    }
 
     public ExploreViewModel viewModel() {
         return viewModel;
@@ -34,7 +44,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
                 body.put("checksRemaining", started.checksRemaining());
                 body.put("guessLimit", started.guessLimit());
                 body.put("difficulty", started.difficulty());
-                putClue(body, started.clueBuilding(), started.clueText());
+                putClue(body, started.campusId(), started.clueBuilding(), started.clueText());
                 body.put("message", "Find the zone. Check inside it to know you're there. "
                         + started.checksRemaining() + " checks.");
             }
@@ -74,6 +84,10 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
                 }
             }
             case ExploreResponse.Resumed resumed -> resumed(resumed, body);
+            case ExploreResponse.PracticeClue clue -> {
+                body.put("type", "practiceClue");
+                putClue(body, clue.campusId(), clue.clueBuilding(), clue.clueText());
+            }
             case ExploreResponse.Traffic traffic -> {
                 body.put("type", "traffic");
                 body.put("campusId", traffic.campusId());
@@ -171,16 +185,16 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         }
     }
 
-    private static void putClue(Map<String, Object> body, Integer clueBuilding, String clueText) {
+    private void putClue(Map<String, Object> body, String campusId, Integer clueBuilding, String clueText) {
         if (clueBuilding != null) {
-            body.put("clueBuilding", clueBuilding);
+            cluePhotos.view(campusId, clueBuilding).ifPresent(view -> body.put("cluePhoto", view));
         }
         if (clueText != null) {
             body.put("clueText", clueText);
         }
     }
 
-    private static void resumed(ExploreResponse.Resumed r, Map<String, Object> body) {
+    private void resumed(ExploreResponse.Resumed r, Map<String, Object> body) {
         body.put("type", "resumed");
         body.put("roundId", r.roundId().toString());
         body.put("campusId", r.campusId());
@@ -188,7 +202,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         body.put("mode", "daily");
         body.put("date", r.date());
         body.put("stage", r.stage());
-        putClue(body, r.clueBuilding(), r.clueText());
+        putClue(body, r.campusId(), r.clueBuilding(), r.clueText());
         body.put("point", point(r.position()));
         body.put("metresWalked", round(r.metresWalked()));
         body.put("elapsedSeconds", r.elapsedSeconds());

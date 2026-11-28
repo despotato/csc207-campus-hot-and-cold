@@ -25,10 +25,6 @@ public final class ExploreWebServer implements AutoCloseable {
     static final String PAGE = "/campus/explore/index.html";
     private static final int MAX_BODY = 16 * 1024;
     private static final String JSON_TYPE = "application/json; charset=utf-8";
-    /** Start-of-round clue photos stored with the packs: /packs/clues/<campus>/<building>.jpg, nothing else. */
-    private static final java.util.regex.Pattern CLUE_PHOTO =
-            java.util.regex.Pattern.compile("/packs/clues/[a-z0-9-]{1,40}/\\d{1,12}\\.jpg");
-
     /** Sound effects shipped with the page: /sounds/<slot>.mp3 (docs/SOUND_EFFECTS.md), nothing else. */
     private static final java.util.regex.Pattern SOUND =
             java.util.regex.Pattern.compile("/sounds/[a-z0-9-]{1,40}\\.mp3");
@@ -127,19 +123,14 @@ public final class ExploreWebServer implements AutoCloseable {
         }
     }
 
-    /** The pack index, a listed pack, or a stored clue photo; anything else under /packs/ is not found. */
+    /**
+     * The pack index or a listed pack; anything else under /packs/ is not found. Stored clue photos are not served by
+     * building: a round's photo arrives inlined in its start response, so the page can't tell which building it shows.
+     */
     private void packFile(HttpExchange exchange, String path) throws IOException {
         if ("/packs/index.json".equals(path)) {
             sendEncoded(exchange, JSON_TYPE, Encoded.of(packs.rawIndex().getBytes(StandardCharsets.UTF_8)), true);
             return;
-        }
-        if (CLUE_PHOTO.matcher(path).matches()) {
-            try (InputStream photo = ExploreWebServer.class.getResourceAsStream("/campus" + path)) {
-                if (photo != null) {
-                    send(exchange, 200, "image/jpeg", photo.readAllBytes());
-                    return;
-                }
-            }
         }
         String file = path.substring("/packs/".length());
         var pack = packs.rawPack(file);

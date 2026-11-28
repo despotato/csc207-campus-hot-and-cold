@@ -7,6 +7,7 @@ import campus.application.explore.ResumeDailyInputBoundary;
 import campus.application.explore.ChooseHintInputBoundary;
 import campus.application.explore.GuessBuildingInputBoundary;
 import campus.application.explore.MoveInputBoundary;
+import campus.application.explore.PracticeClueInputBoundary;
 import campus.application.explore.ReviewExploreHistoryInputBoundary;
 import campus.application.explore.StartExpeditionInputBoundary;
 import campus.application.explore.StartRequest;
@@ -40,6 +41,7 @@ public final class ExploreController {
     private CampusTrafficInputBoundary traffic;
     private ResumeDailyInputBoundary resumeDaily;
     private ReviewExploreHistoryInputBoundary history;
+    private PracticeClueInputBoundary practiceClue;
 
     public ExploreController(StartExpeditionInputBoundary start, MoveInputBoundary move, TravelInputBoundary travel,
                              CheckTemperatureInputBoundary check, ChooseHintInputBoundary hint,
@@ -75,6 +77,13 @@ public final class ExploreController {
                 }
                 case "history" -> requireHistory().history(campus(fields));
                 case "recap" -> requireHistory().recap(round(fields));
+                case "practiceClue" -> {
+                    if (practiceClue == null) {
+                        throw new IllegalArgumentException("Practice clues aren't available here.");
+                    }
+                    practiceClue.clue(campus(fields), path(List.of(fields.get("zone"))).getFirst(),
+                            integer(fields, "target"));
+                }
                 default -> {
                     return new ExploreViewModel(404, Map.of("type", "error", "error", "Unknown action."));
                 }
@@ -95,6 +104,12 @@ public final class ExploreController {
     /** Adds the campus traffic action: other players' paths, drawn as walking students (optional). */
     public ExploreController withTraffic(CampusTrafficInputBoundary campusTraffic) {
         this.traffic = Objects.requireNonNull(campusTraffic);
+        return this;
+    }
+
+    /** Adds the practice clue action: the clue for a practice round the page runs itself (optional). */
+    public ExploreController withPracticeClues(PracticeClueInputBoundary clues) {
+        this.practiceClue = Objects.requireNonNull(clues);
         return this;
     }
 

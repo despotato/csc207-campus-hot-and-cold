@@ -450,6 +450,9 @@ class ExpeditionTest {
         assertTrue(clue == 2 || clue == 3, "photographed, in the zone and not a landmark: " + clue);
         Expedition again = new Expedition(map, map.landmarks().getFirst(), new Zone(at(1000, 75), 90), START, T0);
         assertEquals(clue, again.clueBuilding().orElseThrow(), "the same zone always shows the same photo");
+        Expedition.ClueFor practice = Expedition.clueFor(map, new Zone(at(1000, 75), 90), 1);
+        assertEquals(Optional.of(clue), practice.building(), "a practice zone gets the clue a real round would");
+        assertEquals(round.clueText(), practice.text());
     }
 
     @Test void theWrittenClueIsAboutThePhotographedBuildingOrAnotherOrdinaryOne() {
