@@ -74,6 +74,7 @@ public final class PackCatalog implements CampusCatalog, CluePhotoViews {
                     Map<String, Object> pack = new LinkedHashMap<>(
                             Json.object(Json.parse(CampusPackLoader.raw("/campus/packs/" + name))));
                     pack.remove("daily");
+                    pack.remove("dailyCodes");   // encoded, but still the answers: Java decides the daily
                     pack.remove("cluePhotos");
                     return Json.write(pack);
                 } catch (IOException exception) {

@@ -4,12 +4,18 @@ Usage: python3 -I build_pack.py campus.json area.json out.json [greenery.json]
 greenery.json (optional): trees (natural=tree nodes) and lawns/gardens/parks/pitches as an Overpass export.
 Landmarks are hand-picked in the campus config; everything else is generated.
 """
+import pathlib
+import importlib.util
 import datetime
 import hashlib
 import json
 import math
 import random
 import sys
+
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
 
 # Daily puzzles: the same target, zone and start for every player on a given date.
 DAILY_DAYS = 400
@@ -407,7 +413,7 @@ def main(config_src, src, dst, green_src=None):
                                     datetime.date.fromisoformat(config["dailyFrom"]),
                                     bounds if config.get("dailyStartInsideBounds") else None)
     with open(dst, "w") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
     print(f"{len(landmarks)} landmarks, {len(buildings)} buildings, "
           f"{len(coords)} walk nodes, {len(edges)} walk edges, {len(pack['daily'])} daily puzzles")
 

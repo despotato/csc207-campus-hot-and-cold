@@ -20,10 +20,14 @@ _spec = importlib.util.spec_from_file_location("build_pack", pathlib.Path(__file
 build_pack = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_pack)
 
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
+
 
 def main(config_path, pack_path):
     config = json.load(open(config_path))
-    pack = json.load(open(pack_path))
+    pack = daily_codes.unpack(json.load(open(pack_path)))
     bounds = pack["bounds"]
     lat0 = (bounds["south"] + bounds["north"]) / 2
     margin_lat = 15 / 111195
@@ -73,7 +77,7 @@ def main(config_path, pack_path):
         repaired.append(date)
 
     with open(pack_path, "w") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
     print(f"{len(repaired)} daily starts repaired: {', '.join(repaired) or 'none'}")
     if failed:
         sys.exit(f"could not repair: {', '.join(failed)}")

@@ -79,15 +79,7 @@ public final class CampusPackLoader {
                     (int) Json.number(landmark.get("building")), (String) landmark.get("name"),
                     (String) landmark.get("category"), (String) landmark.get("wikipedia"), facts, services));
         }
-        Map<LocalDate, CampusMap.DailyPuzzle> daily = new HashMap<>();
-        if (pack.get("daily") instanceof Map<?, ?> schedule) {
-            for (Map.Entry<?, ?> entry : schedule.entrySet()) {
-                Map<String, Object> puzzle = Json.object(entry.getValue());
-                daily.put(LocalDate.parse((String) entry.getKey()), new CampusMap.DailyPuzzle(
-                        (int) Json.number(puzzle.get("landmark")), point(puzzle.get("zone")),
-                        point(puzzle.get("start"))));
-            }
-        }
+        Map<LocalDate, CampusMap.DailyPuzzle> daily = dailySchedule(pack);
         Map<String, Object> bounds = Json.object(pack.get("bounds"));
         OpenSpace ground = new OpenSpace(
                 new GeoPoint(Json.number(bounds.get("south")), Json.number(bounds.get("west"))),
@@ -113,5 +105,23 @@ public final class CampusPackLoader {
             List<Object> lonLat = Json.array(item);
             return new GeoPoint(Json.number(lonLat.get(1)), Json.number(lonLat.get(0)));
         }).toList();
+    }
+
+    /** Stored packs encode the schedule ({@link DailyCodes}); a plain "daily" still works for hand-made test packs. */
+    private static Map<LocalDate, CampusMap.DailyPuzzle> dailySchedule(Map<String, Object> pack) {
+        Map<LocalDate, Object> schedule = new HashMap<>();
+        if (pack.get("dailyCodes") instanceof Map<?, ?> codes) {
+            schedule.putAll(DailyCodes.decode(pack.get("id") instanceof String text ? text : "campus",
+                    Json.object(codes)));
+        } else if (pack.get("daily") instanceof Map<?, ?> plain) {
+            plain.forEach((date, puzzle) -> schedule.put(LocalDate.parse((String) date), puzzle));
+        }
+        Map<LocalDate, CampusMap.DailyPuzzle> daily = new HashMap<>();
+        schedule.forEach((date, value) -> {
+            Map<String, Object> puzzle = Json.object(value);
+            daily.put(date, new CampusMap.DailyPuzzle((int) Json.number(puzzle.get("landmark")),
+                    point(puzzle.get("zone")), point(puzzle.get("start"))));
+        });
+        return daily;
     }
 }

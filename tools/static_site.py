@@ -2,13 +2,11 @@
 
 Usage: python3 -I tools/static_site.py OUT_DIR
 
-Writes OUT_DIR/index.html, OUT_DIR/packs/index.json, every listed pack and OUT_DIR/packs/clues/. In each pack the
-plain "daily" schedule (every day's target) becomes "dailyCodes": one entry per date under a hashed key, its JSON
-XOR-ed with a keystream from the campus and date. The page decodes it (index.html packDaily). This only keeps the
-answers from being readable at a glance in the browser's Network tab: the website's dailies are on the honour
-system. The Java app never sends the schedule at all.
+Writes OUT_DIR/index.html, OUT_DIR/packs/index.json, every listed pack and OUT_DIR/packs/clues/. Packs keep their
+encoded daily schedule ("dailyCodes", tools/daily_codes.py), which the page decodes one day at a time (packDaily).
+The website's dailies are on the honour system; the Java app never sends the schedule at all.
 """
-import base64
+import importlib.util
 import json
 import pathlib
 import shutil
@@ -18,29 +16,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESOURCES = ROOT / "src" / "main" / "resources" / "campus"
 
 
-def fnv(text):
-    h = 0x811C9DC5
-    for byte in text.encode("utf-8"):
-        h ^= byte
-        h = (h * 0x01000193) & 0xFFFFFFFF
-    return h
-
-
-def encode(campus_id, date, puzzle):
-    x = fnv(f"{campus_id}|{date}|key") or 1
-    out = bytearray()
-    for byte in json.dumps(puzzle, separators=(",", ":")).encode("ascii"):
-        x = (x ^ (x << 13)) & 0xFFFFFFFF
-        x ^= x >> 17
-        x = (x ^ (x << 5)) & 0xFFFFFFFF
-        out.append(byte ^ (x & 255))
-    return f"{fnv(f'{campus_id}|{date}|day'):08x}", base64.b64encode(bytes(out)).decode("ascii")
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)
+_codes_spec.loader.exec_module(daily_codes)
 
 
 def static_pack(pack):
-    pack = dict(pack)
-    pack["dailyCodes"] = dict(encode(pack["id"], date, puzzle) for date, puzzle in sorted(pack.pop("daily", {}).items()))
-    return pack
+    return daily_codes.pack(pack)   # packs are stored encoded already; this only covers a plain one
 
 
 def main(out_dir):

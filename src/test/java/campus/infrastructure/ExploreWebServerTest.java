@@ -75,6 +75,7 @@ class ExploreWebServerTest {
         assertTrue(pack.body().contains("\"landmarks\""));
         assertFalse(pack.body().contains("\"daily\""), "the daily schedule (every day's target) stays in Java");
         assertFalse(pack.body().contains("\"cluePhotos\""), "which building each photo shows stays in Java");
+        assertFalse(pack.body().contains("\"dailyCodes\""), "nor the encoded schedule");
         var waterloo = send(HttpRequest.newBuilder(server.address().resolve("/packs/uwaterloo.json")));
         assertEquals(200, waterloo.statusCode());
         assertTrue(waterloo.body().contains("\"Dana Porter Library\""));

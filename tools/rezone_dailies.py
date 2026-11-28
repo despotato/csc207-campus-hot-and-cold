@@ -21,6 +21,10 @@ _spec = importlib.util.spec_from_file_location("build_pack", pathlib.Path(__file
 build_pack = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_pack)
 
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
+
 
 def landmark_choices(buildings, landmark_buildings, zone, lat0):
     return sum(1 for b in build_pack.zone_choices(buildings, zone, lat0) if b["id"] in landmark_buildings)
@@ -29,7 +33,7 @@ def landmark_choices(buildings, landmark_buildings, zone, lat0):
 def main(config_path, pack_path, first):
     datetime.date.fromisoformat(first)
     config = json.load(open(config_path))
-    pack = json.load(open(pack_path))
+    pack = daily_codes.unpack(json.load(open(pack_path)))
     buildings = pack["buildings"]
     by_id = {b["id"]: b for b in buildings}
     landmarks = {l["id"]: l for l in pack["landmarks"]}
@@ -64,7 +68,7 @@ def main(config_path, pack_path, first):
                 moved += 1
                 break
     with open(pack_path, "w") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
     print(f"{config['id']}: {moved} dailies rezoned from {first}")
 
 

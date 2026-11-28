@@ -28,6 +28,7 @@ Usage:
 Options: --region 60 (metres), --refresh (redo regions that already have a view; by default they're kept, so views
 players have seen don't change).
 """
+import importlib.util
 import argparse
 import io
 import json
@@ -38,6 +39,10 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
 
 try:   # python.org builds on macOS ship without CA certificates; certifi supplies them
     import certifi
@@ -227,7 +232,7 @@ def main():
         sys.exit("pip install pillow")
 
     pack_path = pathlib.Path(args.pack)
-    pack = json.loads(pack_path.read_text(encoding="utf-8"))
+    pack = daily_codes.unpack(json.loads(pack_path.read_text(encoding="utf-8")))
     campus = pack["id"]
     out_dir = pack_path.parent / "clues" / campus
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -346,7 +351,7 @@ def main():
         b.pop("_size", None)
     pack["cluePhotos"] = sorted(photos, key=lambda p: p["building"])
     with pack_path.open("w", encoding="utf-8") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
 
     # How many upcoming dailies will show a photo (same choice as Expedition.clueBuilding).
     upcoming = [p for d, p in pack.get("daily", {}).items() if d >= today]

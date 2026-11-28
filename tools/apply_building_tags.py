@@ -16,11 +16,15 @@ _spec = importlib.util.spec_from_file_location("build_pack", pathlib.Path(__file
 build_pack = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_pack)
 
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
+
 FIELDS = ("wallMaterial", "roofMaterial", "wallColour", "roofColour")
 
 
 def main(config_path, export_path, pack_path):
-    pack = json.load(open(pack_path))
+    pack = daily_codes.unpack(json.load(open(pack_path)))
     with tempfile.TemporaryDirectory() as tmp:
         out = pathlib.Path(tmp) / "pack.json"
         build_pack.main(config_path, export_path, str(out))
@@ -37,7 +41,7 @@ def main(config_path, export_path, pack_path):
                 a[field] = b[field]
         count += any(field in b for field in FIELDS)
     with open(pack_path, "w") as f:
-        json.dump(pack, f, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), f, separators=(",", ":"), ensure_ascii=False)
     print(f"{count} of {len(old)} buildings have mapped materials or colours")
 
 

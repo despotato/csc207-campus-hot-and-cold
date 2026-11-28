@@ -23,7 +23,10 @@ Add a new campus to **Campus Hot & Cold** (Java 21 / Maven, repository `csc207-c
 - Packs are built by `tools/build_pack.py` from OpenStreetMap data (Overpass API exports). A pack holds the curated
   landmarks (possible targets), every building outline with height, facade material, courtyard flag and OSM history,
   the footpath network, trees and green areas, the mascot, and 400 pre-generated **daily puzzles** (same target, zone
-  and start for every player on a date, in both the Java app and the website).
+  and start for every player on a date, in both the Java app and the website). The schedule is stored **encoded**
+  (`dailyCodes`, `tools/daily_codes.py`) so the answers can't be read in the public repo: every tool decodes it on
+  load and encodes it on save, so always edit packs through the tools, never by hand. If upcoming answers ever leak,
+  `tools/reschedule_dailies.py` re-picks every daily from tomorrow with a new seed.
 - Game rules: a 90 m zone around (but not centred on) a landmark; the start is 450 to 900 m away; every zone must
   contain at least 5 buildings at least 4 m tall, at least 3 of them named. Read `README.md` (section
   "Explore mode (3D)") and `campus.domain.explore.Expedition` for details.
@@ -164,8 +167,7 @@ then read the PNG).
 
 The site is the `gh-pages` branch: `index.html` + `packs/index.json` + `packs/*.json` + `packs/clues/`. Build it
 with `python3 -I tools/static_site.py <gh-pages checkout>`: it copies the page, the index and the clue photos, and
-writes **every** pack with its daily schedule encoded (`dailyCodes`), so the answers aren't readable in the browser's
-Network tab. Never copy the raw packs from `src/main/resources` (their plain `daily` lists every target). Commit,
+writes every pack (the daily schedule stays encoded as `dailyCodes`). Commit,
 push, and wait for the Pages build. Then load
 `https://despotato.github.io/csc207-campus-hot-and-cold/?campus=<id>` in Playwright and start a round to confirm.
 On the website, game rules run in the browser (`LocalRules` in `index.html`). It reads the same pack, so nothing
