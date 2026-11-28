@@ -3361,6 +3361,30 @@ $('tutNext').addEventListener('click', () => tutorialStep === TUTORIAL.length - 
 $('tutClose').addEventListener('click', closeTutorial);
 
 // ---------- static mode: the game rules in the browser (mirrors the Java domain) ----------
+/**
+ * Today's daily from the pack, for the website (the Java app never sends the schedule: it decides the daily itself).
+ * The website's packs store each day encoded under a hashed key (tools/static_site.py), so the answers aren't readable
+ * at a glance in the Network tab. Not a secret: the website's dailies are on the honour system.
+ */
+function fnv(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+function packDaily(date) {
+  if (pack.daily) return pack.daily[date] || null;
+  const code = pack.dailyCodes?.[fnv(`${pack.id}|${date}|day`).toString(16).padStart(8, '0')];
+  if (!code) return null;
+  let x = fnv(`${pack.id}|${date}|key`) || 1;
+  const bytes = atob(code);
+  let text = '';
+  for (let i = 0; i < bytes.length; i++) {
+    x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+    text += String.fromCharCode(bytes.charCodeAt(i) ^ (x & 255));
+  }
+  try { return JSON.parse(text); } catch (e) { return null; }
+}
+
 const LocalRules = (() => {
   const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 200, 150], FULL_ROUTE = 0.8;
   const MULT = { easy: 1, normal: 1.5, hard: 2 };
@@ -3500,7 +3524,7 @@ const LocalRules = (() => {
 
   /** Today's shared puzzle from the campus pack: same target, zone and start as the Java app. */
   function startDaily() {
-    const date = campusDate(), puzzle = pack.daily?.[date];
+    const date = campusDate(), puzzle = packDaily(date);
     if (!puzzle) return fail("There's no daily puzzle today. Try unlimited mode.");
     if (store.get('claimed:' + dailyKey())) return fail("You've already played today's daily. Come back tomorrow, or play unlimited.");
     const target = pack.landmarks.find(l => l.id === puzzle.landmark), building = buildings.get(target.building);
@@ -3830,7 +3854,7 @@ const LocalRules = (() => {
       return { ...state, targetId: target.id };
     },
     restore: state => {
-      const puzzle = pack.daily?.[campusDate()];
+      const puzzle = packDaily(campusDate());
       const target = pack.landmarks.find(l => l.id === state?.targetId);
       if (!puzzle || !target || target.id !== puzzle.landmark || !state?.id
           || !['find', 'identify'].includes(state.stage) || !Array.isArray(state.track)
@@ -4091,7 +4115,7 @@ function renderChoices() {
     box.append(soon);
   }
   for (const b of document.querySelectorAll('#modeChoice button')) b.setAttribute('aria-checked', String(b.dataset.mode === chosenMode));
-  $('dailyDate').textContent = pack.daily ? campusDate() : '';
+  $('dailyDate').textContent = !STATIC || packDaily(campusDate()) ? campusDate() : '';
   // In the Java app, Java is the source of truth for today's daily (it survives app restarts);
   // the website keeps it in browser storage.
   const server = !STATIC && serverDaily;

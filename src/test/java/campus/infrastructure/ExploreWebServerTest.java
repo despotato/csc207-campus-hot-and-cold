@@ -72,7 +72,8 @@ class ExploreWebServerTest {
         assertTrue(index.body().contains("\"uwaterloo.json\""));
         var pack = send(HttpRequest.newBuilder(server.address().resolve("/packs/st-george.json")));
         assertEquals(200, pack.statusCode());
-        assertTrue(pack.body().contains("\"daily\""));
+        assertTrue(pack.body().contains("\"landmarks\""));
+        assertFalse(pack.body().contains("\"daily\""), "the daily schedule (every day's target) stays in Java");
         var waterloo = send(HttpRequest.newBuilder(server.address().resolve("/packs/uwaterloo.json")));
         assertEquals(200, waterloo.statusCode());
         assertTrue(waterloo.body().contains("\"Dana Porter Library\""));

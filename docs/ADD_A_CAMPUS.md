@@ -162,11 +162,15 @@ then read the PNG).
 
 ## Step 6: web demo (GitHub Pages), only if the user asks
 
-The site is the `gh-pages` branch: `index.html` + `packs/index.json` + `packs/*.json`. Copy the page and **all**
-packs plus the index into a checkout of `gh-pages`, commit, push, and wait for the Pages build. Then load
+The site is the `gh-pages` branch: `index.html` + `packs/index.json` + `packs/*.json` + `packs/clues/`. Build it
+with `python3 -I tools/static_site.py <gh-pages checkout>`: it copies the page, the index and the clue photos, and
+writes **every** pack with its daily schedule encoded (`dailyCodes`), so the answers aren't readable in the browser's
+Network tab. Never copy the raw packs from `src/main/resources` (their plain `daily` lists every target). Commit,
+push, and wait for the Pages build. Then load
 `https://despotato.github.io/csc207-campus-hot-and-cold/?campus=<id>` in Playwright and start a round to confirm.
 On the website, game rules run in the browser (`LocalRules` in `index.html`). It reads the same pack, so nothing
-campus-specific is needed there.
+campus-specific is needed there. The website's dailies are on the honour system (the browser must hold the answer);
+the Java app strips the schedule from the packs it serves and decides the daily itself.
 
 ## Ground rules
 

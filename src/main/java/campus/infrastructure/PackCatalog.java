@@ -20,6 +20,7 @@ public final class PackCatalog implements CampusCatalog {
 
     private final Map<String, String> files = new LinkedHashMap<>();
     private final Map<String, CampusMap> loaded = new ConcurrentHashMap<>();
+    private final Map<String, String> served = new ConcurrentHashMap<>();
 
     public PackCatalog() throws IOException {
         Map<String, Object> index = Json.object(Json.parse(CampusPackLoader.raw(INDEX)));
@@ -56,12 +57,28 @@ public final class PackCatalog implements CampusCatalog {
         }));
     }
 
-    /** The raw JSON of a listed pack file (served to the browser), or empty if it isn't in the index. */
+    /**
+     * A listed pack file as served to the browser, or empty if it isn't in the index. The daily schedule is removed:
+     * it names every day's target, and Java alone decides today's daily (the page asks it through the API).
+     */
     public Optional<String> rawPack(String file) throws IOException {
         if (!files.containsValue(file)) {
             return Optional.empty();
         }
-        return Optional.of(CampusPackLoader.raw("/campus/packs/" + file));
+        try {
+            return Optional.of(served.computeIfAbsent(file, name -> {
+                try {
+                    Map<String, Object> pack = new LinkedHashMap<>(
+                            Json.object(Json.parse(CampusPackLoader.raw("/campus/packs/" + name))));
+                    pack.remove("daily");
+                    return Json.write(pack);
+                } catch (IOException exception) {
+                    throw new UncheckedIOException(exception);
+                }
+            }));
+        } catch (UncheckedIOException exception) {
+            throw exception.getCause();
+        }
     }
 
     public String rawIndex() throws IOException {
