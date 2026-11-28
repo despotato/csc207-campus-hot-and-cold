@@ -153,6 +153,18 @@
   #title .titleMore button { font-size: 11px; padding: 5px 9px; box-shadow: 0 3px 0 var(--ink); }
   #title .titleMore button.hidden { display: none; }
   #settings { z-index: 20; background: #0b0d1ed9; }
+  /* Narrow phones: short labels, a little less padding, nothing wraps or clips. */
+  .short { display: none; }
+  @media (max-width: 400px) {
+    .long { display: none; } .short { display: inline; }
+    #title .card { padding: 16px 16px; }
+    #title h1 { font-size: 22px; }
+    #title .lead { font-size: 12px; }
+    #title .titleMore { display: grid; grid-template-columns: repeat(3, 1fr); }
+    #title .titleMore button { white-space: nowrap; }
+    #pauseMenu .pauseRow { flex-direction: column; }
+  }
+  #pauseMenu .pauseKeys dt { white-space: nowrap; }
   #pauseMenu { z-index: 20; background: #0b0d1ed9; }
   #pauseMenu .card { max-width: 440px; padding: 26px 30px; }
   #pauseMenu h2 { margin: 0 0 16px; }
@@ -365,10 +377,18 @@
     #needle { font-size: 14px; }
     #banner { top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 64px); max-width: min(560px, calc(100vw - 90px));
       left: 8px; transform: none; font-size: 11px; padding: 6px 8px; text-align: left; }
+    /* The map panel: one line of instructions, then Check and Look around as two equal buttons. */
     #mapTitle { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); left: 8px; right: 8px; transform: none;
-      justify-content: space-between; text-align: left; font-size: 13px; padding: 8px 10px; }
+      flex-direction: column; align-items: stretch; gap: 8px; text-align: left; font-size: 13px; padding: 10px 12px; }
+    #mapTitle .taps { font-size: 10px; }
+    #mapActions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #mapActions button { white-space: nowrap; font-size: 12px; padding: 8px 6px; }
+    #mapActions kbd { display: none; }
     #mapBack, #mapCheck { min-height: 44px; }
-    body:has(#mapTitle:not(.hidden)) #compass { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 84px); }
+    body:has(#mapTitle:not(.hidden)) #compass { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 128px); }
+    body:has(#mapTitle:not(.hidden)) #clueThumb, body:has(#mapTitle:not(.hidden)) #controlsBtn { display: none; }
+    /* Menu sits in the bottom row, between Check and Map, instead of floating over the view. */
+    #controlsBtn { right: auto; left: 50%; transform: translateX(-50%); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 10px); }
     /* Hint cards: short rows; once one is drawn the other two step aside so its text and the button fit. */
     .hintcard { min-height: 64px; padding: 8px; }
     .hintcard .back { font-size: 26px; }
@@ -468,7 +488,7 @@
     </div>
     <p id="modeNote" class="note"></p>
     <div class="buttons startRow"><button id="startBtn">Start <kbd>Enter</kbd></button><button id="practiceBtn" class="secondary">Guided practice</button><button id="viewDailyResult" class="secondary hidden">Today's result</button></div>
-    <div class="titleMore"><button id="historyBtn" class="secondary hidden">History</button><button id="achievementsBtn" class="secondary">Achievements</button><button id="tutorialBtn" class="secondary">How to play</button><button id="settingsBtn" class="secondary">Settings</button></div>
+    <div class="titleMore"><button id="historyBtn" class="secondary hidden">History</button><button id="achievementsBtn" class="secondary"><span class="long">Achievements</span><span class="short">Badges</span></button><button id="tutorialBtn" class="secondary"><span class="long">How to play</span><span class="short">Help</span></button><button id="settingsBtn" class="secondary">Settings</button></div>
     <p id="loading">Loading campus…</p>
   </div>
 </section>
@@ -1478,10 +1498,13 @@ function setStudents(trails) {
 }
 
 /** Moves every student along its trail, back and forth, facing the way it walks. */
+const STUDENT_TEMP = {};   // reused every frame (filled on first use, once three.js has loaded)
 function updateStudents(seconds) {
   const students = scene3d.layer?.students;
   if (!students) return;
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1), one = new THREE.Vector3(1, 1, 1);
+  if (!STUDENT_TEMP.m) Object.assign(STUDENT_TEMP, { m: new THREE.Matrix4(), q: new THREE.Quaternion(),
+    up: new THREE.Vector3(0, 0, 1), one: new THREE.Vector3(1, 1, 1), at: new THREE.Vector3() });
+  const { m, q, up, one, at } = STUDENT_TEMP;
   students.walks.forEach((w, i) => {
     const run = (seconds * STUDENT_SPEED + w.phase) % (2 * w.len), back = run > w.len, s = back ? 2 * w.len - run : run;
     let k = 1;
@@ -1490,7 +1513,7 @@ function updateStudents(seconds) {
     const dx = (b[0] - a[0]) * (back ? -1 : 1), dy = (b[1] - a[1]) * (back ? -1 : 1);
     q.setFromAxisAngle(up, Math.atan2(-dx, dy));
     const bob = Math.abs(Math.sin(run * 2.6)) * 0.06;
-    m.compose(new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, bob), q, one);
+    m.compose(at.set(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, bob), q, one);
     for (const mesh of students.meshes) mesh.setMatrixAt(i, m);
   });
   for (const mesh of students.meshes) mesh.instanceMatrix.needsUpdate = true;
@@ -1629,7 +1652,9 @@ function buildingLayer() {
       }
       this.sun = new THREE.DirectionalLight(0xffffff, 1);
       this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(4096, 4096);
+      // 4096² soft shadows are costly on phones and tablets; 2048² there still looks crisp at street level.
+      const shadowSize = Math.min(TOUCH || PHONE.matches ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+      this.sun.shadow.mapSize.set(shadowSize, shadowSize);
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.02;
       this.sun.shadow.radius = 2;
@@ -1645,8 +1670,10 @@ function buildingLayer() {
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     },
     render(gl, matrix) {
-      this.camera.projectionMatrix = new THREE.Matrix4().fromArray(matrix).multiply(model);
-      const canvas = this.map.getCanvas(), size = this.renderer.getSize(new THREE.Vector2());
+      // Reused every frame: allocating these per frame made the garbage collector stutter.
+      const t = this.temp || (this.temp = { size: new THREE.Vector2(), inverse: new THREE.Matrix4(), eye: new THREE.Vector4() });
+      this.camera.projectionMatrix.fromArray(matrix).multiply(model);
+      const canvas = this.map.getCanvas(), size = this.renderer.getSize(t.size);
       if (size.x !== canvas.width || size.y !== canvas.height) {
         this.renderer.setPixelRatio(1);
         this.renderer.setSize(canvas.width, canvas.height, false);
@@ -1654,7 +1681,7 @@ function buildingLayer() {
       this.aimSun();
       updateStudents(performance.now() / 1000);
       // Camera position in local metres: the eye is where the projection sends w to 0 (clip-space direction 0,0,1,0).
-      const eye = new THREE.Vector4(0, 0, 1, 0).applyMatrix4(this.camera.projectionMatrix.clone().invert());
+      const eye = t.eye.set(0, 0, 1, 0).applyMatrix4(t.inverse.copy(this.camera.projectionMatrix).invert());
       PARALLAX_EYE.value.set(eye.x / eye.w, eye.y / eye.w, eye.z / eye.w);
       // Haze starts a little beyond the point the camera looks at, so everything near and mid-distance stays crisp;
       // looking straight down (the map) there's no horizon, so no haze.
@@ -2687,8 +2714,9 @@ function placePreview() {
   if (!game.preview || game.phase !== 'walk') { tag.classList.add('hidden'); flat.classList.add('hidden'); return; }
   const pin = pinOnScreen();
   tag.textContent = game.travelling ? 'Walking…' : TOUCH ? 'Tap again to walk here' : 'Click again to walk here';
-  tag.style.transform = `translate(${Math.round(pin.x + 14)}px, ${Math.round(pin.top - 34)}px)`;
   tag.classList.remove('hidden');
+  const width = tag.offsetWidth, x = pin.x + 14 + width > innerWidth - 8 ? pin.x - 14 - width : pin.x + 14;   // flip left at the edge
+  tag.style.transform = `translate(${Math.round(Math.max(8, x))}px, ${Math.round(pin.top - 34)}px)`;
   if (game.mapView) {
     flat.style.transform = `translate(${Math.round(pin.x)}px, ${Math.round(pin.foot)}px)`;
     flat.querySelector('span').textContent = '';
@@ -4112,7 +4140,7 @@ function renderChoices() {
     if (!home || home === pack.id) {
       status.textContent = '🏠 Your home university';
       box.append(status);
-      button('changeCampus', `🗺 Visit another campus <small>${campusIndex.length}</small>`, () => showCanada('visit'));
+      button('changeCampus', `🗺 <span class="long">Visit another campus <small>${campusIndex.length}</small></span><span class="short">Other campus</span>`, () => showCanada('visit'));
       button('changeHome', 'Change home', () => showCanada('home'));
     } else {
       status.textContent = `Visiting · your home is ${homeName || home}`;
@@ -4332,7 +4360,7 @@ function markPractice() {
   const fresh = !store.get(PRACTICE_SEEN);
   $('practiceBtn').classList.toggle('secondary', !fresh);
   $('practiceBtn').classList.toggle('pulse', fresh);
-  $('practiceBtn').textContent = fresh ? '★ Guided practice' : 'Guided practice';
+  $('practiceBtn').innerHTML = `${fresh ? '★ ' : ''}<span class="long">Guided practice</span><span class="short">Practice</span>`;
   $('practiceBtn').title = fresh ? 'New here? A guided round, step by step' : 'A guided round, step by step';
 }
 markPractice();
@@ -4415,7 +4443,8 @@ function openestHeading(p) {
 function resetRound() { location.reload(); }
 
 // ---------- loop ----------
-let last = performance.now();
+let last = performance.now(), studentsPainted = 0;
+const compassShown = { bearing: NaN, hint: undefined };
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
@@ -4433,21 +4462,32 @@ function frame(now) {
         zoom: Math.max(15, Math.min(21.5, map.getZoom() - lift * 1.4 * dt)) });
     }
   }
-  if (map) $('needle').style.transform = `rotate(${-map.getBearing()}deg)`;
-  if (map && game.compassHint != null) {   // the gold letter sits on the compass rim, in that direction
-    const a = (game.compassHint - map.getBearing()) * Math.PI / 180;
-    $('compassHint').style.transform = `translate(${Math.round(Math.sin(a) * 24)}px, ${Math.round(-Math.cos(a) * 24)}px)`;
+  const bearing = map ? map.getBearing() : 0;
+  if (map && (bearing !== compassShown.bearing || game.compassHint !== compassShown.hint)) {   // style writes only on change
+    compassShown.bearing = bearing; compassShown.hint = game.compassHint;
+    $('needle').style.transform = `rotate(${-bearing}deg)`;
+    if (game.compassHint != null) {   // the gold letter sits on the compass rim, in that direction
+      const a = (game.compassHint - bearing) * Math.PI / 180;
+      $('compassHint').style.transform = `translate(${Math.round(Math.sin(a) * 24)}px, ${Math.round(-Math.cos(a) * 24)}px)`;
+    }
   }
-  if (scene3d.layer?.students) map.triggerRepaint();   // students keep walking
+  // Students keep walking: about 20 redraws a second is smooth at their pace and leaves the GPU idle in between
+  // (a moving camera redraws every frame anyway).
+  if (scene3d.layer?.students && now - studentsPainted >= 50) { studentsPainted = now; map.triggerRepaint(); }
   requestAnimationFrame(frame);
 }
 
+let hudShown = '';
+/** Runs every frame while walking, so it touches the page only when something it shows has changed. */
 function renderHud() {
   const seconds = game.phase === 'walk' ? (performance.now() - game.startedAt) / 1000 : (game.zoneAt - game.startedAt) / 1000;
-  $('dist').textContent = Math.round(game.walked) + ' m';
-  $('time').textContent = clock(Math.max(0, seconds));
-  const pips = $('pips');
-  const total = game.checksLeft + game.checkCount;
+  const dist = Math.round(game.walked) + ' m', time = clock(Math.max(0, seconds));
+  const total = game.checksLeft + game.checkCount, pips = $('pips');
+  const key = [dist, time, total, game.checkCount, game.checksLeft > 0, game.phase].join('|');
+  if (key === hudShown && pips.childElementCount === total) return;
+  hudShown = key;
+  $('dist').textContent = dist;
+  $('time').textContent = time;
   if (pips.childElementCount !== total) pips.innerHTML = '<i></i>'.repeat(total);
   [...pips.children].forEach((pip, i) => pip.classList.toggle('used', i < game.checkCount));
   $('checkBtn').textContent = game.checksLeft > 0 ? 'Check' : 'Final search';
