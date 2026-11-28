@@ -32,9 +32,9 @@ public final class CheckTemperatureInteractor implements CheckTemperatureInputBo
             if (expedition.checksRemaining() > 0) {
                 Expedition.Check check = expedition.check(clock.instant());
                 session.checkpoint(true);
-                // The exact distance stays hidden: the band, a whole-degree temperature, and the change since last.
+                // The exact distance stays hidden: the band, a stepped temperature, and the change since last.
                 var checks = expedition.checks();
-                Integer change = checks.size() < 2 ? null
+                Double change = checks.size() < 2 ? null
                         : check.temperature() - checks.get(checks.size() - 2).temperature();
                 output.present(new ExploreResponse.Checked(check.point(), check.heat(), check.trend(),
                         expedition.checksRemaining(), false, zone(expedition), null, checks.size(),

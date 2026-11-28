@@ -201,16 +201,20 @@ class ExpeditionTest {
         Instant later = walk(round, List.of(at(490, 126), at(510, 126), at(720, 75)), time);
         Expedition.Check warm = round.check(later);
         assertEquals(Expedition.Heat.WARM, warm.heat()); // 280 m away
-        assertEquals(26, warm.temperature(), "40°C at the zone, a degree cooler per 20 m");
+        assertEquals(25, warm.temperature(), "40°C at the zone, a degree cooler per 20 m, in 2.5° steps (26 -> 25)");
         assertEquals(10, second.temperature(), "600 m away");
         assertEquals(-10, first.temperature(), "about 1 km away: floored at -10°C");
+        Instant step = walk(round, List.of(at(700, 75)), later);
+        Expedition.Check back = round.check(step);
+        assertEquals(25, back.temperature(), "300 m away reads the same 25° as 280 m");
+        assertEquals(Expedition.Trend.SAME, back.trend(), "20 m colder, but the reading didn't change, so neither does the trend");
         assertEquals(Optional.of(Expedition.Compass.EAST), round.directionAfter(first),
                 "the first miss points broadly towards the zone (due east here)");
         assertEquals(Optional.empty(), round.directionAfter(second), "later checks only say warmer or colder");
         while (round.checksRemaining() > 0) {
-            round.check(later);
+            round.check(step);
         }
-        assertThrows(IllegalStateException.class, () -> round.check(later));
+        assertThrows(IllegalStateException.class, () -> round.check(step));
         assertEquals(Expedition.Stage.FIND_ZONE, round.stage(), "Out of checks: keep exploring without feedback");
     }
 
@@ -585,6 +589,14 @@ class ExpeditionTest {
         assertTrue(Expedition.offersARealChoice(map, new Zone(at(1000, 75), 90)), "5 buildings, 4 named");
         assertFalse(Expedition.offersARealChoice(map, new Zone(at(100, 140), 90)), "Far Hall stands alone");
         assertFalse(Expedition.offersARealChoice(map, new Zone(at(1000, 75), 50)), "too few within 50 m");
+    }
+
+    @Test void readingsStepByTwoAndAHalfDegrees() {
+        assertEquals(40, Expedition.temperatureAt(0));
+        assertEquals(37.5, Expedition.temperatureAt(50));
+        assertEquals(37.5, Expedition.temperatureAt(60), "37° rounds to the 37.5° step");
+        assertEquals(35, Expedition.temperatureAt(110));
+        assertEquals(-10, Expedition.temperatureAt(5000));
     }
 
     @Test void zonesHoldAsManyLandmarksAsTheTargetsSpotAllows() {

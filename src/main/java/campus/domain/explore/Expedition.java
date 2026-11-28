@@ -74,12 +74,9 @@ public final class Expedition {
 
     /** {@code inZone} is true for the check that found the zone. */
     public record Check(GeoPoint point, Heat heat, Trend trend, double metresToZone, boolean inZone) {
-        /**
-         * The check as a temperature: 40°C at the zone, one degree cooler per 20 m, never below -10°C.
-         * Whole degrees, so it narrows the distance to about 20 m without giving it exactly.
-         */
-        public int temperature() {
-            return (int) Math.max(-10, Math.min(40, Math.round(40 - metresToZone / 20)));
+        /** The check as a temperature; see {@link Expedition#temperatureAt(double)}. */
+        public double temperature() {
+            return temperatureAt(metresToZone);
         }
     }
 
@@ -393,12 +390,25 @@ public final class Expedition {
         Heat heat = distance < 150 ? Heat.HOT : distance < 300 ? Heat.WARM : distance < 500 ? Heat.COOL : Heat.COLD;
         Trend trend = Trend.FIRST;
         if (!checks.isEmpty()) {
-            double change = distance - checks.getLast().metresToZone();
-            trend = Math.abs(change) < 5 ? Trend.SAME : change < 0 ? Trend.WARMER : Trend.COLDER;
+            // The trend follows the readings, so it never says more than the temperature does.
+            int change = Double.compare(temperatureAt(distance), checks.getLast().temperature());
+            trend = change == 0 ? Trend.SAME : change > 0 ? Trend.WARMER : Trend.COLDER;
         }
         Check check = new Check(here, heat, trend, distance, false);
         checks.add(check);
         return check;
+    }
+
+    /** Readings step by this many degrees (about 50 m), so a few checks can't pin the zone down by geometry. */
+    static final double TEMPERATURE_STEP = 2.5;
+
+    /**
+     * The temperature read this far from the zone centre: 40°C at the zone, one degree cooler per 20 m, never below
+     * -10°C, in {@link #TEMPERATURE_STEP} steps. It narrows the distance to a 50 m band without giving it exactly.
+     */
+    public static double temperatureAt(double metresToZone) {
+        double degrees = Math.round((40 - metresToZone / 20) / TEMPERATURE_STEP) * TEMPERATURE_STEP;
+        return Math.max(-10, Math.min(40, degrees));
     }
 
     /**

@@ -143,7 +143,8 @@ class ExploreFlowTest {
         assertEquals("checked", checked.body().get("type"));
         assertEquals(5, checked.body().get("checksRemaining"));
         assertEquals(1, checked.body().get("number"));
-        assertTrue(checked.body().get("temperature") instanceof Integer, "a whole-degree temperature");
+        assertTrue(checked.body().get("temperature") instanceof Double degrees && degrees % 2.5 == 0,
+                "a temperature in 2.5° steps");
         assertNull(checked.body().get("change"), "nothing to compare the first check with");
         assertEquals("east", checked.body().get("direction"), "the first miss points broadly at the zone");
         assertTrue(((String) checked.body().get("message")).startsWith("Cold · Search east from here."),

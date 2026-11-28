@@ -3643,8 +3643,8 @@ const LocalRules = (() => {
     return ok({ type: 'travelled', point: round.pos, path: round.track.slice(before), metresWalked: Math.round(round.walked) });
   }
 
-  /** Same as Java's Expedition.Check.temperature(): 40°C at the zone, a degree cooler per 20 m, floor -10°C. */
-  const temperatureFor = d => Math.max(-10, Math.min(40, Math.round(40 - d / 20)));
+  /** Same as Java's Expedition.temperatureAt: 40°C at the zone, a degree cooler per 20 m, floor -10°C, 2.5° steps. */
+  const temperatureFor = d => Math.max(-10, Math.min(40, Math.round((40 - d / 20) / 2.5) * 2.5));
 
   /** Compass bearing in degrees, 0 = north, clockwise (GeoPoint.bearingTo). */
   function bearingOf(a, b) {
@@ -3667,8 +3667,9 @@ const LocalRules = (() => {
     }
     const heat = d < 150 ? 'hot' : d < 300 ? 'warm' : d < 500 ? 'cool' : 'cold';
     const last = round.checks[round.checks.length - 1];
-    const trend = !last ? 'first' : Math.abs(d - last.metres) < 5 ? 'same' : d < last.metres ? 'warmer' : 'colder';
     const temperature = temperatureFor(d);
+    // The trend follows the readings, so it never says more than the temperature does (Expedition.check).
+    const trend = !last ? 'first' : temperature === last.temperature ? 'same' : temperature > last.temperature ? 'warmer' : 'colder';
     round.checks.push({ point: here, heat, trend, metres: d, temperature });
     // After the first miss only: a broad direction (a quarter of the compass) towards the zone (Expedition.directionAfter).
     const direction = last ? undefined : ['north', 'east', 'south', 'west'][Math.round(bearingOf(here, round.zone.centre) / 90) % 4];
