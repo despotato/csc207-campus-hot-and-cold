@@ -225,7 +225,8 @@ public final class Expedition {
     }
 
     public static Expedition begin(Difficulty difficulty, CampusMap map, RandomGenerator random, Instant now) {
-        List<GeoPoint> open = map.openSpace().openCells(3);
+        CampusMap.StartGround ground = map.startGround();
+        List<GeoPoint> open = ground.points();
         // Prefer targets with a reviewed fact or recorded history; on sparse campuses those may never fit a valid
         // zone, so the last attempts fall back to every landmark (a round beats an error).
         List<CampusLandmark> preferred = map.targets();
@@ -237,14 +238,17 @@ public final class Expedition {
             if (zone == null) {
                 continue;
             }
-            List<GeoPoint> starts = open.stream().filter(point -> {
-                double distance = point.distanceTo(zone.centre());
-                return distance >= difficulty.minStartDistance() && distance <= difficulty.maxStartDistance();
-            }).toList();
-            if (starts.isEmpty()) {
+            List<Integer> ring = new ArrayList<>();
+            for (int i = 0; i < open.size(); i++) {
+                double distance = open.get(i).distanceTo(zone.centre());
+                if (distance >= difficulty.minStartDistance() && distance <= difficulty.maxStartDistance()) {
+                    ring.add(i);
+                }
+            }
+            if (ring.isEmpty()) {
                 continue;
             }
-            starts = onCampus(map, starts);
+            List<GeoPoint> starts = onCampus(ground, ring);
             try {
                 return new Expedition(difficulty, map, target, zone, starts.get(random.nextInt(starts.size())), now);
             } catch (IllegalArgumentException unreachable) {
@@ -283,7 +287,9 @@ public final class Expedition {
             for (int i = 0; i < ZONE_TRIES; i++) {
                 Zone zone = new Zone(targetCentre.offset(random.nextDouble(360), random.nextDouble(maxOffset)),
                         difficulty.zoneRadius());
-                if (offersARealChoice(map, zone) && landmarkChoices(map, zone) >= landmarks) {
+                List<Building> choices = choices(map, zone);
+                long landmarkChoices = choices.stream().filter(b -> map.isLandmark(b.id())).count();
+                if (offersARealChoice(choices) && landmarkChoices >= landmarks) {
                     return Optional.of(zone);
                 }
             }
@@ -293,13 +299,27 @@ public final class Expedition {
 
     /** The landmark buildings (possible targets) among the zone's choices. */
     static long landmarkChoices(CampusMap map, Zone zone) {
-        return map.buildingsIn(zone).stream()
-                .filter(building -> building.height() >= MIN_CHOICE_HEIGHT && map.isLandmark(building.id())).count();
+        return choices(map, zone).stream().filter(building -> map.isLandmark(building.id())).count();
+    }
+
+    /** The zone's buildings tall enough to be real choices in stage two. */
+    private static List<Building> choices(CampusMap map, Zone zone) {
+        return map.buildingsIn(zone).stream().filter(building -> building.height() >= MIN_CHOICE_HEIGHT).toList();
+    }
+
+    /** {@link #onCampus(CampusMap, List)} for spots of the start ground, using its precomputed distances. */
+    private static List<GeoPoint> onCampus(CampusMap.StartGround ground, List<Integer> ring) {
+        double[] away = ground.metresFromCampus();
+        double nearest = ring.stream().mapToDouble(i -> away[i]).min().orElse(0);
+        double limit = Math.max(CAMPUS_REACH, nearest + CAMPUS_REACH / 2);
+        return ring.stream().filter(i -> away[i] <= limit).map(ground.points()::get).toList();
     }
 
     static boolean offersARealChoice(CampusMap map, Zone zone) {
-        List<Building> choices = map.buildingsIn(zone).stream()
-                .filter(building -> building.height() >= MIN_CHOICE_HEIGHT).toList();
+        return offersARealChoice(choices(map, zone));
+    }
+
+    private static boolean offersARealChoice(List<Building> choices) {
         return choices.size() >= MIN_ZONE_BUILDINGS
                 && choices.stream().filter(building -> building.name() != null).count() >= MIN_NAMED_ZONE_BUILDINGS;
     }

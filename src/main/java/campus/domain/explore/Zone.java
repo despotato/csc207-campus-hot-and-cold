@@ -12,6 +12,11 @@ public record Zone(GeoPoint centre, double radiusMetres) {
     }
 
     public boolean contains(GeoPoint point) {
+        // The latitude gap alone is a lower bound on the great-circle distance, so this cheap test never changes the
+        // answer; it just skips the exact formula for most points (zones are checked against every building).
+        if (Math.toRadians(Math.abs(point.latitude() - centre.latitude())) * GeoPoint.EARTH_RADIUS > radiusMetres) {
+            return false;
+        }
         return centre.distanceTo(point) <= radiusMetres;
     }
 

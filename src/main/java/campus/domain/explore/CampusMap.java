@@ -18,6 +18,14 @@ public final class CampusMap {
     private final List<CampusLandmark> landmarks;
     private final Set<Integer> cluePhotos;
     private final OpenSpace openSpace;
+    private final Set<Integer> landmarkBuildings;
+    private volatile StartGround startGround;
+
+    /**
+     * Open ground every third grid cell, where random rounds may start, with each spot's distance from campus
+     * ({@link #metresFromCampus}). Computing those distances is the slow part of setting up a round, so it's done once.
+     */
+    public record StartGround(List<GeoPoint> points, double[] metresFromCampus) { }
 
     /**
      * A building as players see it. {@code material} is its facade (brick, stone, glass or concrete); the
@@ -112,6 +120,8 @@ public final class CampusMap {
         this.landmarks = List.copyOf(landmarks);
         this.openSpace = Objects.requireNonNull(openSpace);
         this.cluePhotos = Set.copyOf(cluePhotos);
+        this.landmarkBuildings = landmarks.stream().map(CampusLandmark::buildingId)
+                .collect(Collectors.toUnmodifiableSet());
         for (CampusLandmark landmark : landmarks) {
             if (!this.buildings.containsKey(landmark.buildingId())) {
                 throw new IllegalArgumentException("Landmark " + landmark.name() + " has no building.");
@@ -173,7 +183,18 @@ public final class CampusMap {
 
     /** Whether the building is a landmark's (a possible target). */
     public boolean isLandmark(int buildingId) {
-        return landmarks.stream().anyMatch(landmark -> landmark.buildingId() == buildingId);
+        return landmarkBuildings.contains(buildingId);
+    }
+
+    /** See {@link StartGround}; computed on first use. */
+    public StartGround startGround() {
+        StartGround ground = startGround;
+        if (ground == null) {
+            List<GeoPoint> points = openSpace.openCells(3);
+            ground = new StartGround(points, points.stream().mapToDouble(this::metresFromCampus).toArray());
+            startGround = ground;
+        }
+        return ground;
     }
 
     /** Buildings whose centre lies inside the zone: the choices for stage two. */

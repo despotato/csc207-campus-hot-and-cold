@@ -2,7 +2,7 @@ package campus.domain.explore;
 
 /** A WGS84 coordinate with metre-based helpers for campus-scale distances. */
 public record GeoPoint(double latitude, double longitude) {
-    private static final double EARTH_RADIUS = 6_371_000;
+    static final double EARTH_RADIUS = 6_371_000;
     private static final double METRES_PER_DEGREE = Math.PI * EARTH_RADIUS / 180;
 
     public GeoPoint {
