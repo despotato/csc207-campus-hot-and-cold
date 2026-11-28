@@ -8,9 +8,10 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Crect x=%220%22 y=%220%22 width=%2216%22 height=%2216%22 fill=%22%231b1f3a%22/%3E%3Crect x=%226%22 y=%221%22 width=%224%22 height=%2211%22 fill=%22%23fff8e7%22/%3E%3Crect x=%225%22 y=%2211%22 width=%226%22 height=%224%22 fill=%22%23fff8e7%22/%3E%3Crect x=%226%22 y=%2210%22 width=%224%22 height=%226%22 fill=%22%23fff8e7%22/%3E%3Crect x=%227%22 y=%222%22 width=%222%22 height=%224%22 fill=%22%236f8cff%22/%3E%3Crect x=%227%22 y=%226%22 width=%222%22 height=%226%22 fill=%22%23ff4d2e%22/%3E%3Crect x=%226%22 y=%2211%22 width=%224%22 height=%223%22 fill=%22%23ff4d2e%22/%3E%3Crect x=%227%22 y=%2214%22 width=%222%22 height=%221%22 fill=%22%23ff4d2e%22/%3E%3Crect x=%2211%22 y=%223%22 width=%222%22 height=%221%22 fill=%22%23ffd23f%22/%3E%3Crect x=%2211%22 y=%226%22 width=%222%22 height=%221%22 fill=%22%23ffd23f%22/%3E%3Crect x=%2211%22 y=%229%22 width=%222%22 height=%221%22 fill=%22%23ffd23f%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
-<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+<!-- Pinned with integrity hashes: if the CDN ever served different code, the browser would refuse it. -->
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/three@0.158.0/build/three.min.js" integrity="sha384-5UGTcMIxVUKFeJH0zOS3lqMAZNBG+fCXJbi3UglUq6ABO4MQJu6rxNa+MPP+qtwq" crossorigin="anonymous"></script>
 <style>
   :root {
     --ink: #1b1f3a; --paper: #fff8e7; --hot: #ff4d2e; --warm: #ff9f1c; --cool: #4cc9f0; --cold: #6f8cff;
@@ -1497,10 +1498,13 @@ function setStudents(trails) {
 }
 
 /** Moves every student along its trail, back and forth, facing the way it walks. */
+const STUDENT_TEMP = {};   // reused every frame (filled on first use, once three.js has loaded)
 function updateStudents(seconds) {
   const students = scene3d.layer?.students;
   if (!students) return;
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1), one = new THREE.Vector3(1, 1, 1);
+  if (!STUDENT_TEMP.m) Object.assign(STUDENT_TEMP, { m: new THREE.Matrix4(), q: new THREE.Quaternion(),
+    up: new THREE.Vector3(0, 0, 1), one: new THREE.Vector3(1, 1, 1), at: new THREE.Vector3() });
+  const { m, q, up, one, at } = STUDENT_TEMP;
   students.walks.forEach((w, i) => {
     const run = (seconds * STUDENT_SPEED + w.phase) % (2 * w.len), back = run > w.len, s = back ? 2 * w.len - run : run;
     let k = 1;
@@ -1509,7 +1513,7 @@ function updateStudents(seconds) {
     const dx = (b[0] - a[0]) * (back ? -1 : 1), dy = (b[1] - a[1]) * (back ? -1 : 1);
     q.setFromAxisAngle(up, Math.atan2(-dx, dy));
     const bob = Math.abs(Math.sin(run * 2.6)) * 0.06;
-    m.compose(new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, bob), q, one);
+    m.compose(at.set(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, bob), q, one);
     for (const mesh of students.meshes) mesh.setMatrixAt(i, m);
   });
   for (const mesh of students.meshes) mesh.instanceMatrix.needsUpdate = true;
@@ -1648,7 +1652,9 @@ function buildingLayer() {
       }
       this.sun = new THREE.DirectionalLight(0xffffff, 1);
       this.sun.castShadow = true;
-      this.sun.shadow.mapSize.set(4096, 4096);
+      // 4096² soft shadows are costly on phones and tablets; 2048² there still looks crisp at street level.
+      const shadowSize = Math.min(TOUCH || PHONE.matches ? 2048 : 4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+      this.sun.shadow.mapSize.set(shadowSize, shadowSize);
       this.sun.shadow.bias = -0.0004;
       this.sun.shadow.normalBias = 0.02;
       this.sun.shadow.radius = 2;
@@ -1664,8 +1670,10 @@ function buildingLayer() {
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     },
     render(gl, matrix) {
-      this.camera.projectionMatrix = new THREE.Matrix4().fromArray(matrix).multiply(model);
-      const canvas = this.map.getCanvas(), size = this.renderer.getSize(new THREE.Vector2());
+      // Reused every frame: allocating these per frame made the garbage collector stutter.
+      const t = this.temp || (this.temp = { size: new THREE.Vector2(), inverse: new THREE.Matrix4(), eye: new THREE.Vector4() });
+      this.camera.projectionMatrix.fromArray(matrix).multiply(model);
+      const canvas = this.map.getCanvas(), size = this.renderer.getSize(t.size);
       if (size.x !== canvas.width || size.y !== canvas.height) {
         this.renderer.setPixelRatio(1);
         this.renderer.setSize(canvas.width, canvas.height, false);
@@ -1673,7 +1681,7 @@ function buildingLayer() {
       this.aimSun();
       updateStudents(performance.now() / 1000);
       // Camera position in local metres: the eye is where the projection sends w to 0 (clip-space direction 0,0,1,0).
-      const eye = new THREE.Vector4(0, 0, 1, 0).applyMatrix4(this.camera.projectionMatrix.clone().invert());
+      const eye = t.eye.set(0, 0, 1, 0).applyMatrix4(t.inverse.copy(this.camera.projectionMatrix).invert());
       PARALLAX_EYE.value.set(eye.x / eye.w, eye.y / eye.w, eye.z / eye.w);
       // Haze starts a little beyond the point the camera looks at, so everything near and mid-distance stays crisp;
       // looking straight down (the map) there's no horizon, so no haze.
@@ -3024,19 +3032,30 @@ function fillResults(r, saveError) {
  */
 const GOOGLE_EMBED_KEY = 'AIzaSyAvsJIlICraSRUOjO3RickZQwiCvsHWzuw';
 const loadImage = src => new Promise(res => { const img = new Image(); img.onload = () => res(true); img.onerror = () => res(false); img.src = src; });
-async function findClue(buildingId) {
-  const stored = (pack.cluePhotos || []).find(p => p.building === buildingId);
-  if (buildingId == null || !stored) return null;
-  if (stored.pano) {
+/**
+ * A clue photo as Java sends it (PackCatalog.view): Street View camera settings, or a stored photo's image data, and
+ * never which building it shows. On the website (no Java) the page builds the same view from its pack.
+ */
+function clueView(buildingId) {
+  const stored = buildingId == null ? null : (pack.cluePhotos || []).find(p => p.building === buildingId);
+  if (!stored) return null;
+  return stored.pano ? { pano: stored.pano, heading: stored.heading, pitch: stored.pitch, fov: stored.fov, taken: stored.taken }
+    : { src: 'packs/' + stored.file, credit: stored.credit };
+}
+async function findClue(view) {
+  if (!view) return null;
+  if (view.pano) {
     if (!GOOGLE_EMBED_KEY) return null;
-    const q = new URLSearchParams({ key: GOOGLE_EMBED_KEY, pano: stored.pano, heading: stored.heading, pitch: stored.pitch,
-      fov: stored.fov, location: `${stored.location[1]},${stored.location[0]}` });
+    // No location parameter: the pano alone places the camera, and a location in the page would give the zone away.
+    const q = new URLSearchParams({ key: GOOGLE_EMBED_KEY, pano: view.pano, heading: view.heading, pitch: view.pitch, fov: view.fov });
     return { embed: 'https://www.google.com/maps/embed/v1/streetview?' + q,
-      credit: 'Google Street View' + (stored.taken ? ' · ' + stored.taken : '') };
+      credit: 'Google Street View' + (view.taken ? ' · ' + view.taken : '') };
   }
-  const photo = { src: 'packs/' + stored.file, credit: stored.credit };
+  const photo = { src: view.src, credit: view.credit };
   return await loadImage(photo.src) ? photo : null;
 }
+/** The clue view from a start or resume answer: Java's photo view, or (website, practice) the pack's photo of a building. */
+const clueOf = body => body.cluePhoto ?? clueView(body.clueBuilding ?? null);
 function paintPhoto(el, photo) {
   el.innerHTML = '';
   el.style.backgroundImage = photo.src ? `url("${photo.src}")` : '';
@@ -3350,7 +3369,7 @@ const TUTORIAL = [
     "You have 6 checks. Your first miss points the way: a gold arrow floats over that spot and the compass marks the direction. After that each check says warmer (closer to the zone) or colder (farther), and the warmest is starred on the map. A check reaches 15 m around you. Out of checks? Your next check is a final search."],
   ['Pick a hint blind', 'EASY ×1 what you can see<br>NORMAL ×1.5 what students know<br>HARD ×2 campus history',
     "In the zone, choose a face-down hint card. Harder hints are worth more. Then click the building you think it is. You get 3 guesses."],
-  ['Score out of 1000', 'Route up to 400 (full at 80% efficiency) · guess 250/200/150<br>hint bonus up to +250 · checks saved up to 100',
+  ['Score out of 1000', 'Route up to 400 (full at 80% efficiency) · guess 250/100/25<br>hint bonus up to +250 · checks saved up to 100',
     'Walk efficiently, save checks, take harder hints and guess right first time. At the end you see the building, its story, and your route against the shortest one.'],
 ];
 // Phones and tablets have no keyboard: the same steps, told with taps and pinches.
@@ -3382,8 +3401,32 @@ $('tutNext').addEventListener('click', () => tutorialStep === TUTORIAL.length - 
 $('tutClose').addEventListener('click', closeTutorial);
 
 // ---------- static mode: the game rules in the browser (mirrors the Java domain) ----------
+/**
+ * Today's daily from the pack, for the website (the Java app never sends the schedule: it decides the daily itself).
+ * The website's packs store each day encoded under a hashed key (tools/static_site.py), so the answers aren't readable
+ * at a glance in the Network tab. Not a secret: the website's dailies are on the honour system.
+ */
+function fnv(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+function packDaily(date) {
+  if (pack.daily) return pack.daily[date] || null;
+  const code = pack.dailyCodes?.[fnv(`${pack.id}|${date}|day`).toString(16).padStart(8, '0')];
+  if (!code) return null;
+  let x = fnv(`${pack.id}|${date}|key`) || 1;
+  const bytes = atob(code);
+  let text = '';
+  for (let i = 0; i < bytes.length; i++) {
+    x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0;
+    text += String.fromCharCode(bytes.charCodeAt(i) ^ (x & 255));
+  }
+  try { return JSON.parse(text); } catch (e) { return null; }
+}
+
 const LocalRules = (() => {
-  const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 200, 150], FULL_ROUTE = 0.8;
+  const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 100, 25], FULL_ROUTE = 0.8;
   const MULT = { easy: 1, normal: 1.5, hard: 2 };
   let round = null, openCells = null;
   const ok = body => ({ status: 200, body });
@@ -3521,7 +3564,7 @@ const LocalRules = (() => {
 
   /** Today's shared puzzle from the campus pack: same target, zone and start as the Java app. */
   function startDaily() {
-    const date = campusDate(), puzzle = pack.daily?.[date];
+    const date = campusDate(), puzzle = packDaily(date);
     if (!puzzle) return fail("There's no daily puzzle today. Try unlimited mode.");
     if (store.get('claimed:' + dailyKey())) return fail("You've already played today's daily. Come back tomorrow, or play unlimited.");
     const target = pack.landmarks.find(l => l.id === puzzle.landmark), building = buildings.get(target.building);
@@ -3558,6 +3601,25 @@ const LocalRules = (() => {
     return ring.filter(p => fromCampus(p) <= limit);
   }
 
+  /**
+   * Mirrors Expedition.zoneAround: a zone around the target offering a real choice, with 4 landmark choices if its spot
+   * allows, else 3, else any real choice (targets are always landmarks, so a zone of few landmarks is easy to brute-force).
+   */
+  const ZONE_LANDMARK_TIERS = [4, 3, 0], ZONE_TRIES = 40;
+  const landmarkIds = () => new Set(pack.landmarks.map(l => l.building));
+  function zoneAround(building) {
+    const ids = landmarkIds();
+    for (const needed of ZONE_LANDMARK_TIERS) {
+      for (let i = 0; i < ZONE_TRIES; i++) {
+        const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: RADIUS };
+        const choices = zoneBuildings(zone).filter(b => b.height >= 4);
+        if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
+        if (choices.filter(b => ids.has(b.id)).length >= needed) return zone;
+      }
+    }
+    return null;
+  }
+
   function start(body = {}) {
     if (body.mode === 'daily') return startDaily();
     // Practice: a normal round, but a short walk (150 to 300 m) to a zone around a landmark with real hints.
@@ -3571,9 +3633,8 @@ const LocalRules = (() => {
       const pool = good.length && (attempt < 3500 || practising) ? good : pack.landmarks;
       const target = pool[Math.floor(Math.random() * pool.length)];
       const building = buildings.get(target.building);
-      const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: RADIUS };
-      const choices = zoneBuildings(zone).filter(b => b.height >= 4);
-      if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
+      const zone = zoneAround(building);
+      if (!zone) continue;
       const ring = open.filter(p => { const d = distOf(p, zone.centre); return d >= nearest && d <= farthest; });
       if (!ring.length) continue;
       const starts = onCampus(ring);
@@ -3621,8 +3682,8 @@ const LocalRules = (() => {
     return ok({ type: 'travelled', point: round.pos, path: round.track.slice(before), metresWalked: Math.round(round.walked) });
   }
 
-  /** Same as Java's Expedition.Check.temperature(): 40°C at the zone, a degree cooler per 20 m, floor -10°C. */
-  const temperatureFor = d => Math.max(-10, Math.min(40, Math.round(40 - d / 20)));
+  /** Same as Java's Expedition.temperatureAt: 40°C at the zone, a degree cooler per 20 m, floor -10°C, 2.5° steps. */
+  const temperatureFor = d => Math.max(-10, Math.min(40, Math.round((40 - d / 20) / 2.5) * 2.5));
 
   /** Compass bearing in degrees, 0 = north, clockwise (GeoPoint.bearingTo). */
   function bearingOf(a, b) {
@@ -3645,8 +3706,9 @@ const LocalRules = (() => {
     }
     const heat = d < 150 ? 'hot' : d < 300 ? 'warm' : d < 500 ? 'cool' : 'cold';
     const last = round.checks[round.checks.length - 1];
-    const trend = !last ? 'first' : Math.abs(d - last.metres) < 5 ? 'same' : d < last.metres ? 'warmer' : 'colder';
     const temperature = temperatureFor(d);
+    // The trend follows the readings, so it never says more than the temperature does (Expedition.check).
+    const trend = !last ? 'first' : temperature === last.temperature ? 'same' : temperature > last.temperature ? 'warmer' : 'colder';
     round.checks.push({ point: here, heat, trend, metres: d, temperature });
     // After the first miss only: a broad direction (a quarter of the compass) towards the zone (Expedition.directionAfter).
     const direction = last ? undefined : ['north', 'east', 'south', 'west'][Math.round(bearingOf(here, round.zone.centre) / 90) % 4];
@@ -3845,13 +3907,15 @@ const LocalRules = (() => {
   }
 
   return {
+    /** The practice round's zone and target, so the Java app can name its clue photo (see startRound). */
+    clueQuery: () => round && { zone: round.zone.centre, target: round.building.id },
     snapshot: () => {
       if (!round) return null;
       const { target, building, ...state } = round;
       return { ...state, targetId: target.id };
     },
     restore: state => {
-      const puzzle = pack.daily?.[campusDate()];
+      const puzzle = packDaily(campusDate());
       const target = pack.landmarks.find(l => l.id === state?.targetId);
       if (!puzzle || !target || target.id !== puzzle.landmark || !state?.id
           || !['find', 'identify'].includes(state.stage) || !Array.isArray(state.track)
@@ -3916,7 +3980,7 @@ function saveDailyRun() {
     zoneElapsed: game.zoneAt ? performance.now() - game.zoneAt : null,
     checksLeft: game.checksLeft, checkCount: game.checkCount, checks: game.checkHistory,
     trail: game.trail, zone: game.zone, hint: game.hint, guessed: [...game.guessed],
-    zoneBuildings: [...game.zoneBuildings], clueBuilding: game.clueBuilding ?? null, clueText: game.clueText ?? null, rules: STATIC ? LocalRules.snapshot() : null };
+    zoneBuildings: [...game.zoneBuildings], cluePhoto: game.cluePhotoView ?? null, clueText: game.clueText ?? null, rules: STATIC ? LocalRules.snapshot() : null };
   store.set(dailyRunKey(game.date), JSON.stringify(run));
 }
 function storedDailyResult() {
@@ -4112,7 +4176,7 @@ function renderChoices() {
     box.append(soon);
   }
   for (const b of document.querySelectorAll('#modeChoice button')) b.setAttribute('aria-checked', String(b.dataset.mode === chosenMode));
-  $('dailyDate').textContent = pack.daily ? campusDate() : '';
+  $('dailyDate').textContent = !STATIC || packDaily(campusDate()) ? campusDate() : '';
   // In the Java app, Java is the source of truth for today's daily (it survives app restarts);
   // the website keeps it in browser storage.
   const server = !STATIC && serverDaily;
@@ -4182,7 +4246,7 @@ function runFromServer(body) {
     elapsed: body.elapsedSeconds * 1000, zoneElapsed: body.zoneElapsedSeconds == null ? null : body.zoneElapsedSeconds * 1000,
     checksLeft: body.checksRemaining, checkCount: body.checks.length, checks: body.checks, trail: body.trail,
     zone: body.zone || null, hint: body.hint || null, guessed: body.guesses, zoneBuildings: body.zoneBuildings,
-    clueBuilding: body.clueBuilding ?? null, clueText: body.clueText ?? null, rules: null };
+    cluePhoto: clueOf(body), clueText: body.clueText ?? null, rules: null };
 }
 
 async function loadCampusPack() {
@@ -4208,8 +4272,8 @@ function restoreDailyRun(run) {
   game.checkHistory = run.checks || [];
   game.zone = run.zone; game.hint = run.hint;
   game.guessed = new Set(run.guessed || []); game.zoneBuildings = new Set(run.zoneBuildings || []);
-  game.clueBuilding = run.clueBuilding ?? null; game.clueText = run.clueText ?? null;
-  findClue(game.clueBuilding).then(photo => { if (game.phase !== 'done') showClue(photo, false); });
+  game.cluePhotoView = run.cluePhoto ?? clueView(run.clueBuilding ?? null); game.clueText = run.clueText ?? null;
+  findClue(game.cluePhotoView).then(photo => { if (game.phase !== 'done') showClue(photo, false); });
   pack.guessLimit = 3;
   hide('title');
   // Start from a clean slate so restoring can never draw a check twice.
@@ -4359,8 +4423,15 @@ async function startRound(practiceRound = false) {
   game.camBearing = game.heading;
   game.startedAt = performance.now();
   game.phase = 'walk';
-  game.clueBuilding = r.body.clueBuilding ?? null; game.clueText = r.body.clueText ?? null;
-  const photo = findClue(game.clueBuilding);
+  game.cluePhotoView = clueOf(r.body); game.clueText = r.body.clueText ?? null;
+  if (practice.on && !STATIC) {
+    // The Java app doesn't send which building each photo shows, so practice asks it for its own zone's clue.
+    const ask = LocalRules.clueQuery();
+    const answer = ask && await fetch('/api/practiceClue', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ campus: pack.id, ...ask }) }).then(res => res.ok ? res.json() : null).catch(() => null);
+    if (answer) { game.cluePhotoView = answer.cluePhoto ?? null; game.clueText = answer.clueText ?? game.clueText; }
+  }
+  const photo = findClue(game.cluePhotoView);
   saveDailyRun();
   renderHud();
   for (const id of ['hud', 'log', 'compass', 'mapBtn', 'checkBtn', 'controlsBtn']) show(id);
@@ -4392,7 +4463,8 @@ function openestHeading(p) {
 function resetRound() { location.reload(); }
 
 // ---------- loop ----------
-let last = performance.now();
+let last = performance.now(), studentsPainted = 0;
+const compassShown = { bearing: NaN, hint: undefined };
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
@@ -4410,21 +4482,32 @@ function frame(now) {
         zoom: Math.max(15, Math.min(21.5, map.getZoom() - lift * 1.4 * dt)) });
     }
   }
-  if (map) $('needle').style.transform = `rotate(${-map.getBearing()}deg)`;
-  if (map && game.compassHint != null) {   // the gold letter sits on the compass rim, in that direction
-    const a = (game.compassHint - map.getBearing()) * Math.PI / 180;
-    $('compassHint').style.transform = `translate(${Math.round(Math.sin(a) * 24)}px, ${Math.round(-Math.cos(a) * 24)}px)`;
+  const bearing = map ? map.getBearing() : 0;
+  if (map && (bearing !== compassShown.bearing || game.compassHint !== compassShown.hint)) {   // style writes only on change
+    compassShown.bearing = bearing; compassShown.hint = game.compassHint;
+    $('needle').style.transform = `rotate(${-bearing}deg)`;
+    if (game.compassHint != null) {   // the gold letter sits on the compass rim, in that direction
+      const a = (game.compassHint - bearing) * Math.PI / 180;
+      $('compassHint').style.transform = `translate(${Math.round(Math.sin(a) * 24)}px, ${Math.round(-Math.cos(a) * 24)}px)`;
+    }
   }
-  if (scene3d.layer?.students) map.triggerRepaint();   // students keep walking
+  // Students keep walking: about 20 redraws a second is smooth at their pace and leaves the GPU idle in between
+  // (a moving camera redraws every frame anyway).
+  if (scene3d.layer?.students && now - studentsPainted >= 50) { studentsPainted = now; map.triggerRepaint(); }
   requestAnimationFrame(frame);
 }
 
+let hudShown = '';
+/** Runs every frame while walking, so it touches the page only when something it shows has changed. */
 function renderHud() {
   const seconds = game.phase === 'walk' ? (performance.now() - game.startedAt) / 1000 : (game.zoneAt - game.startedAt) / 1000;
-  $('dist').textContent = Math.round(game.walked) + ' m';
-  $('time').textContent = clock(Math.max(0, seconds));
-  const pips = $('pips');
-  const total = game.checksLeft + game.checkCount;
+  const dist = Math.round(game.walked) + ' m', time = clock(Math.max(0, seconds));
+  const total = game.checksLeft + game.checkCount, pips = $('pips');
+  const key = [dist, time, total, game.checkCount, game.checksLeft > 0, game.phase].join('|');
+  if (key === hudShown && pips.childElementCount === total) return;
+  hudShown = key;
+  $('dist').textContent = dist;
+  $('time').textContent = time;
   if (pips.childElementCount !== total) pips.innerHTML = '<i></i>'.repeat(total);
   [...pips.children].forEach((pip, i) => pip.classList.toggle('used', i < game.checkCount));
   $('checkBtn').textContent = game.checksLeft > 0 ? 'Check' : 'Final search';
