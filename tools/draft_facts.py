@@ -64,6 +64,7 @@ try:   # python.org builds on macOS ship without system certificates
 except ImportError:
     TLS = ssl.create_default_context()
 CACHE = {}
+FAILED = []   # lookups that never answered (throttled or down): the draft says so, so it isn't silently incomplete
 
 
 def api(lang, **params):
@@ -71,7 +72,8 @@ def api(lang, **params):
     url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params)
     if url in CACHE:
         return CACHE[url]
-    for attempt in range(3):
+    time.sleep(0.3)   # one request at a time, gently: parallel runs get throttled and answer nothing
+    for attempt in range(4):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": AGENT})
             with urllib.request.urlopen(request, timeout=20, context=TLS) as r:
@@ -80,11 +82,12 @@ def api(lang, **params):
         except urllib.error.HTTPError as error:
             if error.code != 429:
                 return {}
-            time.sleep(5 * (attempt + 1))
+            time.sleep(10 * (attempt + 1))
         except OSError as error:
             if isinstance(getattr(error, "reason", None), ssl.SSLError):
                 sys.exit(f"TLS failed ({error}); pip install certifi")
             time.sleep(2)
+    FAILED.append(params.get("srsearch") or params.get("titles"))
     return {}
 
 
@@ -181,6 +184,7 @@ def main(ids):
         config = json.load(open(ROOT / "tools" / "campuses" / f"{campus}.json"))
         aliases = ALIASES.get(campus) or [index[campus]["name"].split("—")[0].strip()]
         todo = [l for l in config["landmarks"] if not l.get("facts")]
+        FAILED.clear()
         draft = {"campus": campus, "university": index[campus]["name"], "instructions": "docs/fact-drafts/README.md",
                  "landmarks": [], "no_candidates": []}
         for number, landmark in enumerate(todo, 1):
@@ -199,10 +203,12 @@ def main(ids):
             draft["landmarks"].append({"osm": landmark["osm"], "name": landmark["name"],
                                        "category": landmark.get("category"), "name_words": tokens,
                                        "candidates": found})
+        draft["lookup_failures"] = list(FAILED)   # re-run the campus if this isn't empty
         with open(out_dir / f"{campus}.json", "w") as out:
             json.dump(draft, out, ensure_ascii=False, indent=1)
         total = sum(len(l["candidates"]) for l in draft["landmarks"])
-        print(f"{campus}: {len(draft['landmarks'])}/{len(todo)} landmarks, {total} candidates")
+        print(f"{campus}: {len(draft['landmarks'])}/{len(todo)} landmarks, {total} candidates, "
+              f"{len(FAILED)} lookups failed")
 
 
 if __name__ == "__main__":
