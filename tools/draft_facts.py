@@ -1,13 +1,19 @@
-"""Drafts candidate hint facts for landmarks that have none, for a person to review. Never applies anything.
+"""Drafts candidate hint facts for landmarks that have none, for review. Never edits configs or packs.
 
 Usage: python3 -I tools/draft_facts.py <campus id> [<campus id> ...]
 
 For each landmark in tools/campuses/<id>.json without "facts", searches Wikipedia (English; French too for Québec
-campuses) for the building and keeps sentences that mention it, with its name blanked as ____ (as stored facts
-are). Writes docs/fact-drafts/<id>.md: per landmark, the source article and up to five candidates, each marked
-[well-known] (what students know) or [history] (has a year). Review rules (docs/ADD_A_CAMPUS.md): keep only true,
-specific sentences that don't name the building, edit them into the "facts" list of tools/campuses/<id>.json
-(well-known first, then historical), then run tools/apply_facts.py and tools/retarget_dailies.py from tomorrow.
+campuses) and keeps sentences that are clearly about that building:
+  - an article ABOUT the building (its title has the building's distinctive words, and it mentions the university):
+    its opening sentences; or
+  - an article about the university or its campus (it names the university): sentences that contain the building's
+    distinctive words as a phrase.
+Generic words ("Science", "Hall", "Residence", the university's own name) never count as distinctive, so a building
+named only with them ("Physics Building", "Education") gets no candidates and is listed for a manual source.
+
+Writes docs/fact-drafts/<id>.json for review (docs/fact-drafts/README.md: the rules, written for an offline reviewer
+such as Codex). Each candidate carries the original sentence and its neighbours, so it can be judged without
+the internet. tools/apply_fact_review.py checks the decisions and copies kept facts into the config.
 """
 import json
 import pathlib
@@ -21,10 +27,37 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FRENCH = {"ulaval", "umontreal", "concordia"}
-GENERIC = {"pavillon", "building", "hall", "residence", "centre", "center", "complex", "the", "of", "and", "de", "la",
-           "le", "des", "du", "for", "building-e1", "université", "university", "montréal", "faculté", "édifice"}
+# Other names the university goes by on Wikipedia; an article must use one to count as about this campus.
+ALIASES = {
+    "western": ["Western University", "University of Western Ontario", "Western Ontario"],
+    "sfu": ["Simon Fraser University", "Simon Fraser"],
+    "york": ["York University"],
+    "concordia": ["Concordia University", "Université Concordia", "Sir George Williams"],
+    "umontreal": ["Université de Montréal", "University of Montreal", "Université de Montreal"],
+    "ulaval": ["Université Laval", "Laval University"],
+    "mun": ["Memorial University"],
+    "umanitoba": ["University of Manitoba"],
+}
+GENERIC = set("""
+pavillon building buildings hall halls residence residences centre center complex the of and de la le les des du d l
+for et à au aux university université universite college campus faculty faculté édifice institute institut school
+école science sciences social engineering arts art humanities education music physics chemistry biology biological
+geological geology medical medicine health research student students dining community tower towers east west north
+south main new old library libraries bibliothèque lecture house court law dental life applied business
+administration earth ocean coastal river physical field fitness works centre theatre film fine visual graduate study
+studies pool arena stadium gym gymnasium recreation clinical skills learning public family classroom block wing annex
+centre memorial building-e1 information technology plant animal agriculture agricultural human ecology architecture
+architectural structures structures entomology optics optique photonique laser scientifique sciences médecine
+dentaire nordique milieu vie mall west east tower towers dining commons strand
+""".split())
+# A title with the building's words is about the building only if it also names a kind of building
+# ("Saugeen–Maitland Hall"), not a person or place ("John Robarts", "Delaware").
+BUILDING_WORDS = set("""
+hall building library centre center college residence pavillon tower house institute arena gallery theatre theater
+auditorium complex chapel stadium gymnasium bibliothèque édifice
+""".split())
 YEAR = re.compile(r"\b(1[6-9]|20)\d\d\b")
-AGENT = "campus-hot-and-cold-fact-drafts/1.0 (educational project)"
+AGENT = "campus-hot-and-cold-fact-drafts/2.0 (educational project)"
 try:   # python.org builds on macOS ship without system certificates
     import certifi
     TLS = ssl.create_default_context(cafile=certifi.where())
@@ -41,7 +74,7 @@ def api(lang, **params):
     for attempt in range(3):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": AGENT})
-            with urllib.request.urlopen(request, timeout=15, context=TLS) as r:
+            with urllib.request.urlopen(request, timeout=20, context=TLS) as r:
                 CACHE[url] = json.load(r)
                 return CACHE[url]
         except urllib.error.HTTPError as error:
@@ -55,14 +88,31 @@ def api(lang, **params):
     return {}
 
 
-def core_tokens(name):
+def words(text):
+    return [w for w in re.split(r"[\s\-–,.'’/&()]+", text) if w]
+
+
+def distinctive(name, aliases):
+    """The building's own words: not generic, not the university's, not 1-2 letter codes ("CL", "FG")."""
+    own = {w.lower() for alias in aliases for w in words(alias)}
     name = re.sub(r"\(.*?\)", " ", name)
-    # Two-letter building codes ("CL", "FG") match far too much.
-    return [t for t in re.split(r"[\s\-–,.'’/&()]+", name) if t and t.lower() not in GENERIC and len(t) > 2]
+    return [w for w in words(name) if len(w) > 2 and w.lower() not in GENERIC and w.lower() not in own]
 
 
-def mentions(sentence, tokens):
-    return bool(tokens) and all(re.search(r"(?<!\w)" + re.escape(t) + r"(?!\w)", sentence, re.I) for t in tokens)
+def has_phrase(text, tokens):
+    """The tokens in order as a phrase (any spaces or hyphens between them), as whole words with their capitals (names
+    are proper nouns: "Little" must not match "a little")."""
+    pattern = r"(?<!\w)" + r"[\s\-–.]+".join(re.escape(t) for t in tokens) + r"(?!\w)"
+    return re.search(pattern, text) is not None
+
+
+def names_university(text, aliases):
+    return any(re.search(re.escape(alias), text, re.I) for alias in aliases)
+
+
+def sentences(text):
+    text = re.sub(r"\n+=+[^=]+=+\n+", "\n", text)
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«\"])", text) if s.strip()]
 
 
 def blank(sentence, name, tokens):
@@ -70,48 +120,57 @@ def blank(sentence, name, tokens):
     for variant in sorted({name, re.sub(r"\(.*?\)", "", name).strip(), " ".join(tokens)}, key=len, reverse=True):
         if variant:
             out = re.sub(re.escape(variant), "____", out, flags=re.I)
-    for t in tokens:   # anything left of the name still gives it away
-        out = re.sub(r"\b" + re.escape(t) + r"\b", "____", out, flags=re.I)
-    return re.sub(r"(____[\s\-]*)+", "____ ", out).strip()
+    for t in tokens:   # any word of the name left over still gives it away
+        out = re.sub(r"(?<!\w)" + re.escape(t) + r"(?!\w)", "____", out, flags=re.I)
+    return re.sub(r"(____[\s\-–]*)+", "____ ", out).strip()
 
 
-def sentences(text):
-    text = re.sub(r"\n+=+[^=]+=+\n+", "\n", text)
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«\"])", text) if 30 <= len(s.strip()) <= 260]
-
-
-def university_word(university):
-    """The university's distinctive word ("Concordia", "Laval", "Western"), which a relevant article mentions."""
-    words = [w for w in re.split(r"[\s,.'’]+", university) if len(w) > 3 and w.lower() not in
-             {"university", "université", "universite", "college", "of", "main", "campus", "ontario"}]
-    return words[0] if words else university
-
-
-def candidates(landmark, university, lang):
-    name, tokens = landmark["name"], core_tokens(landmark["name"])
-    if not tokens:
-        return None, []
-    query = landmark.get("wikipedia") or f'"{" ".join(tokens)}" {university}'
-    hits = api(lang, action="query", list="search", srsearch=query, srlimit=3).get("query", {}).get("search", [])
-    for hit in hits:
-        page = api(lang, action="query", prop="extracts", explaintext=1, titles=hit["title"])
-        pages = page.get("query", {}).get("pages", [])
-        text = pages[0].get("extract", "") if pages else ""
-        if not mentions(text, [university_word(university)]):
-            continue   # another place with a similar name
-        about = mentions(hit["title"], tokens)   # an article about the building itself: its lead counts too
-        found = []
-        for i, s in enumerate(sentences(text)):
-            if (about and i < 8) or mentions(s, tokens):
-                fact = blank(s, name, tokens)
-                if "____" in fact or about:
-                    found.append(("history" if YEAR.search(fact) else "well-known", fact))
-            if len(found) >= 5:
-                break
-        if found:
-            return f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(hit["title"].replace(" ", "_")), found
-        time.sleep(0.2)
-    return None, []
+def candidates(landmark, aliases, lang):
+    name = landmark["name"]
+    tokens = distinctive(name, aliases)
+    full = words(re.sub(r"\(.*?\)", " ", name))   # the whole name: a sentence elsewhere must use all of it
+    if len(full) < 2 and not tokens:
+        return None, "too generic to search"
+    found = []
+    seen = set()
+    queries = [landmark["wikipedia"]] if landmark.get("wikipedia") else []
+    queries.append(f'"{" ".join(tokens or full)}" {aliases[0]}')
+    for query in queries:
+        hits = api(lang, action="query", list="search", srsearch=query, srlimit=4).get("query", {}).get("search", [])
+        for hit in hits:
+            title = hit["title"]
+            if title in seen:
+                continue
+            seen.add(title)
+            page = api(lang, action="query", prop="extracts", explaintext=1, titles=title)
+            pages = page.get("query", {}).get("pages", [])
+            text = pages[0].get("extract", "") if pages else ""
+            if not text or not names_university(text, aliases):
+                continue   # not this university: a namesake elsewhere
+            names_building = any(w.lower() in BUILDING_WORDS for w in words(title))
+            about = title == landmark.get("wikipedia") or (bool(tokens) and has_phrase(title, tokens) and names_building)
+            parts = sentences(text)
+            for i, sentence in enumerate(parts):
+                if not 30 <= len(sentence) <= 260:
+                    continue
+                if not ((about and i < 6) or has_phrase(sentence, full)):
+                    continue
+                fact = blank(sentence, name, tokens or full)
+                if fact.count("____") > 2 or len(fact.replace("____", "").strip()) < 25:
+                    continue   # mostly the name: nothing left to learn
+                found.append({
+                    "kind": "history" if YEAR.search(sentence) else "well-known",
+                    "source": {"title": title, "url": f"https://{lang}.wikipedia.org/wiki/"
+                               + urllib.parse.quote(title.replace(" ", "_")), "about_the_building": about},
+                    "original": sentence,
+                    "context": " ".join(parts[max(0, i - 1):i + 2]),
+                    "fact": fact,
+                    "decision": None,
+                })
+                if len(found) >= 6:
+                    return tokens, found
+            time.sleep(0.2)
+    return tokens, found
 
 
 def main(ids):
@@ -120,31 +179,30 @@ def main(ids):
     out_dir.mkdir(parents=True, exist_ok=True)
     for campus in ids:
         config = json.load(open(ROOT / "tools" / "campuses" / f"{campus}.json"))
-        university = index[campus]["name"].split("—")[0].strip()
-        lines = [f"# Fact drafts: {index[campus]['name']}", "",
-                 "Drafted by tools/draft_facts.py from Wikipedia. **Unreviewed: nothing here is in the game yet.**",
-                 "Keep only true, specific sentences that don't give the name away; copy them into the landmark's",
-                 f"`facts` in tools/campuses/{campus}.json (well-known first, then history). `____` is the blanked name.", ""]
-        empty = []
+        aliases = ALIASES.get(campus) or [index[campus]["name"].split("—")[0].strip()]
         todo = [l for l in config["landmarks"] if not l.get("facts")]
+        draft = {"campus": campus, "university": index[campus]["name"], "instructions": "docs/fact-drafts/README.md",
+                 "landmarks": [], "no_candidates": []}
         for number, landmark in enumerate(todo, 1):
             print(f"  {campus} {number}/{len(todo)} {landmark['name']}", flush=True)
-            source, found = None, []
+            tokens, found = None, []
             for lang in (["en", "fr"] if campus in FRENCH else ["en"]):
-                source, found = candidates(landmark, university, lang)
-                if found:
+                tokens, found = candidates(landmark, aliases, lang)
+                if isinstance(found, list) and found:
                     break
-            if not found:
-                empty.append(landmark["name"])
+            if not isinstance(found, list) or not found:
+                reason = found if isinstance(found, str) else "no sentence about it on Wikipedia"
+                draft["no_candidates"].append({"osm": landmark["osm"], "name": landmark["name"], "reason": reason})
                 continue
-            lines += [f"## {landmark['name']}  (`{landmark['osm']}`)", f"Source: {source}", ""]
-            lines += [f"- [ ] [{kind}] {fact}" for kind, fact in found]
-            lines.append("")
-        lines += ["## No candidates found", "",
-                  "These need a source by hand (campus website, building history page) or stay fact-free:", ""]
-        lines += [f"- {name}" for name in empty] or ["- (none)"]
-        (out_dir / f"{campus}.md").write_text("\n".join(lines) + "\n")
-        print(f"{campus}: {len(todo) - len(empty)}/{len(todo)} landmarks with candidates")
+            for n, candidate in enumerate(found, 1):
+                candidate["id"] = f"{landmark['osm']}-{n}"
+            draft["landmarks"].append({"osm": landmark["osm"], "name": landmark["name"],
+                                       "category": landmark.get("category"), "name_words": tokens,
+                                       "candidates": found})
+        with open(out_dir / f"{campus}.json", "w") as out:
+            json.dump(draft, out, ensure_ascii=False, indent=1)
+        total = sum(len(l["candidates"]) for l in draft["landmarks"])
+        print(f"{campus}: {len(draft['landmarks'])}/{len(todo)} landmarks, {total} candidates")
 
 
 if __name__ == "__main__":
