@@ -587,6 +587,27 @@ class ExpeditionTest {
         assertFalse(Expedition.offersARealChoice(map, new Zone(at(1000, 75), 50)), "too few within 50 m");
     }
 
+    @Test void zonesHoldAsManyLandmarksAsTheTargetsSpotAllows() {
+        // North, East and West Hall become landmarks too: a zone can hold four landmark choices, so it always does.
+        CampusMap base = campus();
+        List<CampusLandmark> landmarks = new ArrayList<>(base.landmarks());
+        landmarks.add(new CampusLandmark(3, 2, "North Hall", "Lecture", null));
+        landmarks.add(new CampusLandmark(4, 3, "East Hall", "Lecture", null));
+        landmarks.add(new CampusLandmark(5, 4, "West Hall", "Lecture", null));
+        CampusMap rich = new CampusMap("campus", "Test campus", java.time.ZoneOffset.UTC, java.util.Map.of(),
+                List.copyOf(base.buildingsIn(new Zone(at(600, 90), 5000))), landmarks, base.openSpace(), Set.of());
+        for (int seed = 0; seed < 20; seed++) {
+            Zone zone = Expedition.zoneAround(Difficulty.NORMAL, rich, rich.landmarks().getFirst(), new Random(seed))
+                    .orElseThrow();
+            assertEquals(4, Expedition.landmarkChoices(rich, zone), "seed " + seed);
+        }
+        // With only the target as a landmark nearby, the zone falls back to any real choice instead of failing.
+        Zone sparse = Expedition.zoneAround(Difficulty.NORMAL, base, base.landmarks().getFirst(), new Random(1))
+                .orElseThrow();
+        assertEquals(1, Expedition.landmarkChoices(base, sparse));
+        assertTrue(Expedition.offersARealChoice(base, sparse));
+    }
+
     @Test void theDailyPuzzleIsTheSameForEveryone() {
         CampusMap map = TestCampus.withDaily();
         Expedition first = Expedition.daily(map, TestCampus.DAILY_DATE, T0);

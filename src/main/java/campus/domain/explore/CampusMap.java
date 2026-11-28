@@ -171,6 +171,11 @@ public final class CampusMap {
         return cluePhotos.contains(buildingId);
     }
 
+    /** Whether the building is a landmark's (a possible target). */
+    public boolean isLandmark(int buildingId) {
+        return landmarks.stream().anyMatch(landmark -> landmark.buildingId() == buildingId);
+    }
+
     /** Buildings whose centre lies inside the zone: the choices for stage two. */
     public List<Building> buildingsIn(Zone zone) {
         return buildings.values().stream().filter(building -> zone.contains(building.centre()))

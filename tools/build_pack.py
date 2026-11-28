@@ -267,24 +267,48 @@ def start_network(buildings, coords, edges, lat0, start_bounds=None):
     return network, clear
 
 
+# Mirrors Expedition.ZONE_LANDMARK_TIERS: targets are always landmarks, so a zone tries for 4 landmark choices, then 3,
+# then any real choice (a zone of few landmarks lets a player guess every one).
+ZONE_LANDMARK_TIERS, ZONE_TRIES = (4, 3, 0), 40
+
+
+def zone_choices(buildings, zone, lat0):
+    return [b for b in buildings if b["height"] >= 4 and metres([b["lon"], b["lat"]], zone, lat0) <= ZONE_RADIUS]
+
+
+def real_choice(choices):
+    return len(choices) >= 5 and sum(1 for b in choices if b["name"]) >= 3
+
+
+def zone_around(target, buildings, landmark_buildings, network, lat0, rng):
+    """A zone centre near the target building with as many landmark choices as its spot allows, else None."""
+    centre = [target["lon"], target["lat"]]
+    for needed in ZONE_LANDMARK_TIERS:
+        for _ in range(ZONE_TRIES):
+            zone = offset(centre, rng.uniform(0, 360), rng.uniform(0, 50), lat0)
+            choices = zone_choices(buildings, zone, lat0)
+            if not real_choice(choices) or sum(1 for b in choices if b["id"] in landmark_buildings) < needed:
+                continue
+            if any(metres(p, zone, lat0) <= ZONE_RADIUS - 10 for p in network):
+                return zone
+    return None
+
+
 def daily_schedule(buildings, landmarks, coords, edges, lat0, campus_id, daily_from, start_bounds=None,
                    all_landmarks=None):
     """Deterministic daily puzzles. Starts are footpath points on the main network, clear of buildings."""
     network, clear = start_network(buildings, coords, edges, lat0, start_bounds)
     by_id = {b["id"]: b for b in buildings}
     landmark_centres = [[by_id[l["building"]]["lon"], by_id[l["building"]]["lat"]] for l in all_landmarks or landmarks]
+    landmark_buildings = {l["building"] for l in all_landmarks or landmarks}
     schedule = {}
     for day in range(DAILY_DAYS):
         date = (daily_from + datetime.timedelta(days=day)).isoformat()
         rng = random.Random(int(hashlib.sha256((campus_id + date).encode()).hexdigest(), 16))
         for _ in range(4000):   # sparse campuses need more tries; earlier days are unaffected (same sequence)
             landmark = rng.choice(landmarks)
-            centre = [by_id[landmark["building"]]["lon"], by_id[landmark["building"]]["lat"]]
-            zone = offset(centre, rng.uniform(0, 360), rng.uniform(0, 50), lat0)
-            choices = [b for b in buildings if b["height"] >= 4 and metres([b["lon"], b["lat"]], zone, lat0) <= ZONE_RADIUS]
-            if len(choices) < 5 or sum(1 for b in choices if b["name"]) < 3:
-                continue
-            if not any(metres(p, zone, lat0) <= ZONE_RADIUS - 10 for p in network):
+            zone = zone_around(by_id[landmark["building"]], buildings, landmark_buildings, network, lat0, rng)
+            if zone is None:
                 continue
             starts = on_campus([p for p in network if MIN_START <= metres(p, zone, lat0) <= MAX_START],
                                landmark_centres, lat0)

@@ -40,6 +40,14 @@ public final class Expedition {
     static final int MIN_ZONE_BUILDINGS = 5;
     static final int MIN_NAMED_ZONE_BUILDINGS = 3;
     static final double MIN_CHOICE_HEIGHT = 4;
+    /**
+     * Targets are always landmarks, so a zone with only a few landmark buildings lets a player guess every one of them.
+     * A zone tries for this many landmark choices first, then one fewer, then any real choice (a target in a sparse part
+     * of campus still gets rounds; the zone just holds as many landmarks as its spot allows).
+     */
+    static final int[] ZONE_LANDMARK_TIERS = {4, 3, 0};
+    /** Zone placements tried per tier for one target. */
+    static final int ZONE_TRIES = 40;
 
     public enum Stage { FIND_ZONE, IDENTIFY, FINISHED }
 
@@ -228,11 +236,8 @@ public final class Expedition {
         for (int attempt = 0; attempt < 5000; attempt++) {
             List<CampusLandmark> targets = attempt < 3500 ? preferred : map.landmarks();
             CampusLandmark target = targets.get(random.nextInt(targets.size()));
-            GeoPoint targetCentre = map.buildingOf(target).centre();
-            Zone zone = new Zone(targetCentre.offset(random.nextDouble(360),
-                    random.nextDouble(Math.min(MAX_ZONE_OFFSET, difficulty.zoneRadius() * 0.6))),
-                    difficulty.zoneRadius());
-            if (!offersARealChoice(map, zone)) {
+            Zone zone = zoneAround(difficulty, map, target, random).orElse(null);
+            if (zone == null) {
                 continue;
             }
             List<GeoPoint> starts = open.stream().filter(point -> {
@@ -267,6 +272,32 @@ public final class Expedition {
             }
         }
         return chosen;
+    }
+
+    /**
+     * A zone around the target offering a real choice, with as many landmark choices as the target's spot allows (see
+     * {@link #ZONE_LANDMARK_TIERS}); empty if no placement offers a real choice.
+     */
+    static Optional<Zone> zoneAround(Difficulty difficulty, CampusMap map, CampusLandmark target,
+                                     RandomGenerator random) {
+        GeoPoint targetCentre = map.buildingOf(target).centre();
+        double maxOffset = Math.min(MAX_ZONE_OFFSET, difficulty.zoneRadius() * 0.6);
+        for (int landmarks : ZONE_LANDMARK_TIERS) {
+            for (int i = 0; i < ZONE_TRIES; i++) {
+                Zone zone = new Zone(targetCentre.offset(random.nextDouble(360), random.nextDouble(maxOffset)),
+                        difficulty.zoneRadius());
+                if (offersARealChoice(map, zone) && landmarkChoices(map, zone) >= landmarks) {
+                    return Optional.of(zone);
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** The landmark buildings (possible targets) among the zone's choices. */
+    static long landmarkChoices(CampusMap map, Zone zone) {
+        return map.buildingsIn(zone).stream()
+                .filter(building -> building.height() >= MIN_CHOICE_HEIGHT && map.isLandmark(building.id())).count();
     }
 
     static boolean offersARealChoice(CampusMap map, Zone zone) {

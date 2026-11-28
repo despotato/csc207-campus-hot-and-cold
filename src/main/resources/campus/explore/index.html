@@ -3562,6 +3562,25 @@ const LocalRules = (() => {
     return ring.filter(p => fromCampus(p) <= limit);
   }
 
+  /**
+   * Mirrors Expedition.zoneAround: a zone around the target offering a real choice, with 4 landmark choices if its spot
+   * allows, else 3, else any real choice (targets are always landmarks, so a zone of few landmarks is easy to brute-force).
+   */
+  const ZONE_LANDMARK_TIERS = [4, 3, 0], ZONE_TRIES = 40;
+  const landmarkIds = () => new Set(pack.landmarks.map(l => l.building));
+  function zoneAround(building) {
+    const ids = landmarkIds();
+    for (const needed of ZONE_LANDMARK_TIERS) {
+      for (let i = 0; i < ZONE_TRIES; i++) {
+        const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: RADIUS };
+        const choices = zoneBuildings(zone).filter(b => b.height >= 4);
+        if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
+        if (choices.filter(b => ids.has(b.id)).length >= needed) return zone;
+      }
+    }
+    return null;
+  }
+
   function start(body = {}) {
     if (body.mode === 'daily') return startDaily();
     // Practice: a normal round, but a short walk (150 to 300 m) to a zone around a landmark with real hints.
@@ -3575,9 +3594,8 @@ const LocalRules = (() => {
       const pool = good.length && (attempt < 3500 || practising) ? good : pack.landmarks;
       const target = pool[Math.floor(Math.random() * pool.length)];
       const building = buildings.get(target.building);
-      const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: RADIUS };
-      const choices = zoneBuildings(zone).filter(b => b.height >= 4);
-      if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
+      const zone = zoneAround(building);
+      if (!zone) continue;
       const ring = open.filter(p => { const d = distOf(p, zone.centre); return d >= nearest && d <= farthest; });
       if (!ring.length) continue;
       const starts = onCampus(ring);
