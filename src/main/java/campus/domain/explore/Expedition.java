@@ -610,11 +610,23 @@ public final class Expedition {
         return new ZoneClue(map, zone, target.buildingId()).text();
     }
 
-    /**
-     * The zone clue (photographed building, written clue) for any zone and target on the map, e.g. a practice round the
-     * page runs itself. Same rules as a real round's {@link #clueBuilding()} and {@link #clueText()}.
-     */
+    /** The zone clue (photographed building, written clue) for a zone and target, as {@link #clueBuilding()} etc. */
     public record ClueFor(Optional<Integer> building, Optional<String> text) { }
+
+    /** Practice: an ordinary round's rules with a short walk (150 to 300 m) to the zone. */
+    static final Difficulty PRACTICE = new Difficulty("practice", 6, 90, 150, 300);
+
+    /**
+     * A practice round chosen here (target, zone, start and its clue) for the page to play on its own copy of the
+     * rules. The page is told the answer: practice is never scored, and choosing it here means there's no way to ask
+     * for the clue of an arbitrary zone (which would let a script match a real round's photo to its zone).
+     */
+    public record Practice(CampusLandmark target, Zone zone, GeoPoint start, ClueFor clue) { }
+
+    public static Practice practice(CampusMap map, RandomGenerator random, Instant now) {
+        Expedition round = begin(PRACTICE, map, random, now);
+        return new Practice(round.target, round.zone, round.start, clueFor(map, round.zone, round.target.buildingId()));
+    }
 
     public static ClueFor clueFor(CampusMap map, Zone zone, int targetBuilding) {
         ZoneClue clue = new ZoneClue(map, zone, targetBuilding);

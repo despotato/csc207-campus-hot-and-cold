@@ -84,10 +84,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
                 }
             }
             case ExploreResponse.Resumed resumed -> resumed(resumed, body);
-            case ExploreResponse.PracticeClue clue -> {
-                body.put("type", "practiceClue");
-                putClue(body, clue.campusId(), clue.clueBuilding(), clue.clueText());
-            }
+            case ExploreResponse.PracticeRound practice -> practice(practice, body);
             case ExploreResponse.Traffic traffic -> {
                 body.put("type", "traffic");
                 body.put("campusId", traffic.campusId());
@@ -192,6 +189,16 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         if (clueText != null) {
             body.put("clueText", clueText);
         }
+    }
+
+    private void practice(ExploreResponse.PracticeRound practice, Map<String, Object> body) {
+        body.put("type", "practice");
+        body.put("campusId", practice.campusId());
+        body.put("target", practice.targetLandmarkId());
+        body.put("zone", point(practice.zoneCentre()));
+        body.put("radius", practice.zoneRadius());
+        body.put("start", point(practice.start()));
+        putClue(body, practice.campusId(), practice.clueBuilding(), practice.clueText());
     }
 
     private void resumed(ExploreResponse.Resumed r, Map<String, Object> body) {

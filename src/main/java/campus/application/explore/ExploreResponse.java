@@ -21,8 +21,12 @@ public sealed interface ExploreResponse {
 
     record Moved(double metresWalked, long elapsedSeconds) implements ExploreResponse { }
 
-    /** A practice round's clue (see {@link PracticeClueInputBoundary}); fields as in {@link Started}. */
-    record PracticeClue(String campusId, Integer clueBuilding, String clueText) implements ExploreResponse { }
+    /**
+     * A practice round for the page to play itself (see {@link PracticeInputBoundary}): its answer included, since
+     * practice is never scored. Clue fields as in {@link Started}.
+     */
+    record PracticeRound(String campusId, int targetLandmarkId, GeoPoint zoneCentre, double zoneRadius, GeoPoint start,
+                         Integer clueBuilding, String clueText) implements ExploreResponse { }
 
     /** Fast travel finished at {@code position}, walking {@code path} (charged as walked distance). */
     record Travelled(GeoPoint position, List<GeoPoint> path, double metresWalked, long elapsedSeconds)

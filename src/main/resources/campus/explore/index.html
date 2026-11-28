@@ -3576,6 +3576,16 @@ const LocalRules = (() => {
     return begin(target, building, zone, startPoint, route, 'daily', date);
   }
 
+  /** A practice round the Java app chose (see startRound): its target, zone and start, played here. */
+  function startGiven(given) {
+    const target = pack.landmarks.find(l => l.id === given.target), building = target && buildings.get(target.building);
+    const zone = { centre: given.zone, radius: given.radius || RADIUS }, startPoint = nearestOpen(given.start, 8);
+    const route = building && startPoint && shortestRoute(startPoint, p => playerInZone(zone, p),
+      p => Math.max(0, distOf(p, zone.centre) - zone.radius - PLAYER_RADIUS), 300000);
+    if (!route) return fail('Could not set up a practice round. Please retry.');
+    return begin(target, building, zone, startPoint, route, 'practice', null);
+  }
+
   function begin(target, building, zone, startPoint, route, mode, date) {
     round = { id: String(Date.now()) + Math.random().toString(16).slice(2), target, building, zone, pos: startPoint,
       start: startPoint, walked: 0, track: [startPoint], checks: [], guesses: [], stage: 'find', hint: null,
@@ -3622,6 +3632,7 @@ const LocalRules = (() => {
 
   function start(body = {}) {
     if (body.mode === 'daily') return startDaily();
+    if (body.mode === 'practice' && body.given) return startGiven(body.given);
     // Practice: a normal round, but a short walk (150 to 300 m) to a zone around a landmark with real hints.
     const practising = body.mode === 'practice', nearest = practising ? 150 : MIN_START, farthest = practising ? 300 : MAX_START;
     const open = cells();
@@ -3907,8 +3918,6 @@ const LocalRules = (() => {
   }
 
   return {
-    /** The practice round's zone and target, so the Java app can name its clue photo (see startRound). */
-    clueQuery: () => round && { zone: round.zone.centre, target: round.building.id },
     snapshot: () => {
       if (!round) return null;
       const { target, building, ...state } = round;
@@ -4407,7 +4416,12 @@ async function startRound(practiceRound = false) {
     }
   }
   game.phase = 'starting';
-  const r = await api('start', { campus: pack.id, mode: practice.on ? 'practice' : chosenMode, difficulty: $('difficulty').dataset.value || 'normal' });
+  // In the Java app, Java chooses the practice round (the page isn't told which building each clue photo shows, so it
+  // can't make a practice clue); the page then plays it on its own copy of the rules, like the website does.
+  const given = practice.on && !STATIC ? await fetch('/api/practice', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ campus: pack.id }) })
+    .then(res => res.ok ? res.json() : null).catch(() => null) : null;
+  const r = await api('start', { campus: pack.id, mode: practice.on ? 'practice' : chosenMode, difficulty: $('difficulty').dataset.value || 'normal', given });
   if (r.status !== 200) { game.phase = 'title'; $('loading').textContent = r.body.error || 'Could not start. Retry.'; return; }
   hide('title');
   game.orbiting = false;
@@ -4424,13 +4438,7 @@ async function startRound(practiceRound = false) {
   game.startedAt = performance.now();
   game.phase = 'walk';
   game.cluePhotoView = clueOf(r.body); game.clueText = r.body.clueText ?? null;
-  if (practice.on && !STATIC) {
-    // The Java app doesn't send which building each photo shows, so practice asks it for its own zone's clue.
-    const ask = LocalRules.clueQuery();
-    const answer = ask && await fetch('/api/practiceClue', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ campus: pack.id, ...ask }) }).then(res => res.ok ? res.json() : null).catch(() => null);
-    if (answer) { game.cluePhotoView = answer.cluePhoto ?? null; game.clueText = answer.clueText ?? game.clueText; }
-  }
+  if (given) { game.cluePhotoView = given.cluePhoto ?? null; game.clueText = given.clueText ?? null; }
   const photo = findClue(game.cluePhotoView);
   saveDailyRun();
   renderHud();

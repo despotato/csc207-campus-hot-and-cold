@@ -19,7 +19,7 @@ import campus.application.explore.DailyRunInteractor;
 import campus.application.explore.ExpeditionSession;
 import campus.application.explore.GuessBuildingInteractor;
 import campus.application.explore.MoveInteractor;
-import campus.application.explore.PracticeClueInteractor;
+import campus.application.explore.PracticeInteractor;
 import campus.application.explore.ReviewExploreHistoryInteractor;
 import campus.application.explore.RoundFinisher;
 import campus.application.explore.StartExpeditionInteractor;
@@ -118,7 +118,7 @@ public final class Main {
         var dailyRun = new DailyRunInteractor(campuses, dailyAttempts, dailyRuns, session, finisher, clock, presenter);
         controller.withDailyRuns(dailyRun, dailyRun);
         controller.withTraffic(new CampusTrafficInteractor(trails, presenter));
-        controller.withPracticeClues(new PracticeClueInteractor(campuses, presenter));
+        controller.withPractice(new PracticeInteractor(campuses, RandomGenerator.getDefault(), clock, presenter));
         Integer chosenPort = Integer.getInteger("campus.explore.port");
         // Debug only: the hidden zone and a shortest route to it, so automated visual tests can walk there.
         Supplier<Map<String, Object>> debug = Boolean.getBoolean("campus.explore.debug") ? () ->
