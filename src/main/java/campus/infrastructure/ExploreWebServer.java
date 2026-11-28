@@ -70,21 +70,30 @@ public final class ExploreWebServer implements AutoCloseable {
                 send(exchange, 403, "text/plain", "Forbidden".getBytes(StandardCharsets.UTF_8));
                 return;
             }
-            String path = exchange.getRequestURI().getPath();
-            String method = exchange.getRequestMethod();
-            if ("GET".equals(method) && ("/".equals(path) || "/index.html".equals(path))) {
-                send(exchange, 200, "text/html; charset=utf-8", page());
-            } else if ("GET".equals(method) && path.startsWith("/packs/")) {
-                packFile(exchange, path);
-            } else if ("GET".equals(method) && SOUND.matcher(path).matches()) {
-                soundFile(exchange, path);
-            } else if ("GET".equals(method) && "/api/debug".equals(path) && debug != null) {
-                json(exchange, 200, debug.get());
-            } else if (path.startsWith("/api/")) {
-                api(exchange, path.substring("/api/".length()), "http://" + host);
-            } else {
-                send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
+            try {
+                dispatch(exchange, host);
+            } catch (RuntimeException unexpected) {
+                // A bug must still answer (the page shows the error) rather than drop the connection.
+                json(exchange, 500, Map.of("type", "error", "error", "Something went wrong. Please retry."));
             }
+        }
+    }
+
+    private void dispatch(HttpExchange exchange, String host) throws IOException {
+        String path = exchange.getRequestURI().getPath();
+        String method = exchange.getRequestMethod();
+        if ("GET".equals(method) && ("/".equals(path) || "/index.html".equals(path))) {
+            send(exchange, 200, "text/html; charset=utf-8", page());
+        } else if ("GET".equals(method) && path.startsWith("/packs/")) {
+            packFile(exchange, path);
+        } else if ("GET".equals(method) && SOUND.matcher(path).matches()) {
+            soundFile(exchange, path);
+        } else if ("GET".equals(method) && "/api/debug".equals(path) && debug != null) {
+            json(exchange, 200, debug.get());
+        } else if (path.startsWith("/api/")) {
+            api(exchange, path.substring("/api/".length()), "http://" + host);
+        } else {
+            send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
         }
     }
 

@@ -113,6 +113,8 @@ class ExploreWebServerTest {
                 "simple cross-site form posts can't reach the API");
         assertEquals(405, send(HttpRequest.newBuilder(server.address().resolve("/api/start"))).statusCode());
         assertEquals(400, send(post("start", "{not json")).statusCode());
+        assertEquals(400, send(post("start", "[".repeat(8000) + "]".repeat(8000))).statusCode(),
+                "deep nesting is refused instead of overflowing the stack");
         assertEquals(413, send(post("start", "{\"x\":\"" + "a".repeat(20_000) + "\"}")).statusCode());
         var raw = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.address().getPort() + "/"));
         assertEquals(200, send(raw).statusCode());
