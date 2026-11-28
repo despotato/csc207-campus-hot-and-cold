@@ -1,0 +1,318 @@
+{
+ "campus": "york",
+ "university": "York University — Keele campus",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "w157967627",
+   "name": "Accolade East",
+   "category": "Teaching",
+   "name_words": [
+    "Accolade"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Keele Campus of York University",
+      "url": "https://en.wikipedia.org/wiki/Keele_Campus_of_York_University",
+      "about_the_building": false
+     },
+     "original": "Both the Department of Music and the Department of Dance have a new home with facilities in Accolade East.",
+     "context": "Complementing the facilities of the Faculty of Fine Arts in the Joan & Martin Goldfarb Centre for Fine Arts, Burton Auditorium, the Centre for Film and Theatre, and the Technology-Enhanced Learning Building, Accolade brings all seven fine arts departments together. Both the Department of Music and the Department of Dance have a new home with facilities in Accolade East. The Art Gallery of York University has also moved into Accolade East.",
+     "fact": "Both the Department of Music and the Department of Dance have a new home with facilities in ____ .",
+     "decision": null,
+     "id": "w157967627-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Keele Campus of York University",
+      "url": "https://en.wikipedia.org/wiki/Keele_Campus_of_York_University",
+      "about_the_building": false
+     },
+     "original": "The Art Gallery of York University has also moved into Accolade East.",
+     "context": "Both the Department of Music and the Department of Dance have a new home with facilities in Accolade East. The Art Gallery of York University has also moved into Accolade East. Located east of the Centre for Film and Theatre, facing the Schulich School of Business, Accolade East features exhibition and performing arts facilities, The Sandra Faire and Ivan Fecan Theatre, and The Recital Hall, including the main box office, as well as classrooms and an open-access computer laboratory serving the entire university.",
+     "fact": "The Art Gallery of York University has also moved into ____ .",
+     "decision": null,
+     "id": "w157967627-2"
+    }
+   ]
+  },
+  {
+   "osm": "w29003554",
+   "name": "Victor Phillip Dahdaleh Building",
+   "category": "Teaching",
+   "name_words": [
+    "Victor",
+    "Phillip",
+    "Dahdaleh"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Seneca Polytechnic",
+      "url": "https://en.wikipedia.org/wiki/Seneca_Polytechnic",
+      "about_the_building": false
+     },
+     "original": "Seneca also shares the Victor Phillip Dahdaleh Building (formerly known as TEL building) with York University.",
+     "context": "Quinlan Building, designed by architect Raymond Moriyama and named after Seneca's third president Steve Quinlan. Seneca also shares the Victor Phillip Dahdaleh Building (formerly known as TEL building) with York University. Several schools are located at this campus, including the Schools of Creative Arts and Animation, Media, Biological Sciences and Applied Chemistry, English and Liberal Studies, and Legal, Public and Office Administration.",
+     "fact": "Seneca also shares the ____ (formerly known as TEL building) with York University.",
+     "decision": null,
+     "id": "w29003554-1"
+    }
+   ]
+  },
+  {
+   "osm": "r8975902",
+   "name": "Winters College",
+   "category": "College",
+   "name_words": [
+    "Winters"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Robert Winters",
+      "url": "https://en.wikipedia.org/wiki/Robert_Winters",
+      "about_the_building": false
+     },
+     "original": "Winters College at York University is named in his honour.",
+     "context": "He died at age 59 in an ambulance on his way to a hospital. Winters College at York University is named in his honour. Marble, A.E. Nova Scotians at home and abroad: biographical sketches of over six hundred native born Nova Scotians (1977) pp.",
+     "fact": "____ at York University is named in his honour.",
+     "decision": null,
+     "id": "r8975902-1"
+    }
+   ]
+  },
+  {
+   "osm": "w170051140",
+   "name": "Kaneff Tower",
+   "category": "Teaching",
+   "name_words": [
+    "Kaneff"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Ignat Kaneff",
+      "url": "https://en.wikipedia.org/wiki/Ignat_Kaneff",
+      "about_the_building": false
+     },
+     "original": "Kaneff Tower and the Ignat Kaneff Building at York University are named in his honour.",
+     "context": "The Kaneff Centre was officially opened on 10 October 2013. Kaneff Tower and the Ignat Kaneff Building at York University are named in his honour. In 2002, Kaneff was awarded the Bulgarian Order \"Stara Planina first degree\".",
+     "fact": "____ and the Ignat ____ Building at York University are named in his honour.",
+     "decision": null,
+     "id": "w170051140-1"
+    }
+   ]
+  },
+  {
+   "osm": "w29003897",
+   "name": "Farquharson Life Sciences",
+   "category": "Teaching",
+   "name_words": [
+    "Farquharson"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Ray Farquharson",
+      "url": "https://en.wikipedia.org/wiki/Ray_Farquharson",
+      "about_the_building": false
+     },
+     "original": "The Farquharson Life Sciences Building, the first science building at York University, was renamed in honour of Farquharson.",
+     "context": "The University of Toronto held a memorial service commemorating his contributions to the school and the medical community. The Farquharson Life Sciences Building, the first science building at York University, was renamed in honour of Farquharson. A biography of Farquharson was planned, but was never completed.",
+     "fact": "The ____ Building, the first science building at York University, was renamed in honour of ____ .",
+     "decision": null,
+     "id": "w29003897-1"
+    }
+   ]
+  },
+  {
+   "osm": "w182211062",
+   "name": "Norman Bethune College",
+   "category": "College",
+   "name_words": [
+    "Norman",
+    "Bethune"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Norman Bethune",
+      "url": "https://en.wikipedia.org/wiki/Norman_Bethune",
+      "about_the_building": false
+     },
+     "original": "In Canada, Norman Bethune College at York University, and Dr.",
+     "context": "He is also commemorated at three institutions in Shijiazhuang – Bethune Military Medical College, Bethune Specialized Medical College and Bethune International Peace Hospital. In Canada, Norman Bethune College at York University, and Dr. Norman Bethune Collegiate Institute (a secondary school) in Scarborough, Ontario, are named after him.",
+     "fact": "In Canada, ____ at York University, and Dr.",
+     "decision": null,
+     "id": "w182211062-1"
+    }
+   ]
+  },
+  {
+   "osm": "w29003117",
+   "name": "Burton Auditorium",
+   "category": "Campus life",
+   "name_words": [
+    "Burton",
+    "Auditorium"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Keele Campus of York University",
+      "url": "https://en.wikipedia.org/wiki/Keele_Campus_of_York_University",
+      "about_the_building": false
+     },
+     "original": "Located north of the Joan & Martin Goldfarb Centre for Fine Arts and adjacent to Burton Auditorium, Accolade West is used by students from across the university.",
+     "context": "Located east of the Centre for Film and Theatre, facing the Schulich School of Business, Accolade East features exhibition and performing arts facilities, The Sandra Faire and Ivan Fecan Theatre, and The Recital Hall, including the main box office, as well as classrooms and an open-access computer laboratory serving the entire university. Located north of the Joan & Martin Goldfarb Centre for Fine Arts and adjacent to Burton Auditorium, Accolade West is used by students from across the university. A four-storey building dedicated primarily to academic studies, the building houses classrooms, seminar rooms and computer laboratories ranging in capacity from 40 to 400 seats.",
+     "fact": "Located north of the Joan & Martin Goldfarb Centre for Fine Arts and adjacent to ____ , Accolade West is used by students from across the university.",
+     "decision": null,
+     "id": "w29003117-1"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "w29003113",
+   "name": "Centre for Film and Theatre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003925",
+   "name": "Steacie Science & Engineering Library",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w839196648",
+   "name": "Atkinson",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003909",
+   "name": "Lassonde Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w96005349",
+   "name": "Life Sciences Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003993",
+   "name": "Petrie Science & Engineering",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003162",
+   "name": "Goldfarb Centre for Fine Arts",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w839369194",
+   "name": "Rob and Cheryl McEwen Graduate Study and Research Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003786",
+   "name": "Curtis Lecture Halls",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w182217475",
+   "name": "William Small Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w182214986",
+   "name": "Stong College",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003236",
+   "name": "Behavioural Sciences",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w839196649",
+   "name": "The Pond Road Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w239783177",
+   "name": "Stedman Lecture Halls",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1444061802",
+   "name": "Calumet College",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w33075236",
+   "name": "Lumbers Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29004010",
+   "name": "Chemistry Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w560851644",
+   "name": "Founders College",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w96021083",
+   "name": "Winters Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29004077",
+   "name": "Calumet Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w29003611",
+   "name": "Atkinson Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1334369898",
+   "name": "The Joan and Martin Goldfarb Gallery of York University",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w218792506",
+   "name": "Stong Barn",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w448830311",
+   "name": "Tatham Hall Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w96004207",
+   "name": "Norman Bethune Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w96020547",
+   "name": "Stong Residence",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}

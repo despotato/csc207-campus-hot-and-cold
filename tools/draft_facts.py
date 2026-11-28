@@ -113,9 +113,16 @@ def names_university(text, aliases):
     return any(re.search(re.escape(alias), text, re.I) for alias in aliases)
 
 
+def clean(text):
+    """One line of prose: no wiki section headings ("== References =="), no line breaks."""
+    text = re.sub(r"^\s*=+[^=\n]*=+\s*$", " ", text, flags=re.M)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def sentences(text):
-    text = re.sub(r"\n+=+[^=]+=+\n+", "\n", text)
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«\"])", text) if s.strip()]
+    paragraphs = re.split(r"\n\s*\n|\n(?=\s*=)", text)   # a sentence never runs across paragraphs or headings
+    return [clean(s) for paragraph in paragraphs
+            for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«\"])", clean(paragraph)) if clean(s)]
 
 
 def blank(sentence, name, tokens):

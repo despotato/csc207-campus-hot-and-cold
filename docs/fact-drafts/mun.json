@@ -1,0 +1,342 @@
+{
+ "campus": "mun",
+ "university": "Memorial University of Newfoundland — St. John's campus",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "w118113297",
+   "name": "Hatcher",
+   "category": "Residence",
+   "name_words": [
+    "Hatcher"
+   ],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "Mercer University",
+      "url": "https://en.wikipedia.org/wiki/Mercer_University",
+      "about_the_building": false
+     },
+     "original": "The Stetson-Hatcher School of Business, founded in 1984, has the highest level of accreditation for business schools from the Association to Advance Collegiate Schools of Business.",
+     "context": "In 2015, Mercer University was chartered to shelter a chapter of Phi Beta Kappa, America's oldest and most distinguished honor society devoted to the pursuit of liberal education and intellectual fellowship. The Stetson-Hatcher School of Business, founded in 1984, has the highest level of accreditation for business schools from the Association to Advance Collegiate Schools of Business. The school offers bachelor's degree (BBA) programs in Macon, Atlanta, and Douglas County, Evening MBA programs in Macon and Atlanta, Professional MBA programs in Henry County and Savannah, and an Executive MBA program in Atlanta.",
+     "fact": "The Stetson-____ School of Business, founded in 1984, has the highest level of accreditation for business schools from the Association to Advance Collegiate Schools of Business.",
+     "decision": null,
+     "id": "w118113297-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Mercer University",
+      "url": "https://en.wikipedia.org/wiki/Mercer_University",
+      "about_the_building": false
+     },
+     "original": "The School of Law offers the Juris Doctor (JD) degree and a joint Juris Doctor/Master of Business Administration (JD/MBA) in conjunction with the university's Stetson-Hatcher School of Business.",
+     "context": "George, Mercer Law Class of 1901, who was a long-time United States Senator and was President pro tempore of the Senate. The School of Law offers the Juris Doctor (JD) degree and a joint Juris Doctor/Master of Business Administration (JD/MBA) in conjunction with the university's Stetson-Hatcher School of Business. The James and Carolyn McAfee School of Theology, founded in 1994, offers graduate theological programs and is affiliated with the Cooperative Baptist Fellowship.",
+     "fact": "The School of Law offers the Juris Doctor (JD) degree and a joint Juris Doctor/Master of Business Administration (JD/MBA) in conjunction with the university's Stetson-____ School of Business.",
+     "decision": null,
+     "id": "w118113297-2"
+    }
+   ]
+  },
+  {
+   "osm": "w118111283",
+   "name": "Field Hall",
+   "category": "Residence",
+   "name_words": [],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "Gene Milton",
+      "url": "https://en.wikipedia.org/wiki/Gene_Milton",
+      "about_the_building": false
+     },
+     "original": "He was added to the Florida A&M Sports Hall of Fame in 1990 and the Florida Track and Field Hall of Fame in 2016.",
+     "context": "He later coached football at Florida Memorial University, Miami Central High School, Miami Carol City High School, and Miami Park High School. He was added to the Florida A&M Sports Hall of Fame in 1990 and the Florida Track and Field Hall of Fame in 2016. He played for the Dolphins from 1968 to 1969.",
+     "fact": "He was added to the Florida A&M Sports ____ of Fame in 1990 and the Florida Track and ____ of Fame in 2016.",
+     "decision": null,
+     "id": "w118111283-1"
+    }
+   ]
+  },
+  {
+   "osm": "w118116947",
+   "name": "Corte Real",
+   "category": "Residence",
+   "name_words": [
+    "Corte",
+    "Real"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Gaspar Corte-Real",
+      "url": "https://en.wikipedia.org/wiki/Gaspar_Corte-Real",
+      "about_the_building": false
+     },
+     "original": "Gaspar Corte-Real (1450– disappeared 1501) was a Portuguese explorer who, alongside his father João Vaz Corte-Real and brother Miguel, participated in various exploratory voyages sponsored by the Portuguese Crown.",
+     "context": "Gaspar Corte-Real (1450– disappeared 1501) was a Portuguese explorer who, alongside his father João Vaz Corte-Real and brother Miguel, participated in various exploratory voyages sponsored by the Portuguese Crown. These voyages are said to have been some of the first to reach Newfoundland and possibly other parts of eastern Canada.",
+     "fact": "Gaspar ____ (1450– disappeared 1501) was a Portuguese explorer who, alongside his father João Vaz ____ and brother Miguel, participated in various exploratory voyages sponsored by the Portuguese Crown.",
+     "decision": null,
+     "id": "w118116947-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Gaspar Corte-Real",
+      "url": "https://en.wikipedia.org/wiki/Gaspar_Corte-Real",
+      "about_the_building": false
+     },
+     "original": "Gaspar was born into the noble Corte-Real family on Terceira in the Azores Islands, the youngest of three sons of Portuguese explorer João Vaz Corte-Real (c.",
+     "context": "These voyages are said to have been some of the first to reach Newfoundland and possibly other parts of eastern Canada. Gaspar was born into the noble Corte-Real family on Terceira in the Azores Islands, the youngest of three sons of Portuguese explorer João Vaz Corte-Real (c. 1420–1496).",
+     "fact": "Gaspar was born into the noble ____ family on Terceira in the Azores Islands, the youngest of three sons of Portuguese explorer João Vaz ____ (c.",
+     "decision": null,
+     "id": "w118116947-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Gaspar Corte-Real",
+      "url": "https://en.wikipedia.org/wiki/Gaspar_Corte-Real",
+      "about_the_building": false
+     },
+     "original": "Corte-Real was one of several explorers to sail west on behalf of Portugal.",
+     "context": "In 1498, King Manuel I of Portugal took an interest in western exploration, likely believing that the lands recently discovered by John Cabot (the coast of North America) were within the realm of Portuguese control under the Treaty of Tordesillas. Corte-Real was one of several explorers to sail west on behalf of Portugal. In 1500, Corte-Real reached Greenland, believing it to be east Asia (as Christopher Columbus had regarded the New World), but was unable to land.",
+     "fact": "____ was one of several explorers to sail west on behalf of Portugal.",
+     "decision": null,
+     "id": "w118116947-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Gaspar Corte-Real",
+      "url": "https://en.wikipedia.org/wiki/Gaspar_Corte-Real",
+      "about_the_building": false
+     },
+     "original": "In 1500, Corte-Real reached Greenland, believing it to be east Asia (as Christopher Columbus had regarded the New World), but was unable to land.",
+     "context": "Corte-Real was one of several explorers to sail west on behalf of Portugal. In 1500, Corte-Real reached Greenland, believing it to be east Asia (as Christopher Columbus had regarded the New World), but was unable to land. He set out on a second voyage in 1501, taking three caravels.",
+     "fact": "In 1500, ____ reached Greenland, believing it to be east Asia (as Christopher Columbus had regarded the New World), but was unable to land.",
+     "decision": null,
+     "id": "w118116947-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Gaspar Corte-Real",
+      "url": "https://en.wikipedia.org/wiki/Gaspar_Corte-Real",
+      "about_the_building": false
+     },
+     "original": "Two of the expedition's three ships made the return trip to Portugal, but the ship carrying Corte-Real was lost.",
+     "context": "There it is believed they captured 57 Indigenous people, who were taken back to Portugal to be sold into slavery to assist in financing the voyage. Two of the expedition's three ships made the return trip to Portugal, but the ship carrying Corte-Real was lost. Nothing more was heard of Gaspar Corte-Real after 1501.",
+     "fact": "Two of the expedition's three ships made the return trip to Portugal, but the ship carrying ____ was lost.",
+     "decision": null,
+     "id": "w118116947-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Gaspar Corte-Real",
+      "url": "https://en.wikipedia.org/wiki/Gaspar_Corte-Real",
+      "about_the_building": false
+     },
+     "original": "Nothing more was heard of Gaspar Corte-Real after 1501.",
+     "context": "Two of the expedition's three ships made the return trip to Portugal, but the ship carrying Corte-Real was lost. Nothing more was heard of Gaspar Corte-Real after 1501. His brother Miguel attempted to find him in 1502, but he too was lost.",
+     "fact": "Nothing more was heard of Gaspar ____ after 1501.",
+     "decision": null,
+     "id": "w118116947-6"
+    }
+   ]
+  },
+  {
+   "osm": "w118116922",
+   "name": "Bowater",
+   "category": "Residence",
+   "name_words": [
+    "Bowater"
+   ],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "Jeff Dwyer",
+      "url": "https://en.wikipedia.org/wiki/Jeff_Dwyer",
+      "about_the_building": false
+     },
+     "original": "Dwyer served as Bowater House president at Memorial University of Newfoundland in 2000.",
+     "context": "On September 17, 2026, Dwyer voted to approve the Churchill Falls Definitive Cooperation and Implementation Agreement (DCIA) in the House of Assembly along with the PC caucus. Dwyer served as Bowater House president at Memorial University of Newfoundland in 2000.",
+     "fact": "Dwyer served as ____ House president at Memorial University of Newfoundland in 2000.",
+     "decision": null,
+     "id": "w118116922-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Paton College",
+      "url": "https://en.wikipedia.org/wiki/Paton_College",
+      "about_the_building": false
+     },
+     "original": "The nine original Houses of Paton College were named in honour of various benefactors of Memorial University College and Memorial University, including Lord Rothermere and Sir Eric Bowater.",
+     "context": "The college is named after John Lewis Paton, who was the first President of Memorial University College from 1926 to 1933. The nine original Houses of Paton College were named in honour of various benefactors of Memorial University College and Memorial University, including Lord Rothermere and Sir Eric Bowater. Coughlan College, a single dormitory building originally operated as one of four denominational residences, became a part of Paton College in the mid-1990s.",
+     "fact": "The nine original Houses of Paton College were named in honour of various benefactors of Memorial University College and Memorial University, including Lord Rothermere and Sir Eric ____ .",
+     "decision": null,
+     "id": "w118116922-2"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "w111293428",
+   "name": "John C Perlin Arts and Culture Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w111293421",
+   "name": "Education",
+   "reason": "too generic to search"
+  },
+  {
+   "osm": "w118119217",
+   "name": "Ocean, Coastal and River Engineering",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w649775723",
+   "name": "Faculty of Engineering",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r1590151",
+   "name": "Science",
+   "reason": "too generic to search"
+  },
+  {
+   "osm": "w649161547",
+   "name": "The Works/Field House",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w649775110",
+   "name": "Earth Sciences",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r10766153",
+   "name": "Physics and Chemistry",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w649256219",
+   "name": "Aquarena Fitness Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w111662183",
+   "name": "Bruneau Center",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w649256222",
+   "name": "Physical Education",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w111662179",
+   "name": "Arts and Administration",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116907",
+   "name": "Music",
+   "reason": "too generic to search"
+  },
+  {
+   "osm": "w118117186",
+   "name": "Henrietta Harvey",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118112560",
+   "name": "Business Administration",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w220573542",
+   "name": "Cluett Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118111296",
+   "name": "St. John's College",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w373252210",
+   "name": "Queen's College",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116966",
+   "name": "Guy",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116925",
+   "name": "Gilbert",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116926",
+   "name": "Cabot",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116887",
+   "name": "Cartier",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118111300",
+   "name": "Spencer Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118113298",
+   "name": "Barnes",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118113296",
+   "name": "Blackall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116956",
+   "name": "Curtis",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118113294",
+   "name": "Doyle",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118113295",
+   "name": "Rothemere",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116946",
+   "name": "Burke",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118116932",
+   "name": "Baltimore Court",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}
