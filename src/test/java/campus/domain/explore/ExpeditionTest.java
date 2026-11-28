@@ -412,8 +412,8 @@ class ExpeditionTest {
         double efficiency = detour.shortestToZone() / detour.metresToZone();   // walking on inside the zone is free
         assertEquals(Math.round(400 * Math.min(1, efficiency / 0.8)), worse.routePoints());
         assertTrue(worse.routePoints() < 400, "a 400 m detour costs route points");
-        assertEquals(200, worse.guessPoints(), "second guess");
-        assertEquals(100, worse.hintBonus(), "normal adds half");
+        assertEquals(100, worse.guessPoints(), "second guess (250/100/25)");
+        assertEquals(50, worse.hintBonus(), "normal adds half");
         assertEquals(60, worse.checkBonus(), "3 of 5 saveable checks saved");
         assertEquals(List.of(Achievement.BETA_PLAYER), detour.achievements(), "checks spent, short of 1000");
     }

@@ -82,7 +82,8 @@ public final class Expedition {
 
     /**
      * Out of {@link #MAX_SCORE}: route (400 at {@link #FULL_ROUTE_EFFICIENCY} or better, scaled below; the shortest
-     * route assumes you already knew where the zone was) + identification (250/200/150 for guess 1/2/3) + hint bonus
+     * route assumes you already knew where the zone was) + identification (250/100/25 for guess 1/2/3: steep, so guessing
+     * every landmark blind on the hard hint doesn't beat reading the hint) + hint bonus
      * (+0%, +50% or +100% of identification) + checks saved (up to 100; the check that finds the zone is free).
      * A round that never finds the zone can still earn near-miss points (up to 100) for how close it came.
      */
@@ -96,7 +97,7 @@ public final class Expedition {
     public static final int MAX_SCORE = 1000;
     static final int ROUTE_POINTS = 400;
     static final double FULL_ROUTE_EFFICIENCY = 0.8;
-    static final int[] GUESS_POINTS = {250, 200, 150};
+    static final int[] GUESS_POINTS = {250, 100, 25};
     static final int CHECK_POINTS = 100;
     static final int NEAR_MISS_POINTS = 100;
     /** Near-miss points fall from 100 just outside a check's reach of the zone to 0 this far out. */

@@ -3369,7 +3369,7 @@ const TUTORIAL = [
     "You have 6 checks. Your first miss points the way: a gold arrow floats over that spot and the compass marks the direction. After that each check says warmer (closer to the zone) or colder (farther), and the warmest is starred on the map. A check reaches 15 m around you. Out of checks? Your next check is a final search."],
   ['Pick a hint blind', 'EASY ×1 what you can see<br>NORMAL ×1.5 what students know<br>HARD ×2 campus history',
     "In the zone, choose a face-down hint card. Harder hints are worth more. Then click the building you think it is. You get 3 guesses."],
-  ['Score out of 1000', 'Route up to 400 (full at 80% efficiency) · guess 250/200/150<br>hint bonus up to +250 · checks saved up to 100',
+  ['Score out of 1000', 'Route up to 400 (full at 80% efficiency) · guess 250/100/25<br>hint bonus up to +250 · checks saved up to 100',
     'Walk efficiently, save checks, take harder hints and guess right first time. At the end you see the building, its story, and your route against the shortest one.'],
 ];
 // Phones and tablets have no keyboard: the same steps, told with taps and pinches.
@@ -3426,7 +3426,7 @@ function packDaily(date) {
 }
 
 const LocalRules = (() => {
-  const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 200, 150], FULL_ROUTE = 0.8;
+  const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 100, 25], FULL_ROUTE = 0.8;
   const MULT = { easy: 1, normal: 1.5, hard: 2 };
   let round = null, openCells = null;
   const ok = body => ({ status: 200, body });
