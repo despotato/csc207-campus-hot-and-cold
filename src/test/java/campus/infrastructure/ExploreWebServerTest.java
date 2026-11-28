@@ -120,6 +120,22 @@ class ExploreWebServerTest {
         assertEquals(200, send(raw).statusCode());
     }
 
+    @Test void packsAreGzippedAndRevalidatedNotDownloadedAgain() throws Exception {
+        var pack = server.address().resolve("/packs/st-george.json");
+        var zipped = HttpClient.newHttpClient().send(HttpRequest.newBuilder(pack).header("Accept-Encoding", "gzip").build(),
+                HttpResponse.BodyHandlers.ofByteArray());
+        assertEquals(200, zipped.statusCode());
+        assertEquals("gzip", zipped.headers().firstValue("Content-Encoding").orElseThrow());
+        String json = new String(new java.util.zip.GZIPInputStream(new java.io.ByteArrayInputStream(zipped.body()))
+                .readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(json.startsWith("{") && json.contains("\"landmarks\""));
+        assertTrue(zipped.body().length * 3 < json.length(), "compressed to under a third");
+        String etag = zipped.headers().firstValue("ETag").orElseThrow();
+        var again = send(HttpRequest.newBuilder(pack).header("If-None-Match", etag));
+        assertEquals(304, again.statusCode(), "the browser's copy is current: no body");
+        assertEquals(200, send(HttpRequest.newBuilder(pack)).statusCode(), "without gzip or a tag: the plain pack");
+    }
+
     @Test void rejectsForeignHostHeaders() throws Exception {
         // DNS rebinding sends a foreign Host header to the local port.
         try (var socket = new java.net.Socket("127.0.0.1", server.address().getPort())) {
