@@ -40,7 +40,12 @@
       "wikipedia": null,
       "facts": [
         "Its lowest level has housed the university's public art gallery since 1971."
-      ]
+      ],
+      "history": {
+        "built": 1971,
+        "architect": "Charles Fowler",
+        "source": "wikidata:Q4135315"
+      }
     },
     {
       "osm": "w360737198",
@@ -198,7 +203,12 @@
       "osm": "w360737251",
       "name": "Tupper Tower",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1967,
+        "architect": "James Charles Dumaresq",
+        "source": "wikidata:Q137858483"
+      }
     },
     {
       "osm": "w588785746",

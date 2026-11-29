@@ -37,7 +37,11 @@
       "facts": [
         "It was North America's first covered long-track speed skating venue.",
         "It was built for the 1988 Winter Olympics and opened on September 27, 1987."
-      ]
+      ],
+      "history": {
+        "built": 1987,
+        "source": "wikidata:Q1341643"
+      }
     },
     {
       "osm": "w4973053",
@@ -58,7 +62,11 @@
       "osm": "w25619429",
       "name": "Reeve Theatre",
       "category": "Campus life",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1981,
+        "source": "wikidata:Q137723109"
+      }
     },
     {
       "osm": "w4976659",

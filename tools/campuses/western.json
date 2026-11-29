@@ -41,7 +41,11 @@
       "facts": [
         "It has an NHL-sized ice rink with an indoor track around it.",
         "It was built in 1971."
-      ]
+      ],
+      "history": {
+        "built": 1971,
+        "source": "wikidata:Q16632759"
+      }
     },
     {
       "osm": "w118764110",

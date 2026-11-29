@@ -7,6 +7,7 @@ import campus.application.explore.ResumeDailyInputBoundary;
 import campus.application.explore.ChooseHintInputBoundary;
 import campus.application.explore.GuessBuildingInputBoundary;
 import campus.application.explore.MoveInputBoundary;
+import campus.application.explore.PracticeInputBoundary;
 import campus.application.explore.ReviewExploreHistoryInputBoundary;
 import campus.application.explore.PlayerStatsInputBoundary;
 import campus.application.explore.StartExpeditionInputBoundary;
@@ -41,6 +42,7 @@ public final class ExploreController {
     private CampusTrafficInputBoundary traffic;
     private ResumeDailyInputBoundary resumeDaily;
     private ReviewExploreHistoryInputBoundary history;
+    private PracticeInputBoundary practice;
     private PlayerStatsInputBoundary stats;
     private PlayerStatsPresenter statsPresenter;
 
@@ -78,6 +80,12 @@ public final class ExploreController {
                 }
                 case "history" -> requireHistory().history(campus(fields));
                 case "recap" -> requireHistory().recap(round(fields));
+                case "practice" -> {
+                    if (practice == null) {
+                        throw new IllegalArgumentException("Practice isn't available here.");
+                    }
+                    practice.practice(campus(fields));
+                }
                 case "stats" -> {
                     if (stats == null || statsPresenter == null) {
                         throw new IllegalArgumentException("Player statistics aren't available here.");
@@ -105,6 +113,12 @@ public final class ExploreController {
     /** Adds the campus traffic action: other players' paths, drawn as walking students (optional). */
     public ExploreController withTraffic(CampusTrafficInputBoundary campusTraffic) {
         this.traffic = Objects.requireNonNull(campusTraffic);
+        return this;
+    }
+
+    /** Adds the practice action: a practice round chosen here, which the page plays itself (optional). */
+    public ExploreController withPractice(PracticeInputBoundary practiceRounds) {
+        this.practice = Objects.requireNonNull(practiceRounds);
         return this;
     }
 

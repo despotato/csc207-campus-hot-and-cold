@@ -1,0 +1,369 @@
+{
+ "campus": "umanitoba",
+ "university": "University of Manitoba — Fort Garry campus",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "w105921924",
+   "name": "Max Bell Centre",
+   "category": "Athletics",
+   "name_words": [
+    "Max",
+    "Bell"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Max Bell Centre (Winnipeg)",
+      "url": "https://en.wikipedia.org/wiki/Max_Bell_Centre_%28Winnipeg%29",
+      "about_the_building": true
+     },
+     "original": "The Max Bell Centre is a multipurpose athletic facility located on the University of Manitoba campus in Winnipeg, Manitoba, Canada.",
+     "context": "The Max Bell Centre is a multipurpose athletic facility located on the University of Manitoba campus in Winnipeg, Manitoba, Canada. It is located across the street from IG Field and next to the Investors Group Athletic Centre.",
+     "fact": "The ____ is a multipurpose athletic facility located on the University of Manitoba campus in Winnipeg, Manitoba, Canada.",
+     "decision": null,
+     "id": "w105921924-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Max Bell Centre (Winnipeg)",
+      "url": "https://en.wikipedia.org/wiki/Max_Bell_Centre_%28Winnipeg%29",
+      "about_the_building": true
+     },
+     "original": "It is located across the street from IG Field and next to the Investors Group Athletic Centre.",
+     "context": "The Max Bell Centre is a multipurpose athletic facility located on the University of Manitoba campus in Winnipeg, Manitoba, Canada. It is located across the street from IG Field and next to the Investors Group Athletic Centre. Inside the complex is the Wayne Fleming Arena as well as the James Daly Fieldhouse, an indoor track and fieldhouse.",
+     "fact": "It is located across the street from IG Field and next to the Investors Group Athletic Centre.",
+     "decision": null,
+     "id": "w105921924-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Max Bell Centre (Winnipeg)",
+      "url": "https://en.wikipedia.org/wiki/Max_Bell_Centre_%28Winnipeg%29",
+      "about_the_building": true
+     },
+     "original": "Inside the complex is the Wayne Fleming Arena as well as the James Daly Fieldhouse, an indoor track and fieldhouse.",
+     "context": "It is located across the street from IG Field and next to the Investors Group Athletic Centre. Inside the complex is the Wayne Fleming Arena as well as the James Daly Fieldhouse, an indoor track and fieldhouse. The ice hockey arena is open year-round and has a seating capacity of 1,600.",
+     "fact": "Inside the complex is the Wayne Fleming Arena as well as the James Daly Fieldhouse, an indoor track and fieldhouse.",
+     "decision": null,
+     "id": "w105921924-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Max Bell Centre (Winnipeg)",
+      "url": "https://en.wikipedia.org/wiki/Max_Bell_Centre_%28Winnipeg%29",
+      "about_the_building": true
+     },
+     "original": "The ice hockey arena is open year-round and has a seating capacity of 1,600.",
+     "context": "Inside the complex is the Wayne Fleming Arena as well as the James Daly Fieldhouse, an indoor track and fieldhouse. The ice hockey arena is open year-round and has a seating capacity of 1,600. It is home to the University of Manitoba's Bisons men's and women's ice hockey teams and was also used as a venue for inline hockey during the 1999 Pan American Games.",
+     "fact": "The ice hockey arena is open year-round and has a seating capacity of 1,600.",
+     "decision": null,
+     "id": "w105921924-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Max Bell Centre (Winnipeg)",
+      "url": "https://en.wikipedia.org/wiki/Max_Bell_Centre_%28Winnipeg%29",
+      "about_the_building": true
+     },
+     "original": "It is home to the University of Manitoba's Bisons men's and women's ice hockey teams and was also used as a venue for inline hockey during the 1999 Pan American Games.",
+     "context": "The ice hockey arena is open year-round and has a seating capacity of 1,600. It is home to the University of Manitoba's Bisons men's and women's ice hockey teams and was also used as a venue for inline hockey during the 1999 Pan American Games. The arena also hosted the WHL team Winnipeg Ice from 2019 to 2023.",
+     "fact": "It is home to the University of Manitoba's Bisons men's and women's ice hockey teams and was also used as a venue for inline hockey during the 1999 Pan American Games.",
+     "decision": null,
+     "id": "w105921924-5"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Max Bell Centre (Winnipeg)",
+      "url": "https://en.wikipedia.org/wiki/Max_Bell_Centre_%28Winnipeg%29",
+      "about_the_building": true
+     },
+     "original": "The arena also hosted the WHL team Winnipeg Ice from 2019 to 2023.",
+     "context": "It is home to the University of Manitoba's Bisons men's and women's ice hockey teams and was also used as a venue for inline hockey during the 1999 Pan American Games. The arena also hosted the WHL team Winnipeg Ice from 2019 to 2023. Prior to the start of the 2019-2020 Western Hockey League regular season, seating capacity at Wayne Fleming Arena was increased from 1,400 to 1,600, with a new balcony added on the east side of the arena.",
+     "fact": "The arena also hosted the WHL team Winnipeg Ice from 2019 to 2023.",
+     "decision": null,
+     "id": "w105921924-6"
+    }
+   ]
+  },
+  {
+   "osm": "w60355315",
+   "name": "Frank Kennedy Centre",
+   "category": "Teaching",
+   "name_words": [
+    "Frank",
+    "Kennedy"
+   ],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "University of Manitoba",
+      "url": "https://en.wikipedia.org/wiki/University_of_Manitoba",
+      "about_the_building": false
+     },
+     "original": "Athletic facilities on campus include the Frank Kennedy Centre, Max Bell Centre, the Investor's Group Athletic Centre, and Princess Auto Stadium, which opened in 2013 to replace University Stadium.",
+     "context": "The university offers recreational programs year-round. Athletic facilities on campus include the Frank Kennedy Centre, Max Bell Centre, the Investor's Group Athletic Centre, and Princess Auto Stadium, which opened in 2013 to replace University Stadium. The first three facilities contain indoor tracks, a swimming pool, work-out facilities, and an international ice hockey rink, as well as basketball, volleyball, squash, and racquetball courts.",
+     "fact": "Athletic facilities on campus include the ____ , Max Bell Centre, the Investor's Group Athletic Centre, and Princess Auto Stadium, which opened in 2013 to replace University Stadium.",
+     "decision": null,
+     "id": "w60355315-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "University of Manitoba",
+      "url": "https://en.wikipedia.org/wiki/University_of_Manitoba",
+      "about_the_building": false
+     },
+     "original": "In addition, the Frank Kennedy Centre also hosts dance, combat and gymnastics rooms, and indoor tennis courts.",
+     "context": "The first three facilities contain indoor tracks, a swimming pool, work-out facilities, and an international ice hockey rink, as well as basketball, volleyball, squash, and racquetball courts. In addition, the Frank Kennedy Centre also hosts dance, combat and gymnastics rooms, and indoor tennis courts. The university held its first track meet in the early fall of 1914 with the University of North Dakota on the Winnipeg Exhibition Grounds.",
+     "fact": "In addition, the ____ also hosts dance, combat and gymnastics rooms, and indoor tennis courts.",
+     "decision": null,
+     "id": "w60355315-2"
+    }
+   ]
+  },
+  {
+   "osm": "w60613858",
+   "name": "Education Building",
+   "category": "Teaching",
+   "name_words": [],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "Brandon University",
+      "url": "https://en.wikipedia.org/wiki/Brandon_University",
+      "about_the_building": false
+     },
+     "original": "Her Royal Highness Princess Alexandra and the Honourable Angus Ogilvy were present at the presentation of the charter on June 5, 1967, That year The Education Building was opened, and in 1969 the Western Manitoba Centennial Auditorium was opened.",
+     "context": "In 1967 the college attained university status through the Brandon University Act. Her Royal Highness Princess Alexandra and the Honourable Angus Ogilvy were present at the presentation of the charter on June 5, 1967, That year The Education Building was opened, and in 1969 the Western Manitoba Centennial Auditorium was opened. McMaster Hall, a ten-storey co-ed residence, was completed in 1971, along with the Jeff Umphrey Memorial Centre for Mental Retardation, which housed a bookstore, bank, and a day centre as well as the research centre on mental disability.",
+     "fact": "Her Royal Highness Princess Alexandra and the Honourable Angus Ogilvy were present at the presentation of the charter on June 5, 1967, That year The ____ was opened, and in 1969 the Western Manitoba Centennial Auditorium was opened.",
+     "decision": null,
+     "id": "w60613858-1"
+    }
+   ]
+  },
+  {
+   "osm": "w105921090",
+   "name": "Migizii Agamik",
+   "category": "Campus life",
+   "name_words": [
+    "Migizii",
+    "Agamik"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "University of Manitoba",
+      "url": "https://en.wikipedia.org/wiki/University_of_Manitoba",
+      "about_the_building": false
+     },
+     "original": "Indigenous Elders are present on campus at Migizii Agamik (Bald Eagle Lounge), the university's Indigenous Centre, to provide social supports.",
+     "context": "The university's Department of Indigenous Studies is the oldest such unit in western Canada and the second oldest in Canada, offering undergraduate courses and a Masters and PhD program. Indigenous Elders are present on campus at Migizii Agamik (Bald Eagle Lounge), the university's Indigenous Centre, to provide social supports. On 2 June 2017, Indigenous knowledge and guidance became a formally-recognized part of the Rady Faculty of Health Sciences with the creation of Ongomiizwin, the largest Indigenous education and health unit in Canada in terms of scope and mandate.",
+     "fact": "Indigenous Elders are present on campus at ____ (Bald Eagle Lounge), the university's Indigenous Centre, to provide social supports.",
+     "decision": null,
+     "id": "w105921090-1"
+    }
+   ]
+  },
+  {
+   "osm": "w134833913",
+   "name": "Sinnott Building",
+   "category": "Teaching",
+   "name_words": [
+    "Sinnott"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Alfred Sinnott",
+      "url": "https://en.wikipedia.org/wiki/Alfred_Sinnott",
+      "about_the_building": false
+     },
+     "original": "He is commemorated by the Sinnott Building at the University of Manitoba.",
+     "context": "Mary's Cemetery. He is commemorated by the Sinnott Building at the University of Manitoba.",
+     "fact": "He is commemorated by the ____ at the University of Manitoba.",
+     "decision": null,
+     "id": "w134833913-1"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "w60355307",
+   "name": "Extended Education Complex",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w312714173",
+   "name": "Active Living Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w97287463",
+   "name": "Engineering and Information Technology Complex-E1",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r1508150",
+   "name": "Animal Science/Entomology Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60460606",
+   "name": "Drake Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60460601",
+   "name": "Agriculture Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w986373948",
+   "name": "Ellis Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r6684833",
+   "name": "University College Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w54724751",
+   "name": "Duff Roblin Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w105957302",
+   "name": "Fletcher Argue Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60441048",
+   "name": "Pembina Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r1508247",
+   "name": "John A. Russell Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60415090",
+   "name": "Machray Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w54724746",
+   "name": "Parker Chemistry Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60415089",
+   "name": "Armes Lecture Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w105925211",
+   "name": "Arthur V. Mauro Student Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w105917820",
+   "name": "Isbister Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w134833908",
+   "name": "Joyce Fromson Pool",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60415091",
+   "name": "Buller Biological Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w54724747",
+   "name": "Allen Physics Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w105956220",
+   "name": "Tier Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60415095",
+   "name": "Human Ecology Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w105953871",
+   "name": "Stanley Pauley Engineering Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60355308",
+   "name": "Architecture 2 Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w105761983",
+   "name": "Welcome Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60470993",
+   "name": "St. John’s College Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60441049",
+   "name": "Agricultural Engineering Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60460587",
+   "name": "The Point",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w54724749",
+   "name": "Biological Sciences Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w203537077",
+   "name": "Art Barn",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60460589",
+   "name": "Mary Speechly Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1445334001",
+   "name": "Plant Science Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w60355317",
+   "name": "Centre for Architectural Structures and Technology (CAST)",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}

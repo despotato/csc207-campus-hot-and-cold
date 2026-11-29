@@ -167,6 +167,28 @@ class ExpeditionTest {
         assertTrue(round.check(T0.plusSeconds(2)).inZone());
     }
 
+    @Test void oneTripDeepIntoTheZoneIsAPerfectRoute() {
+        Expedition round = round();
+        round.travelTo(at(1040, 105), T0.plusSeconds(1));   // well past the zone edge, in one trip
+        assertTrue(round.check(T0.plusSeconds(2)).inZone());
+        assertTrue(round.metresWalked() > round.shortestToZone() + 100, "the trip went deep into the zone");
+        assertEquals(round.shortestToZone(), round.metresToZone(), 5, "walking on inside the zone is free");
+        assertEquals(400, round.score().routePoints());
+        assertTrue(round.score().efficiency() > 0.98);
+    }
+
+    @Test void leavingTheZoneAndComingBackStillCounts() {
+        Expedition round = round();
+        round.travelTo(at(1000, 105), T0.plusSeconds(1));
+        round.travelTo(at(700, 140), T0.plusSeconds(2));    // back out of the zone
+        round.travelTo(at(1000, 105), T0.plusSeconds(3));   // and in again
+        assertTrue(round.check(T0.plusSeconds(4)).inZone());
+        assertTrue(round.metresToZone() > round.shortestToZone() + 400, "the trip out and back is a detour");
+        Expedition unfound = round();
+        unfound.travelTo(at(1000, 105), T0.plusSeconds(1));
+        assertEquals(unfound.metresWalked(), unfound.metresToZone(), 1e-9, "until the zone is found, all of it counts");
+    }
+
     @Test void checksGiveHeatAndTrendAndAreLimited() {
         Expedition round = round();
         Expedition.Check first = round.check(T0);
@@ -179,13 +201,20 @@ class ExpeditionTest {
         Instant later = walk(round, List.of(at(490, 126), at(510, 126), at(720, 75)), time);
         Expedition.Check warm = round.check(later);
         assertEquals(Expedition.Heat.WARM, warm.heat()); // 280 m away
-        assertEquals(26, warm.temperature(), "40°C at the zone, a degree cooler per 20 m");
+        assertEquals(25, warm.temperature(), "40°C at the zone, a degree cooler per 20 m, in 2.5° steps (26 -> 25)");
         assertEquals(10, second.temperature(), "600 m away");
         assertEquals(-10, first.temperature(), "about 1 km away: floored at -10°C");
+        Instant step = walk(round, List.of(at(700, 75)), later);
+        Expedition.Check back = round.check(step);
+        assertEquals(25, back.temperature(), "300 m away reads the same 25° as 280 m");
+        assertEquals(Expedition.Trend.SAME, back.trend(), "20 m colder, but the reading didn't change, so neither does the trend");
+        assertEquals(Optional.of(Expedition.Compass.EAST), round.directionAfter(first),
+                "the first miss points broadly towards the zone (due east here)");
+        assertEquals(Optional.empty(), round.directionAfter(second), "later checks only say warmer or colder");
         while (round.checksRemaining() > 0) {
-            round.check(later);
+            round.check(step);
         }
-        assertThrows(IllegalStateException.class, () -> round.check(later));
+        assertThrows(IllegalStateException.class, () -> round.check(step));
         assertEquals(Expedition.Stage.FIND_ZONE, round.stage(), "Out of checks: keep exploring without feedback");
     }
 
@@ -255,13 +284,36 @@ class ExpeditionTest {
                 "hard never falls back to a size clue");
         Expedition single = round();
         reachZone(single);
-        assertEquals("It's a library building. Its name starts with \"T\".",
+        assertEquals("It's a library building. Students go there to study and borrow books.",
                 single.chooseHint(HintLevel.NORMAL, target -> List.of("A film crew used its roof in 2009.")),
                 "a single fact is kept for hard, so normal and hard never repeat each other");
         Expedition student = round();
         reachZone(student);
-        assertEquals("It's a library building. Its name starts with \"T\".",
-                student.chooseHint(HintLevel.NORMAL, target -> List.of()), "normal fallback: what students know");
+        assertEquals("It's a library building. Students go there to study and borrow books.",
+                student.chooseHint(HintLevel.NORMAL, target -> List.of()), "normal fallback: what it's used for");
+    }
+
+    @Test void normalFallsBackToTheServicesInsideAndNeverToASpellingClue() {
+        CampusMap base = campus();
+        List<CampusMap.Building> buildings = java.util.stream.IntStream.rangeClosed(1, 6)
+                .mapToObj(id -> base.building(id).orElseThrow()).toList();
+        var landmarks = List.of(new CampusMap.CampusLandmark(1, 1, "Target Hall", "Teaching", null, List.of(),
+                List.of("coffee", "the bookstore", "printing")));
+        CampusMap map = new CampusMap("Test campus", buildings, landmarks, base.openSpace());
+        Expedition round = new Expedition(map, landmarks.getFirst(), new Zone(at(1000, 75), 90), START, T0);
+        reachZone(round);
+        assertEquals("It's a teaching building. Students go there for coffee, the bookstore, and printing.",
+                round.chooseHint(HintLevel.NORMAL, target -> List.of()));
+        assertEquals("coffee and printing", Expedition.listed(List.of("coffee", "printing")));
+        for (String category : List.of("Library", "Residence", "College", "Athletics", "Campus life", "Teaching")) {
+            var plain = new CampusMap.CampusLandmark(1, 1, "Target Hall", category, null);
+            CampusMap other = new CampusMap("Test campus", buildings, List.of(plain), base.openSpace());
+            Expedition r = new Expedition(other, plain, new Zone(at(1000, 75), 90), START, T0);
+            reachZone(r);
+            String hint = r.chooseHint(HintLevel.NORMAL, target -> List.of());
+            assertFalse(hint.contains("starts with") || hint.contains("words"), hint);
+            assertTrue(hint.contains("Students"), hint);
+        }
     }
 
     @Test void hardHintFallsBackToRecordedHistory() {
@@ -357,11 +409,11 @@ class ExpeditionTest {
         detour.guess(4);
         detour.guess(1);
         Expedition.Score worse = detour.score();
-        double efficiency = detour.shortestToZone() / detour.metresWalked();
+        double efficiency = detour.shortestToZone() / detour.metresToZone();   // walking on inside the zone is free
         assertEquals(Math.round(400 * Math.min(1, efficiency / 0.8)), worse.routePoints());
         assertTrue(worse.routePoints() < 400, "a 400 m detour costs route points");
-        assertEquals(200, worse.guessPoints(), "second guess");
-        assertEquals(100, worse.hintBonus(), "normal adds half");
+        assertEquals(100, worse.guessPoints(), "second guess (250/100/25)");
+        assertEquals(50, worse.hintBonus(), "normal adds half");
         assertEquals(60, worse.checkBonus(), "3 of 5 saveable checks saved");
         assertEquals(List.of(Achievement.BETA_PLAYER), detour.achievements(), "checks spent, short of 1000");
     }
@@ -398,6 +450,9 @@ class ExpeditionTest {
         assertTrue(clue == 2 || clue == 3, "photographed, in the zone and not a landmark: " + clue);
         Expedition again = new Expedition(map, map.landmarks().getFirst(), new Zone(at(1000, 75), 90), START, T0);
         assertEquals(clue, again.clueBuilding().orElseThrow(), "the same zone always shows the same photo");
+        Expedition.ClueFor practice = Expedition.clueFor(map, new Zone(at(1000, 75), 90), 1);
+        assertEquals(Optional.of(clue), practice.building(), "a practice zone gets the clue a real round would");
+        assertEquals(round.clueText(), practice.text());
     }
 
     @Test void theWrittenClueIsAboutThePhotographedBuildingOrAnotherOrdinaryOne() {
@@ -537,6 +592,35 @@ class ExpeditionTest {
         assertTrue(Expedition.offersARealChoice(map, new Zone(at(1000, 75), 90)), "5 buildings, 4 named");
         assertFalse(Expedition.offersARealChoice(map, new Zone(at(100, 140), 90)), "Far Hall stands alone");
         assertFalse(Expedition.offersARealChoice(map, new Zone(at(1000, 75), 50)), "too few within 50 m");
+    }
+
+    @Test void readingsStepByTwoAndAHalfDegrees() {
+        assertEquals(40, Expedition.temperatureAt(0));
+        assertEquals(37.5, Expedition.temperatureAt(50));
+        assertEquals(37.5, Expedition.temperatureAt(60), "37° rounds to the 37.5° step");
+        assertEquals(35, Expedition.temperatureAt(110));
+        assertEquals(-10, Expedition.temperatureAt(5000));
+    }
+
+    @Test void zonesHoldAsManyLandmarksAsTheTargetsSpotAllows() {
+        // North, East and West Hall become landmarks too: a zone can hold four landmark choices, so it always does.
+        CampusMap base = campus();
+        List<CampusLandmark> landmarks = new ArrayList<>(base.landmarks());
+        landmarks.add(new CampusLandmark(3, 2, "North Hall", "Lecture", null));
+        landmarks.add(new CampusLandmark(4, 3, "East Hall", "Lecture", null));
+        landmarks.add(new CampusLandmark(5, 4, "West Hall", "Lecture", null));
+        CampusMap rich = new CampusMap("campus", "Test campus", java.time.ZoneOffset.UTC, java.util.Map.of(),
+                List.copyOf(base.buildingsIn(new Zone(at(600, 90), 5000))), landmarks, base.openSpace(), Set.of());
+        for (int seed = 0; seed < 20; seed++) {
+            Zone zone = Expedition.zoneAround(Difficulty.NORMAL, rich, rich.landmarks().getFirst(), new Random(seed))
+                    .orElseThrow();
+            assertEquals(4, Expedition.landmarkChoices(rich, zone), "seed " + seed);
+        }
+        // With only the target as a landmark nearby, the zone falls back to any real choice instead of failing.
+        Zone sparse = Expedition.zoneAround(Difficulty.NORMAL, base, base.landmarks().getFirst(), new Random(1))
+                .orElseThrow();
+        assertEquals(1, Expedition.landmarkChoices(base, sparse));
+        assertTrue(Expedition.offersARealChoice(base, sparse));
     }
 
     @Test void theDailyPuzzleIsTheSameForEveryone() {

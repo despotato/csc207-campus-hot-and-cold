@@ -21,6 +21,13 @@ public sealed interface ExploreResponse {
 
     record Moved(double metresWalked, long elapsedSeconds) implements ExploreResponse { }
 
+    /**
+     * A practice round for the page to play itself (see {@link PracticeInputBoundary}): its answer included, since
+     * practice is never scored. Clue fields as in {@link Started}.
+     */
+    record PracticeRound(String campusId, int targetLandmarkId, GeoPoint zoneCentre, double zoneRadius, GeoPoint start,
+                         Integer clueBuilding, String clueText) implements ExploreResponse { }
+
     /** Fast travel finished at {@code position}, walking {@code path} (charged as walked distance). */
     record Travelled(GeoPoint position, List<GeoPoint> path, double metresWalked, long elapsedSeconds)
             implements ExploreResponse {
@@ -37,8 +44,8 @@ public sealed interface ExploreResponse {
      * {@code result} is set when a failed final search ended the round.
      */
     record Checked(GeoPoint point, Expedition.Heat heat, Expedition.Trend trend, int checksRemaining,
-                   boolean finalSearch, ZoneView zone, Finished finished, int number, Integer temperature,
-                   Integer change) implements ExploreResponse { }
+                   boolean finalSearch, ZoneView zone, Finished finished, int number, Double temperature,
+                   Double change, Expedition.Compass direction) implements ExploreResponse { }
 
     record HintChosen(Expedition.HintLevel level, double multiplier, String hint, List<Integer> zoneBuildings)
             implements ExploreResponse { }
@@ -88,7 +95,7 @@ public sealed interface ExploreResponse {
     }
 
     /** {@code heat} is {@code "zone"} for the check that found it. */
-    record CheckView(int number, GeoPoint point, String heat, Integer temperature, Integer change) { }
+    record CheckView(int number, GeoPoint point, String heat, Double temperature, Double change) { }
 
     record HintView(Expedition.HintLevel level, double multiplier, String text) { }
 

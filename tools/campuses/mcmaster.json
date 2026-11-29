@@ -379,7 +379,11 @@
       "facts": [
         "Its collection began with portraits of the university's presidents and faculty.",
         "It opened to the public in its present location on June 11, 1994."
-      ]
+      ],
+      "history": {
+        "built": 1967,
+        "source": "wikidata:Q1519050"
+      }
     },
     {
       "osm": "w183246568",
@@ -433,7 +437,11 @@
       "facts": [
         "The Hamilton Tiger-Cats began their 2014 season here while Tim Hortons Field was being finished.",
         "The 6,000-seat stadium opened in 2007."
-      ]
+      ],
+      "history": {
+        "built": 2008,
+        "source": "wikidata:Q7364007"
+      }
     }
   ],
   "dailyStartInsideBounds": true

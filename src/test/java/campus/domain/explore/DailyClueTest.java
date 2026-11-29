@@ -19,7 +19,7 @@ class DailyClueTest {
                  date = date.plusDays(1)) {
                 CampusMap.DailyPuzzle puzzle = map.dailyPuzzle(date).orElseThrow();
                 CampusMap.CampusLandmark target = map.landmark(puzzle.landmarkId()).orElseThrow();
-                ZoneClue clue = new ZoneClue(map, new Zone(puzzle.zoneCentre(), Difficulty.NORMAL.zoneRadius()),
+                ZoneClue clue = new ZoneClue(map, new Zone(puzzle.zoneCentre(), puzzle.zoneRadius()),
                         target.buildingId());
                 LocalDate day = date;
                 assertTrue(clue.text().isPresent(), () -> id + " " + day + ": no zone clue");

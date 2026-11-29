@@ -28,6 +28,7 @@ Usage:
 Options: --region 60 (metres), --refresh (redo regions that already have a view; by default they're kept, so views
 players have seen don't change).
 """
+import importlib.util
 import argparse
 import io
 import json
@@ -38,6 +39,10 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
 
 try:   # python.org builds on macOS ship without CA certificates; certifi supplies them
     import certifi
@@ -227,7 +232,7 @@ def main():
         sys.exit("pip install pillow")
 
     pack_path = pathlib.Path(args.pack)
-    pack = json.loads(pack_path.read_text(encoding="utf-8"))
+    pack = daily_codes.unpack(json.loads(pack_path.read_text(encoding="utf-8")))
     campus = pack["id"]
     out_dir = pack_path.parent / "clues" / campus
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -308,7 +313,7 @@ def main():
     def zone_xy(puzzle):
         return to_xy(*puzzle["zone"]) if isinstance(puzzle["zone"], list) else to_xy(
             puzzle["zone"]["lon"], puzzle["zone"]["lat"])
-    def inside(b, xy, radius=80):
+    def inside(b, xy, radius):
         bx, by_ = to_xy(b["lon"], b["lat"])
         return math.hypot(bx - xy[0], by_ - xy[1]) <= radius
 
@@ -316,7 +321,8 @@ def main():
         """The photographable part of ZoneClue.candidates: ordinary buildings 10 m in, else anywhere in the zone."""
         xy = zone_xy(puzzle)
         ordinary = [b for b in pack["buildings"] if b["id"] not in landmark_ids]
-        return [b for b in ordinary if inside(b, xy)] or [b for b in ordinary if inside(b, xy, 90)]
+        radius = puzzle.get("radius", 90)   # a zone grows only where 90 m offers no real choice
+        return [b for b in ordinary if inside(b, xy, radius - 10)] or [b for b in ordinary if inside(b, xy, radius)]
 
     tried = set()
     for date, puzzle in sorted(pack.get("daily", {}).items()):
@@ -346,7 +352,7 @@ def main():
         b.pop("_size", None)
     pack["cluePhotos"] = sorted(photos, key=lambda p: p["building"])
     with pack_path.open("w", encoding="utf-8") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
 
     # How many upcoming dailies will show a photo (same choice as Expedition.clueBuilding).
     upcoming = [p for d, p in pack.get("daily", {}).items() if d >= today]

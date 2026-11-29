@@ -1,0 +1,204 @@
+{
+ "campus": "umontreal",
+ "university": "Université de Montréal — Main campus",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "w26414619",
+   "name": "Pavillon Joseph-Armand Bombardier",
+   "category": "Teaching",
+   "name_words": [
+    "Joseph",
+    "Armand",
+    "Bombardier"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Joseph-Armand Bombardier",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Joseph-Armand_Bombardier",
+      "about_the_building": true
+     },
+     "original": "Deux établissements sont logés dans le Pavillon Joseph-Armand Bombardier soit l'École polytechnique de Montréal (situé à gauche) et l’université de Montréal (dont le pavillon principal est à droite).",
+     "context": "Deux établissements sont logés dans le Pavillon Joseph-Armand Bombardier soit l'École polytechnique de Montréal (situé à gauche) et l’université de Montréal (dont le pavillon principal est à droite). Chimistes, physiciens et ingénieurs partagent ses locaux afin de contribuer à la recherche dans le secteur de la nanotechnologie, la biotechnologie, l’aéronautique, l’aérospatiale et les matériaux nouveaux.",
+     "fact": "Deux établissements sont logés dans le ____ soit l'École polytechnique de Montréal (situé à gauche) et l’université de Montréal (dont le pavillon principal est à droite).",
+     "decision": null,
+     "id": "w26414619-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Joseph-Armand Bombardier",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Joseph-Armand_Bombardier",
+      "about_the_building": true
+     },
+     "original": "Chimistes, physiciens et ingénieurs partagent ses locaux afin de contribuer à la recherche dans le secteur de la nanotechnologie, la biotechnologie, l’aéronautique, l’aérospatiale et les matériaux nouveaux.",
+     "context": "Deux établissements sont logés dans le Pavillon Joseph-Armand Bombardier soit l'École polytechnique de Montréal (situé à gauche) et l’université de Montréal (dont le pavillon principal est à droite). Chimistes, physiciens et ingénieurs partagent ses locaux afin de contribuer à la recherche dans le secteur de la nanotechnologie, la biotechnologie, l’aéronautique, l’aérospatiale et les matériaux nouveaux. Puisque c’est un bâtiment à priorité institutionnelle, la priorité est aux étudiants de formation aux cycles supérieurs.",
+     "fact": "Chimistes, physiciens et ingénieurs partagent ses locaux afin de contribuer à la recherche dans le secteur de la nanotechnologie, la biotechnologie, l’aéronautique, l’aérospatiale et les matériaux nouveaux.",
+     "decision": null,
+     "id": "w26414619-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Joseph-Armand Bombardier",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Joseph-Armand_Bombardier",
+      "about_the_building": true
+     },
+     "original": "Puisque c’est un bâtiment à priorité institutionnelle, la priorité est aux étudiants de formation aux cycles supérieurs.",
+     "context": "Chimistes, physiciens et ingénieurs partagent ses locaux afin de contribuer à la recherche dans le secteur de la nanotechnologie, la biotechnologie, l’aéronautique, l’aérospatiale et les matériaux nouveaux. Puisque c’est un bâtiment à priorité institutionnelle, la priorité est aux étudiants de formation aux cycles supérieurs. Ainsi, les étudiants de la maîtrise et du doctorat sont directement en contact avec les chercheurs.",
+     "fact": "Puisque c’est un bâtiment à priorité institutionnelle, la priorité est aux étudiants de formation aux cycles supérieurs.",
+     "decision": null,
+     "id": "w26414619-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Joseph-Armand Bombardier",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Joseph-Armand_Bombardier",
+      "about_the_building": true
+     },
+     "original": "Ainsi, les étudiants de la maîtrise et du doctorat sont directement en contact avec les chercheurs.",
+     "context": "Puisque c’est un bâtiment à priorité institutionnelle, la priorité est aux étudiants de formation aux cycles supérieurs. Ainsi, les étudiants de la maîtrise et du doctorat sont directement en contact avec les chercheurs. Plus précisément, la mission du pavillon est de « favoriser la formation des chercheurs, le développement, l’application et la diffusion des connaissances acquises et l’établissement de partenariat. » Le pavillon Joseph-Armand-Bombardier a été conçu par un consortium d’architectes, soit Provencher Roy, Desnoyers Mercure et associés ainsi que Menkès Shooner Dagenais.",
+     "fact": "Ainsi, les étudiants de la maîtrise et du doctorat sont directement en contact avec les chercheurs.",
+     "decision": null,
+     "id": "w26414619-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Joseph-Armand Bombardier",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Joseph-Armand_Bombardier",
+      "about_the_building": true
+     },
+     "original": "Leur but premier, quant à la façade du bâtiment, fut d’harmoniser l’ensemble des bâtiments du campus, malgré le siècle qui sépare la construction de ceux-ci.",
+     "context": "Plus précisément, la mission du pavillon est de « favoriser la formation des chercheurs, le développement, l’application et la diffusion des connaissances acquises et l’établissement de partenariat. » Le pavillon Joseph-Armand-Bombardier a été conçu par un consortium d’architectes, soit Provencher Roy, Desnoyers Mercure et associés ainsi que Menkès Shooner Dagenais. Leur but premier, quant à la façade du bâtiment, fut d’harmoniser l’ensemble des bâtiments du campus, malgré le siècle qui sépare la construction de ceux-ci. Cette attention sensible se fait ressentir par la hauteur de l’institution, soit de 5 étages ainsi que par la couleur de la brique.",
+     "fact": "Leur but premier, quant à la façade du bâtiment, fut d’harmoniser l’ensemble des bâtiments du campus, malgré le siècle qui sépare la construction de ceux-ci.",
+     "decision": null,
+     "id": "w26414619-5"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Joseph-Armand Bombardier",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Joseph-Armand_Bombardier",
+      "about_the_building": true
+     },
+     "original": "L’élaboration du concept du Pavillon Joseph-Armand-Bombardier a débuté en août 2001.",
+     "context": "Pour un grand total de 61 M$. L’élaboration du concept du Pavillon Joseph-Armand-Bombardier a débuté en août 2001. Le 6 mai 2002, la première pelletée est effectuée sur le terrain de l’éventuel édifice.",
+     "fact": "L’élaboration du concept du Pavillon ____ a débuté en août 2001.",
+     "decision": null,
+     "id": "w26414619-6"
+    }
+   ]
+  },
+  {
+   "osm": "w26417780",
+   "name": "Pavillon Paul-G.-Desmarais",
+   "category": "Teaching",
+   "name_words": [
+    "Paul",
+    "Desmarais"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Paul Desmarais (père)",
+      "url": "https://fr.wikipedia.org/wiki/Paul_Desmarais_%28p%C3%A8re%29",
+      "about_the_building": false
+     },
+     "original": "L'Université de Montréal a, quant à elle, nommé un pavilion en son honneur, le Pavillon Paul-G.-Desmarais.",
+     "context": "Notamment l'Université McGill : « He was someone who felt an obligation to contribute to our broader society in many different ways and we were all the richer for that ». L'Université de Montréal a, quant à elle, nommé un pavilion en son honneur, le Pavillon Paul-G.-Desmarais. Né d'une famille francophone établie en Ontario (franco-ontarien), il est diplômé de l’Université d'Ottawa.",
+     "fact": "L'Université de Montréal a, quant à elle, nommé un pavilion en son honneur, le ____ .",
+     "decision": null,
+     "id": "w26417780-1"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "r38813",
+   "name": "Pavillon de la faculté de l'aménagement",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w143810519",
+   "name": "Faculté de musique de Université de Montréal",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r17696790",
+   "name": "Pavillon Principal",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w26417834",
+   "name": "HEC Montréal, Édifice Decelles",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w27334101",
+   "name": "Pavillon 3200 Jean-Brillant",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w597456700",
+   "name": "Aréna du CEPSUM",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w24221187",
+   "name": "Pavillon Marguerite-d'Youville",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w986096641",
+   "name": "Pavillon Marcelle-Coutu",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w26418417",
+   "name": "Pavillon J.-A.-DeSève",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w26417764",
+   "name": "Pavillon Claire-McNicoll",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w26414712",
+   "name": "Pavillon Liliane de Stewart",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w155074308",
+   "name": "Université de Montréal - Pavillon de géographie",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w27336451",
+   "name": "Résidence A",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w371450126",
+   "name": "Département de philosophie",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w986096640",
+   "name": "Agora Morris-et-Rosalind-Goodman",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w242514439",
+   "name": "Pavillon René-J.-A.-Lévesque",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}

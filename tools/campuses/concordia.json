@@ -41,7 +41,11 @@
       "facts": [
         "It is named after a president of Sir George Williams University from 1956 to 1962.",
         "It was the scene of the Sir George Williams computer riot in 1969."
-      ]
+      ],
+      "history": {
+        "built": 1966,
+        "source": "wikidata:Q20006830"
+      }
     },
     {
       "osm": "w22080572",

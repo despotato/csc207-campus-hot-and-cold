@@ -33,7 +33,11 @@
       "osm": "w23447525",
       "name": "George Vari Engineering and Computing Centre",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2004,
+        "source": "wikidata:Q5545461"
+      }
     },
     {
       "osm": "w23447534",
@@ -100,7 +104,11 @@
       "facts": [
         "It is a photography museum in a remodelled former warehouse at Gould and Bond.",
         "It officially opened on September 29, 2012, after the university received 292,000 photographs of the Black Star collection."
-      ]
+      ],
+      "history": {
+        "built": 2012,
+        "source": "wikidata:Q7385034"
+      }
     },
     {
       "osm": "w23447517",
@@ -110,7 +118,12 @@
       "facts": [
         "It is a Gothic Revival brick house at Church and Gould Streets.",
         "It was built in 1848 as the home of its architect, William Thomas."
-      ]
+      ],
+      "history": {
+        "built": 1848,
+        "architect": "William Thomas",
+        "source": "wikidata:Q7073888"
+      }
     },
     {
       "osm": "w23447438",

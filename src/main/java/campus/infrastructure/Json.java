@@ -12,8 +12,12 @@ import java.util.Map;
  * Objects become {@code Map<String, Object>}, arrays {@code List<Object>}, numbers {@code Double}.
  */
 public final class Json {
+    /** Deeper nesting is rejected, so a hostile body can't overflow the stack (packs nest about 7 deep). */
+    static final int MAX_DEPTH = 64;
+
     private final String text;
     private int at;
+    private int depth;
 
     private Json(String text) {
         this.text = text;
@@ -75,12 +79,20 @@ public final class Json {
         };
     }
 
+    private void enter() {
+        if (++depth > MAX_DEPTH) {
+            throw error("Nested too deeply");
+        }
+    }
+
     private Map<String, Object> objectValue() {
+        enter();
         Map<String, Object> result = new LinkedHashMap<>();
         at++;
         whitespace();
         if (peek('}')) {
             at++;
+            depth--;
             return result;
         }
         while (true) {
@@ -97,17 +109,20 @@ public final class Json {
                 at++;
             } else {
                 expect('}');
+                depth--;
                 return result;
             }
         }
     }
 
     private List<Object> arrayValue() {
+        enter();
         List<Object> result = new ArrayList<>();
         at++;
         whitespace();
         if (peek(']')) {
             at++;
+            depth--;
             return result;
         }
         while (true) {
@@ -117,6 +132,7 @@ public final class Json {
                 at++;
             } else {
                 expect(']');
+                depth--;
                 return result;
             }
         }

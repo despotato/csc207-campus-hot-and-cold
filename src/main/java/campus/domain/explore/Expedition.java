@@ -25,6 +25,10 @@ public final class Expedition {
     public static final int GUESS_LIMIT = 3;
     /** The target sits at most this far from the zone centre, so the centre never gives it away exactly. */
     static final double MAX_ZONE_OFFSET = 50;
+    /** Where no normal-size zone offers a real choice, the zone grows in steps of this many metres... */
+    static final double ZONE_GROWTH = 20;
+    /** ...up to this radius: a zone much bigger than this is no longer a short search. */
+    public static final double MAX_ZONE_RADIUS = 150;
     /** A start counts as on campus within this many metres of a landmark building's centre. */
     static final double CAMPUS_REACH = 120;
     /** A check reaches 15 m around the player, so standing just outside the edge still finds the zone. */
@@ -40,12 +44,23 @@ public final class Expedition {
     static final int MIN_ZONE_BUILDINGS = 5;
     static final int MIN_NAMED_ZONE_BUILDINGS = 3;
     static final double MIN_CHOICE_HEIGHT = 4;
+    /**
+     * Targets are always landmarks, so a zone with only a few landmark buildings lets a player guess every one of them.
+     * A zone tries for this many landmark choices first, then one fewer, then any real choice (a target in a sparse part
+     * of campus still gets rounds; the zone just holds as many landmarks as its spot allows).
+     */
+    static final int[] ZONE_LANDMARK_TIERS = {4, 3, 0};
+    /** Zone placements tried per tier for one target. */
+    static final int ZONE_TRIES = 40;
 
     public enum Stage { FIND_ZONE, IDENTIFY, FINISHED }
 
     public enum Heat { HOT, WARM, COOL, COLD }
 
     public enum Trend { FIRST, WARMER, SAME, COLDER }
+
+    /** A broad direction: a quarter of the compass. */
+    public enum Compass { NORTH, EAST, SOUTH, WEST }
 
     public enum HintLevel {
         EASY(1.0), NORMAL(1.5), HARD(2.0);
@@ -63,18 +78,16 @@ public final class Expedition {
 
     /** {@code inZone} is true for the check that found the zone. */
     public record Check(GeoPoint point, Heat heat, Trend trend, double metresToZone, boolean inZone) {
-        /**
-         * The check as a temperature: 40°C at the zone, one degree cooler per 20 m, never below -10°C.
-         * Whole degrees, so it narrows the distance to about 20 m without giving it exactly.
-         */
-        public int temperature() {
-            return (int) Math.max(-10, Math.min(40, Math.round(40 - metresToZone / 20)));
+        /** The check as a temperature; see {@link Expedition#temperatureAt(double)}. */
+        public double temperature() {
+            return temperatureAt(metresToZone);
         }
     }
 
     /**
      * Out of {@link #MAX_SCORE}: route (400 at {@link #FULL_ROUTE_EFFICIENCY} or better, scaled below; the shortest
-     * route assumes you already knew where the zone was) + identification (250/200/150 for guess 1/2/3) + hint bonus
+     * route assumes you already knew where the zone was) + identification (250/100/25 for guess 1/2/3: steep, so guessing
+     * every landmark blind on the hard hint doesn't beat reading the hint) + hint bonus
      * (+0%, +50% or +100% of identification) + checks saved (up to 100; the check that finds the zone is free).
      * A round that never finds the zone can still earn near-miss points (up to 100) for how close it came.
      */
@@ -88,7 +101,7 @@ public final class Expedition {
     public static final int MAX_SCORE = 1000;
     static final int ROUTE_POINTS = 400;
     static final double FULL_ROUTE_EFFICIENCY = 0.8;
-    static final int[] GUESS_POINTS = {250, 200, 150};
+    static final int[] GUESS_POINTS = {250, 100, 25};
     static final int CHECK_POINTS = 100;
     static final int NEAR_MISS_POINTS = 100;
     /** Near-miss points fall from 100 just outside a check's reach of the zone to 0 this far out. */
@@ -207,8 +220,8 @@ public final class Expedition {
                 .orElseThrow(() -> new IllegalStateException("The daily puzzle names an unknown landmark."));
         GeoPoint start = map.openSpace().nearestOpen(puzzle.start(), 8)
                 .orElseThrow(() -> new IllegalStateException("The daily puzzle starts inside a building."));
-        return new Expedition(Difficulty.NORMAL, map, target, new Zone(puzzle.zoneCentre(),
-                Difficulty.NORMAL.zoneRadius()), start, now);
+        return new Expedition(Difficulty.NORMAL, map, target, new Zone(puzzle.zoneCentre(), puzzle.zoneRadius()), start,
+                now);
     }
 
     /** Picks a random target, an offset zone around it, and a start a long walk away. */
@@ -217,7 +230,8 @@ public final class Expedition {
     }
 
     public static Expedition begin(Difficulty difficulty, CampusMap map, RandomGenerator random, Instant now) {
-        List<GeoPoint> open = map.openSpace().openCells(3);
+        CampusMap.StartGround ground = map.startGround();
+        List<GeoPoint> open = ground.points();
         // Prefer targets with a reviewed fact or recorded history; on sparse campuses those may never fit a valid
         // zone, so the last attempts fall back to every landmark (a round beats an error).
         List<CampusLandmark> preferred = map.targets();
@@ -225,21 +239,22 @@ public final class Expedition {
         for (int attempt = 0; attempt < 5000; attempt++) {
             List<CampusLandmark> targets = attempt < 3500 ? preferred : map.landmarks();
             CampusLandmark target = targets.get(random.nextInt(targets.size()));
-            GeoPoint targetCentre = map.buildingOf(target).centre();
-            Zone zone = new Zone(targetCentre.offset(random.nextDouble(360),
-                    random.nextDouble(Math.min(MAX_ZONE_OFFSET, difficulty.zoneRadius() * 0.6))),
-                    difficulty.zoneRadius());
-            if (!offersARealChoice(map, zone)) {
+            Zone zone = zoneAround(difficulty, map, target, random).orElse(null);
+            if (zone == null) {
                 continue;
             }
-            List<GeoPoint> starts = open.stream().filter(point -> {
-                double distance = point.distanceTo(zone.centre());
-                return distance >= difficulty.minStartDistance() && distance <= difficulty.maxStartDistance();
-            }).toList();
-            if (starts.isEmpty()) {
+            Difficulty grown = difficulty.grownBy(zone.radiusMetres() - difficulty.zoneRadius());
+            List<Integer> ring = new ArrayList<>();
+            for (int i = 0; i < open.size(); i++) {
+                double distance = open.get(i).distanceTo(zone.centre());
+                if (distance >= grown.minStartDistance() && distance <= grown.maxStartDistance()) {
+                    ring.add(i);
+                }
+            }
+            if (ring.isEmpty()) {
                 continue;
             }
-            starts = onCampus(map, starts);
+            List<GeoPoint> starts = onCampus(ground, ring);
             try {
                 return new Expedition(difficulty, map, target, zone, starts.get(random.nextInt(starts.size())), now);
             } catch (IllegalArgumentException unreachable) {
@@ -266,9 +281,56 @@ public final class Expedition {
         return chosen;
     }
 
+    /**
+     * A zone around the target offering a real choice, with as many landmark choices as the target's spot allows (see
+     * {@link #ZONE_LANDMARK_TIERS}); empty if no placement offers a real choice. The zone has the difficulty's radius
+     * unless no zone that size offers a real choice there (big buildings far apart): then it grows by
+     * {@link #ZONE_GROWTH} steps, up to {@link #MAX_ZONE_RADIUS}, until one does.
+     */
+    static Optional<Zone> zoneAround(Difficulty difficulty, CampusMap map, CampusLandmark target,
+                                     RandomGenerator random) {
+        GeoPoint targetCentre = map.buildingOf(target).centre();
+        for (double growth = 0; difficulty.zoneRadius() + growth <= MAX_ZONE_RADIUS; growth += ZONE_GROWTH) {
+            double radius = difficulty.zoneRadius() + growth;
+            double maxOffset = Math.min(MAX_ZONE_OFFSET, radius * 0.6);
+            for (int landmarks : ZONE_LANDMARK_TIERS) {
+                for (int i = 0; i < ZONE_TRIES; i++) {
+                    Zone zone = new Zone(targetCentre.offset(random.nextDouble(360), random.nextDouble(maxOffset)),
+                            radius);
+                    List<Building> choices = choices(map, zone);
+                    long landmarkChoices = choices.stream().filter(b -> map.isLandmark(b.id())).count();
+                    if (offersARealChoice(choices) && landmarkChoices >= landmarks) {
+                        return Optional.of(zone);
+                    }
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** The landmark buildings (possible targets) among the zone's choices. */
+    static long landmarkChoices(CampusMap map, Zone zone) {
+        return choices(map, zone).stream().filter(building -> map.isLandmark(building.id())).count();
+    }
+
+    /** The zone's buildings tall enough to be real choices in stage two. */
+    private static List<Building> choices(CampusMap map, Zone zone) {
+        return map.buildingsIn(zone).stream().filter(building -> building.height() >= MIN_CHOICE_HEIGHT).toList();
+    }
+
+    /** {@link #onCampus(CampusMap, List)} for spots of the start ground, using its precomputed distances. */
+    private static List<GeoPoint> onCampus(CampusMap.StartGround ground, List<Integer> ring) {
+        double[] away = ground.metresFromCampus();
+        double nearest = ring.stream().mapToDouble(i -> away[i]).min().orElse(0);
+        double limit = Math.max(CAMPUS_REACH, nearest + CAMPUS_REACH / 2);
+        return ring.stream().filter(i -> away[i] <= limit).map(ground.points()::get).toList();
+    }
+
     static boolean offersARealChoice(CampusMap map, Zone zone) {
-        List<Building> choices = map.buildingsIn(zone).stream()
-                .filter(building -> building.height() >= MIN_CHOICE_HEIGHT).toList();
+        return offersARealChoice(choices(map, zone));
+    }
+
+    private static boolean offersARealChoice(List<Building> choices) {
         return choices.size() >= MIN_ZONE_BUILDINGS
                 && choices.stream().filter(building -> building.name() != null).count() >= MIN_NAMED_ZONE_BUILDINGS;
     }
@@ -359,12 +421,37 @@ public final class Expedition {
         Heat heat = distance < 150 ? Heat.HOT : distance < 300 ? Heat.WARM : distance < 500 ? Heat.COOL : Heat.COLD;
         Trend trend = Trend.FIRST;
         if (!checks.isEmpty()) {
-            double change = distance - checks.getLast().metresToZone();
-            trend = Math.abs(change) < 5 ? Trend.SAME : change < 0 ? Trend.WARMER : Trend.COLDER;
+            // The trend follows the readings, so it never says more than the temperature does.
+            int change = Double.compare(temperatureAt(distance), checks.getLast().temperature());
+            trend = change == 0 ? Trend.SAME : change > 0 ? Trend.WARMER : Trend.COLDER;
         }
         Check check = new Check(here, heat, trend, distance, false);
         checks.add(check);
         return check;
+    }
+
+    /** Readings step by this many degrees (about 50 m), so a few checks can't pin the zone down by geometry. */
+    static final double TEMPERATURE_STEP = 2.5;
+
+    /**
+     * The temperature read this far from the zone centre: 40°C at the zone, one degree cooler per 20 m, never below
+     * -10°C, in {@link #TEMPERATURE_STEP} steps. It narrows the distance to a 50 m band without giving it exactly.
+     */
+    public static double temperatureAt(double metresToZone) {
+        double degrees = Math.round((40 - metresToZone / 20) / TEMPERATURE_STEP) * TEMPERATURE_STEP;
+        return Math.max(-10, Math.min(40, degrees));
+    }
+
+    /**
+     * After the first check misses, a broad direction from that check towards the zone (one of four, so the player
+     * still chooses where to go); empty for every other check. Later checks are compared by warmer or colder.
+     */
+    public Optional<Compass> directionAfter(Check check) {
+        if (check.inZone() || checks.isEmpty() || checks.getFirst() != check) {
+            return Optional.empty();
+        }
+        double bearing = check.point().bearingTo(zone.centre());
+        return Optional.of(Compass.values()[(int) Math.round(bearing / 90) % 4]);
     }
 
     /**
@@ -417,7 +504,7 @@ public final class Expedition {
                     .toList();
             if (!safe.isEmpty()) {
                 // Keep the levels distinct: normal uses the best-known fact only when another is left for hard;
-                // with a single fact, hard gets it and normal falls back to the first letter.
+                // with a single fact, hard gets it and normal falls back to what the building is used for.
                 if (level == HintLevel.HARD) {
                     outsideClue = safe.size() == 1 ? safe.getFirst() : safe.get(1);
                 } else if (safe.size() >= 2) {
@@ -438,13 +525,41 @@ public final class Expedition {
         return Optional.of(switch (hintLevel) {
             case EASY -> appearance() + " " + nameClue();
             // Normal is what students know: no location clue (only easy, which describes what you can see).
+            // Never a spelling clue (initials, word counts): that's not what students know a building by.
             case NORMAL -> "It's " + article + category + " building. " + (outsideClue != null ? outsideClue
-                    : "Its name starts with \"" + Character.toUpperCase(target.name().charAt(0)) + "\".");
+                    : campusLife());
             case HARD -> outsideClue != null ? outsideClue : recordedHistory();
         });
     }
 
-    /** A spatial clue for the easier hints, including when an encyclopedia fact is vague. */
+    /**
+     * Normal's fallback when there is no second reviewed fact: what students go there for, from the services mapped
+     * inside it, else what buildings of its kind are for.
+     */
+    private String campusLife() {
+        List<String> services = target.services();
+        if (!services.isEmpty()) {
+            return "Students go there for " + listed(services) + ".";
+        }
+        return switch (target.category()) {
+            case "Library" -> "Students go there to study and borrow books.";
+            case "Residence" -> "Students live there during the school year.";
+            case "College" -> "Students belong to it as members of a college, with its own common rooms and events.";
+            case "Athletics" -> "Students go there to work out, train, or watch a game.";
+            case "Campus life" -> "Students go there for services, food, or clubs rather than classes.";
+            default -> "Students go there for lectures, labs, and tutorials.";
+        };
+    }
+
+    /** "a", "a and b", "a, b, and c". */
+    static String listed(List<String> items) {
+        if (items.size() == 1) {
+            return items.getFirst();
+        }
+        return String.join(", ", items.subList(0, items.size() - 1)) + (items.size() > 2 ? "," : "") + " and "
+                + items.getLast();
+    }
+
     /** Easy's name clue: the first letter and how many words the name has (never where it is). */
     private String nameClue() {
         int words = target.name().trim().split("\\s+").length;
@@ -476,7 +591,8 @@ public final class Expedition {
 
     public Score score() {
         boolean found = zoneReachedAt != null;
-        double efficiency = metresWalked <= 0 ? 0 : Math.min(1, shortestToZone / metresWalked);
+        double walked = metresToZone();
+        double efficiency = walked <= 0 ? 0 : Math.min(1, shortestToZone / walked);
         int routePoints = found ? (int) Math.round(ROUTE_POINTS * Math.min(1, efficiency / FULL_ROUTE_EFFICIENCY)) : 0;
         int guessPoints = won ? GUESS_POINTS[guesses.size() - 1] : 0;
         double multiplier = hintLevel == null ? 1 : hintLevel.multiplier();
@@ -502,6 +618,29 @@ public final class Expedition {
     /** The start-of-round clue in words, about the photographed building if there is one. See {@link ZoneClue}. */
     public Optional<String> clueText() {
         return new ZoneClue(map, zone, target.buildingId()).text();
+    }
+
+    /** The zone clue (photographed building, written clue) for a zone and target, as {@link #clueBuilding()} etc. */
+    public record ClueFor(Optional<Integer> building, Optional<String> text) { }
+
+    /** Practice: an ordinary round's rules with a short walk (150 to 300 m) to the zone. */
+    static final Difficulty PRACTICE = new Difficulty("practice", 6, 90, 150, 300);
+
+    /**
+     * A practice round chosen here (target, zone, start and its clue) for the page to play on its own copy of the
+     * rules. The page is told the answer: practice is never scored, and choosing it here means there's no way to ask
+     * for the clue of an arbitrary zone (which would let a script match a real round's photo to its zone).
+     */
+    public record Practice(CampusLandmark target, Zone zone, GeoPoint start, ClueFor clue) { }
+
+    public static Practice practice(CampusMap map, RandomGenerator random, Instant now) {
+        Expedition round = begin(PRACTICE, map, random, now);
+        return new Practice(round.target, round.zone, round.start, clueFor(map, round.zone, round.target.buildingId()));
+    }
+
+    public static ClueFor clueFor(CampusMap map, Zone zone, int targetBuilding) {
+        ZoneClue clue = new ZoneClue(map, zone, targetBuilding);
+        return new ClueFor(clue.building(), clue.text());
     }
 
     /** The badges this round has earned so far, in {@link Achievement} order. */
@@ -589,6 +728,47 @@ public final class Expedition {
     public GeoPoint position() { return position; }
     public GeoPoint start() { return start; }
     public double metresWalked() { return metresWalked; }
+
+    /**
+     * What the route score counts: the metres walked until you last crossed into the zone. Walking on inside it
+     * (a pin dropped deep in the zone) is free, so one straight trip in is a perfect route; leaving the zone and
+     * coming back still counts. Before the zone is found, everything walked.
+     */
+    public double metresToZone() {
+        if (zoneReachedAt == null) {
+            return metresWalked;
+        }
+        List<GeoPoint> walked = new ArrayList<>(track);
+        if (!walked.getLast().equals(position)) {
+            walked.add(position);
+        }
+        int last = walked.size() - 1;
+        int outside = last;
+        while (outside >= 0 && zone.overlaps(walked.get(outside), PLAYER_RADIUS)) {
+            outside--;
+        }
+        if (outside < 0 || outside == last) {
+            return metresWalked;
+        }
+        // Find where the step from the last point outside to the first inside crosses into reach of the zone.
+        GeoPoint out = walked.get(outside);
+        GeoPoint in = walked.get(outside + 1);
+        double low = 0;
+        double high = 1;
+        for (int i = 0; i < 20; i++) {
+            double mid = (low + high) / 2;
+            if (zone.overlaps(out.towards(in, mid), PLAYER_RADIUS)) {
+                high = mid;
+            } else {
+                low = mid;
+            }
+        }
+        double inside = out.towards(in, high).distanceTo(in);
+        for (int i = outside + 1; i < last; i++) {
+            inside += walked.get(i).distanceTo(walked.get(i + 1));
+        }
+        return Math.max(0, metresWalked - inside);
+    }
     public int checksRemaining() { return difficulty.checks() - checks.size(); }
     public int checksUsed() { return checks.size(); }
     public Difficulty difficulty() { return difficulty; }

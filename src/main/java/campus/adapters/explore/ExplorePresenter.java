@@ -12,7 +12,17 @@ import java.util.Map;
 
 /** Turns explore responses into view models; holds the latest one for the controller's caller. */
 public final class ExplorePresenter implements ExploreOutputBoundary {
+    private final CluePhotoViews cluePhotos;
     private ExploreViewModel viewModel = new ExploreViewModel(400, Map.of("error", "No action yet."));
+
+    public ExplorePresenter() {
+        this(CluePhotoViews.NONE);
+    }
+
+    /** {@code cluePhotos}: how clue photos are shown to the page (which never learns the photographed building). */
+    public ExplorePresenter(CluePhotoViews cluePhotos) {
+        this.cluePhotos = java.util.Objects.requireNonNull(cluePhotos);
+    }
 
     public ExploreViewModel viewModel() {
         return viewModel;
@@ -34,7 +44,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
                 body.put("checksRemaining", started.checksRemaining());
                 body.put("guessLimit", started.guessLimit());
                 body.put("difficulty", started.difficulty());
-                putClue(body, started.clueBuilding(), started.clueText());
+                putClue(body, started.campusId(), started.clueBuilding(), started.clueText());
                 body.put("message", "Find the zone. Check inside it to know you're there. "
                         + started.checksRemaining() + " checks.");
             }
@@ -74,6 +84,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
                 }
             }
             case ExploreResponse.Resumed resumed -> resumed(resumed, body);
+            case ExploreResponse.PracticeRound practice -> practice(practice, body);
             case ExploreResponse.Traffic traffic -> {
                 body.put("type", "traffic");
                 body.put("campusId", traffic.campusId());
@@ -151,7 +162,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         body.put("zoneFound", checked.zone() != null);
         if (checked.zone() != null) {
             body.put("zone", Map.of("centre", point(checked.zone().centre()), "radius", checked.zone().radiusMetres()));
-            body.put("message", "You're in the zone! Pick a hint to identify the building.");
+            body.put("message", "Zone found! Pick a hint, then guess one of the highlighted buildings.");
         } else if (checked.finalSearch()) {
             body.put("message", "The zone isn't here. The round is over.");
         } else {
@@ -159,7 +170,11 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
             body.put("trend", name(checked.trend()));
             body.put("temperature", checked.temperature());
             body.put("change", checked.change());
-            body.put("message", checked.temperature() + "°C. " + label(checked.heat()) + trendText(checked.trend())
+            if (checked.direction() != null) {
+                body.put("direction", name(checked.direction()));
+            }
+            // Lead with what to do next (a direction, or warmer/colder); the degrees are secondary.
+            body.put("message", headline(checked) + ". " + checked.temperature() + "°C."
                     + (checked.checksRemaining() == 0 ? " No checks left: your next search is final." : ""));
         }
         if (checked.finished() != null) {
@@ -167,16 +182,26 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         }
     }
 
-    private static void putClue(Map<String, Object> body, Integer clueBuilding, String clueText) {
+    private void putClue(Map<String, Object> body, String campusId, Integer clueBuilding, String clueText) {
         if (clueBuilding != null) {
-            body.put("clueBuilding", clueBuilding);
+            cluePhotos.view(campusId, clueBuilding).ifPresent(view -> body.put("cluePhoto", view));
         }
         if (clueText != null) {
             body.put("clueText", clueText);
         }
     }
 
-    private static void resumed(ExploreResponse.Resumed r, Map<String, Object> body) {
+    private void practice(ExploreResponse.PracticeRound practice, Map<String, Object> body) {
+        body.put("type", "practice");
+        body.put("campusId", practice.campusId());
+        body.put("target", practice.targetLandmarkId());
+        body.put("zone", point(practice.zoneCentre()));
+        body.put("radius", practice.zoneRadius());
+        body.put("start", point(practice.start()));
+        putClue(body, practice.campusId(), practice.clueBuilding(), practice.clueText());
+    }
+
+    private void resumed(ExploreResponse.Resumed r, Map<String, Object> body) {
         body.put("type", "resumed");
         body.put("roundId", r.roundId().toString());
         body.put("campusId", r.campusId());
@@ -184,7 +209,7 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         body.put("mode", "daily");
         body.put("date", r.date());
         body.put("stage", r.stage());
-        putClue(body, r.clueBuilding(), r.clueText());
+        putClue(body, r.campusId(), r.clueBuilding(), r.clueText());
         body.put("point", point(r.position()));
         body.put("metresWalked", round(r.metresWalked()));
         body.put("elapsedSeconds", r.elapsedSeconds());
@@ -275,21 +300,22 @@ public final class ExplorePresenter implements ExploreOutputBoundary {
         return value.name().toLowerCase(Locale.ROOT);
     }
 
-    private static String label(Expedition.Heat heat) {
-        return switch (heat) {
-            case HOT -> "Hot!";
-            case WARM -> "Warm.";
-            case COOL -> "Cool.";
-            case COLD -> "Cold.";
+    /** "Cold · Search east from here", "Warmer · Closer to the zone". */
+    static String headline(ExploreResponse.Checked checked) {
+        String heat = switch (checked.heat()) {
+            case HOT -> "Hot";
+            case WARM -> "Warm";
+            case COOL -> "Cool";
+            case COLD -> "Cold";
         };
-    }
-
-    private static String trendText(Expedition.Trend trend) {
-        return switch (trend) {
-            case FIRST -> "";
-            case WARMER -> " Warmer than your last check.";
-            case SAME -> " About the same as your last check.";
-            case COLDER -> " Colder than your last check.";
+        if (checked.direction() != null) {
+            return heat + " · Search " + name(checked.direction()) + " from here";
+        }
+        return switch (checked.trend()) {
+            case FIRST -> heat;
+            case WARMER -> "Warmer · Closer to the zone";
+            case SAME -> "About the same · No closer to the zone";
+            case COLDER -> "Colder · Farther from the zone";
         };
     }
 }

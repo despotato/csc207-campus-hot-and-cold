@@ -51,8 +51,8 @@ GOOGLE_METADATA_KEY=... python3 tools/fetch_clue_photos.py src/main/resources/ca
 ```
 
 The script prints how many upcoming dailies have a view. Regions that already have one keep it (so a view players
-have seen doesn't change); `--refresh` redoes them. Then copy the packs to gh-pages as usual (and `packs/clues/`
-if any stored photos were added).
+have seen doesn't change); `--refresh` redoes them. Then rebuild the website with `tools/static_site.py` as usual
+(it also copies `packs/clues/`).
 
 `--source mapillary` (needs `MAPILLARY_TOKEN` and `pip install pillow`) stores cropped CC BY-SA photos instead,
 for campuses or regions without Street View.

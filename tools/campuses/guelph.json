@@ -273,7 +273,11 @@
       "osm": "w711504139",
       "name": "Massey Hall",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1903,
+        "source": "wikidata:Q109771646"
+      }
     },
     {
       "osm": "w136472535",
@@ -354,7 +358,11 @@
       "facts": [
         "It is home to the university's varsity football team.",
         "It was built in 1970; an $18 million expansion and renovation was announced in 2011."
-      ]
+      ],
+      "history": {
+        "built": 1970,
+        "source": "wikidata:Q4737469"
+      }
     }
   ],
   "dailyStartInsideBounds": true

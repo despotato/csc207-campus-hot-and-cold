@@ -1,0 +1,201 @@
+{
+ "campus": "sfu",
+ "university": "Simon Fraser University — Burnaby campus",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "w102359673",
+   "name": "Rotunda",
+   "category": "Campus life",
+   "name_words": [
+    "Rotunda"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Simon Fraser Student Society",
+      "url": "https://en.wikipedia.org/wiki/Simon_Fraser_Student_Society",
+      "about_the_building": false
+     },
+     "original": "This includes women’s rights advocacy sparked by the impeachment of the Simon Fraser Student Society (SFSS) president, calls for equity within our student society over the Rotunda Space issue, and the ongoing battle against yearly tuition increases.",
+     "context": "SFU has witnessed a wave of student activism over the last couple of years that was inspired in 2018 by an interconnected combination of movements on campus. This includes women’s rights advocacy sparked by the impeachment of the Simon Fraser Student Society (SFSS) president, calls for equity within our student society over the Rotunda Space issue, and the ongoing battle against yearly tuition increases. SFSS has successfully lobbied for the construction of the Burnaby Mountain Gondola, mobilized students across North America to take action for climate justice and Indigenous rights, and supported the Don’t Forget Students campaign leading to the Canadian Emergency Student Benefit amidst COVID-19.",
+     "fact": "This includes women’s rights advocacy sparked by the impeachment of the Simon Fraser Student Society (SFSS) president, calls for equity within our student society over the ____ Space issue, and the ongoing battle against yearly tuition increases.",
+     "decision": null,
+     "id": "w102359673-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "N. Robin Crossby",
+      "url": "https://en.wikipedia.org/wiki/N._Robin_Crossby",
+      "about_the_building": false
+     },
+     "original": "SPLUD was a boardgame club that held meetings in the SFU Rotunda.",
+     "context": "After graduating Douglas College he transferred to Simon Fraser University, where he co-founded SPLUD, the Society for the Protection of Large Unpleasant Dragons. SPLUD was a boardgame club that held meetings in the SFU Rotunda. Some of the games played there were designed earlier by Crossby with names like Power and Resource.",
+     "fact": "SPLUD was a boardgame club that held meetings in the SFU ____ .",
+     "decision": null,
+     "id": "w102359673-2"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "w103095122",
+   "name": "Maggie Benson Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102359674",
+   "name": "West Mall Complex",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w87234465",
+   "name": "Education Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w87234462",
+   "name": "Robert C. Brown Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w260067662",
+   "name": "Blusson Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32894624",
+   "name": "Shrum Science Centre - Biology",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r1453412",
+   "name": "Applied Sciences Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32604421",
+   "name": "Shrum Science Centre - K",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102355705",
+   "name": "TASC 2",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w40703732",
+   "name": "Discovery 1",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32894623",
+   "name": "Shrum Science Centre - Physics",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32528084",
+   "name": "South Science Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102355683",
+   "name": "TASC 1",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388637",
+   "name": "Dining Commons",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32526868",
+   "name": "Strand Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1035487348",
+   "name": "Courtyard Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w40703730",
+   "name": "Discovery 2",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388631",
+   "name": "Hamilton Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w980707206",
+   "name": "West Tower",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w980707207",
+   "name": "East Tower",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1084905106",
+   "name": "South East Classroom Block",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32528064",
+   "name": "Diamond Alumni Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388880",
+   "name": "Qualicum Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388877",
+   "name": "Kitimat Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388884",
+   "name": "Penticton Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388882",
+   "name": "Squamish Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w32894614",
+   "name": "Kelowna Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388878",
+   "name": "Kimberley Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388881",
+   "name": "Cowichan Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388885",
+   "name": "Chilcotin Residence",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w102388879",
+   "name": "Quesnel Residence",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}
