@@ -37,19 +37,31 @@
       "osm": "w103095122",
       "name": "Maggie Benson Centre",
       "category": "Campus life",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Students use this building for Student Central, the bookstore, co-op, health and counselling, and international services.",
+        "It was constructed in 1973 and expanded in 1996."
+      ]
     },
     {
       "osm": "w102359674",
       "name": "West Mall Complex",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Business, Economics, Mathematics, Philosophy, and several other programs use this building.",
+        "It was completed in 1994 and designed by Aitken Wregiesworth Associates with Arthur Erickson Architects."
+      ]
     },
     {
       "osm": "w87234465",
       "name": "Education Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Archaeology, Communications and Marketing, ____, and the Centre for Educational Excellence work here.",
+        "It was constructed in 1978 and received a north addition in 1983."
+      ]
     },
     {
       "osm": "w102359672",
@@ -64,13 +76,21 @@
       "osm": "w87234462",
       "name": "Robert C. Brown Hall",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Geography, Psychology, Linguistics, and World Languages and Literature have offices here.",
+        "It was built in 1970 from designs by Erickson and Massey; the Images Theatre addition followed in 1978."
+      ]
     },
     {
       "osm": "w260067662",
       "name": "Blusson Hall",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "The Faculty of Health Sciences and several science units use its classrooms and laboratories.",
+        "Construction finished in 2008, with architecture by Busby Perkins+Will."
+      ]
     },
     {
       "osm": "w32894624",
@@ -82,7 +102,11 @@
       "osm": "r1453412",
       "name": "Applied Sciences Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Computing Science and Engineering Science use its classrooms, offices, and laboratories.",
+        "It was constructed in 1989 and expanded for the IRMACS Centre in 2004."
+      ]
     },
     {
       "osm": "w32604421",
@@ -94,7 +118,11 @@
       "osm": "w102355705",
       "name": "TASC 2",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Science departments use its wet and dry laboratories and research spaces.",
+        "It opened in 2006 with flexible labs and naturally lit public gathering spaces."
+      ]
     },
     {
       "osm": "w32894625",
@@ -137,7 +165,11 @@
       "osm": "w102355683",
       "name": "TASC 1",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Computing Science, Earth Sciences, and Resource and Environmental Management use its offices and rooms.",
+        "The three-storey building was completed in 2005 and designed by Stantec."
+      ]
     },
     {
       "osm": "w102388637",
@@ -151,14 +183,19 @@
       "category": "Campus life",
       "wikipedia": null,
       "facts": [
-        "The student society finished building it, together with a new stadium, in August 2020."
+        "Students use its lounges, study areas, meeting rooms, and recreation spaces.",
+        "Students voted in 2015 to approve the building project and a new stadium."
       ]
     },
     {
       "osm": "w32526868",
       "name": "Strand Hall",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Financial, human resources, information technology, and university leadership offices are based here.",
+        "It was constructed in 1971 and expanded in 2002."
+      ]
     },
     {
       "osm": "w1035487348",
@@ -224,7 +261,11 @@
       "osm": "w32528064",
       "name": "Diamond Alumni Centre",
       "category": "Campus life",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Meetings, campus events, and dining services take place here.",
+        "It was built in 1982 and renovated in 2004."
+      ]
     },
     {
       "osm": "w87234469",
@@ -232,7 +273,8 @@
       "category": "Campus life",
       "wikipedia": null,
       "facts": [
-        "Students call it the Grad Centre; it houses the graduate student society and a restaurant."
+        "Students call it the Grad Centre; it houses the graduate student society and a restaurant.",
+        "It was constructed in 1989 and designed by Dalla Lana and Griffin Architects."
       ]
     },
     {

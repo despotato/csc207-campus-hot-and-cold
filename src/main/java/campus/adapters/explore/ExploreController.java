@@ -1,14 +1,16 @@
 package campus.adapters.explore;
 
+import campus.application.explore.BrowseLandmarksInputBoundary;
 import campus.application.explore.CampusTrafficInputBoundary;
 import campus.application.explore.CheckTemperatureInputBoundary;
-import campus.application.explore.DailyStatusInputBoundary;
-import campus.application.explore.ResumeDailyInputBoundary;
 import campus.application.explore.ChooseHintInputBoundary;
+import campus.application.explore.DailyStatusInputBoundary;
 import campus.application.explore.GuessBuildingInputBoundary;
+import campus.application.explore.ListDifficultiesInputBoundary;
 import campus.application.explore.MoveInputBoundary;
-import campus.application.explore.ReviewExploreHistoryInputBoundary;
 import campus.application.explore.PlayerStatsInputBoundary;
+import campus.application.explore.ResumeDailyInputBoundary;
+import campus.application.explore.ReviewExploreHistoryInputBoundary;
 import campus.application.explore.StartExpeditionInputBoundary;
 import campus.application.explore.StartRequest;
 import campus.application.explore.TravelInputBoundary;
@@ -43,6 +45,10 @@ public final class ExploreController {
     private ReviewExploreHistoryInputBoundary history;
     private PlayerStatsInputBoundary stats;
     private PlayerStatsPresenter statsPresenter;
+    private ListDifficultiesInputBoundary difficulties;
+    private DifficultiesPresenter difficultiesPresenter;
+    private BrowseLandmarksInputBoundary guide;
+    private CampusGuidePresenter guidePresenter;
 
     public ExploreController(StartExpeditionInputBoundary start, MoveInputBoundary move, TravelInputBoundary travel,
                              CheckTemperatureInputBoundary check, ChooseHintInputBoundary hint,
@@ -85,6 +91,22 @@ public final class ExploreController {
                     stats.stats(campus(fields));
                     return statsViewModel();
                 }
+                case "difficulties" -> {
+                    if (difficulties == null || difficultiesPresenter == null) {
+                        throw new IllegalArgumentException("Difficulty presets aren't available here.");
+                    }
+                    difficulties.execute();
+                    DifficultiesViewModel model = difficultiesPresenter.viewModel();
+                    return new ExploreViewModel(model.status(), model.body());
+                }
+                case "guide" -> {
+                    requireGuide().guide(campus(fields));
+                    return guideViewModel();
+                }
+                case "landmark" -> {
+                    requireGuide().landmark(campus(fields), integer(fields, "landmarkId"));
+                    return guideViewModel();
+                }
                 default -> {
                     return new ExploreViewModel(404, Map.of("type", "error", "error", "Unknown action."));
                 }
@@ -120,6 +142,33 @@ public final class ExploreController {
         this.stats = Objects.requireNonNull(playerStats);
         this.statsPresenter = Objects.requireNonNull(presenter);
         return this;
+    }
+
+    /** Adds the title-screen difficulty list action. */
+    public ExploreController withDifficulties(ListDifficultiesInputBoundary list,
+                                              DifficultiesPresenter presenter) {
+        this.difficulties = Objects.requireNonNull(list);
+        this.difficultiesPresenter = Objects.requireNonNull(presenter);
+        return this;
+    }
+
+    /** Adds browsing actions for the campus guide. */
+    public ExploreController withGuide(BrowseLandmarksInputBoundary browse, CampusGuidePresenter presenter) {
+        this.guide = Objects.requireNonNull(browse);
+        this.guidePresenter = Objects.requireNonNull(presenter);
+        return this;
+    }
+
+    private BrowseLandmarksInputBoundary requireGuide() {
+        if (guide == null || guidePresenter == null) {
+            throw new IllegalArgumentException("Campus guide isn't available here.");
+        }
+        return guide;
+    }
+
+    private ExploreViewModel guideViewModel() {
+        CampusGuideViewModel model = guidePresenter.viewModel();
+        return new ExploreViewModel(model.status(), model.body());
     }
 
     private ExploreViewModel statsViewModel() {
