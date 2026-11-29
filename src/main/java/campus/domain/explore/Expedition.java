@@ -216,8 +216,9 @@ public final class Expedition {
                 .orElseThrow(() -> new IllegalStateException("The daily puzzle names an unknown landmark."));
         GeoPoint start = map.openSpace().nearestOpen(puzzle.start(), 8)
                 .orElseThrow(() -> new IllegalStateException("The daily puzzle starts inside a building."));
-        return new Expedition(Difficulty.NORMAL, map, target, new Zone(puzzle.zoneCentre(),
-                Difficulty.NORMAL.zoneRadius()), start, now);
+        Difficulty difficulty = Difficulty.NORMAL.on(map);
+        return new Expedition(difficulty, map, target, new Zone(puzzle.zoneCentre(), difficulty.zoneRadius()), start,
+                now);
     }
 
     /** Picks a random target, an offset zone around it, and a start a long walk away. */
@@ -225,7 +226,8 @@ public final class Expedition {
         return begin(Difficulty.NORMAL, map, random, now);
     }
 
-    public static Expedition begin(Difficulty difficulty, CampusMap map, RandomGenerator random, Instant now) {
+    public static Expedition begin(Difficulty preset, CampusMap map, RandomGenerator random, Instant now) {
+        Difficulty difficulty = preset.on(map);
         CampusMap.StartGround ground = map.startGround();
         List<GeoPoint> open = ground.points();
         // Prefer targets with a reviewed fact or recorded history; on sparse campuses those may never fit a valid

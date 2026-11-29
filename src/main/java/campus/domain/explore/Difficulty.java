@@ -19,6 +19,16 @@ public record Difficulty(String name, int checks, double zoneRadius, double minS
         }
     }
 
+    /**
+     * These settings on {@code map}: a campus with a bigger zone radius than {@link #NORMAL}'s widens the zone by the
+     * difference and moves the starts out by as much, so the walk to the zone's edge stays the same.
+     */
+    public Difficulty on(CampusMap map) {
+        double extra = map.zoneRadius() - NORMAL.zoneRadius();
+        return extra == 0 ? this
+                : new Difficulty(name, checks, zoneRadius + extra, minStartDistance + extra, maxStartDistance + extra);
+    }
+
     /** Looks up a preset by name; unknown names are rejected so the browser can't invent settings. */
     public static Difficulty named(String name) {
         if (NORMAL.name().equalsIgnoreCase(name)) {

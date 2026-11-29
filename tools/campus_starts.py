@@ -32,11 +32,12 @@ def main(config_path, pack_path, first):
     network, clear = build_pack.start_network(pack["buildings"], walk["nodes"], walk["edges"], lat0, bounds)
     by_id = {b["id"]: b for b in pack["buildings"]}
     centres = [[by_id[l["building"]]["lon"], by_id[l["building"]]["lat"]] for l in pack["landmarks"]]
+    low, high = build_pack.start_range(build_pack.zone_radius(pack))
     moved = 0
     for date in sorted(d for d in pack["daily"] if d >= first):
         puzzle = pack["daily"][date]
         zone = puzzle["zone"]
-        ring = [p for p in network if build_pack.MIN_START <= build_pack.metres(p, zone, lat0) <= build_pack.MAX_START]
+        ring = [p for p in network if low <= build_pack.metres(p, zone, lat0) <= high]
         starts = build_pack.on_campus(ring, centres, lat0)
         if not starts or puzzle["start"] in starts:
             continue

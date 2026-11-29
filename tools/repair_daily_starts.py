@@ -60,14 +60,14 @@ def main(config_path, pack_path):
     main_root = max(sizes, key=sizes.get)
     network = [coords[i] for i in range(len(coords)) if find(i) == main_root and within_bounds(coords[i])]
 
+    low, high = build_pack.start_range(build_pack.zone_radius(pack))
     repaired, failed = [], []
     for date, puzzle in sorted(pack["daily"].items()):
         if within_bounds(puzzle["start"]) and clear(puzzle["start"]):
             continue
         zone = puzzle["zone"]
         rng = random.Random(int(hashlib.sha256((config["id"] + date + "start-repair").encode()).hexdigest(), 16))
-        starts = [p for p in network
-                  if build_pack.MIN_START <= build_pack.metres(p, zone, lat0) <= build_pack.MAX_START]
+        starts = [p for p in network if low <= build_pack.metres(p, zone, lat0) <= high]
         rng.shuffle(starts)
         start = next((p for p in starts if clear(p)), None)
         if start is None:

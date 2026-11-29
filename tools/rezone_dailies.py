@@ -26,8 +26,8 @@ daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily 
 _codes_spec.loader.exec_module(daily_codes)
 
 
-def landmark_choices(buildings, landmark_buildings, zone, lat0):
-    return sum(1 for b in build_pack.zone_choices(buildings, zone, lat0) if b["id"] in landmark_buildings)
+def landmark_choices(buildings, landmark_buildings, zone, lat0, radius):
+    return sum(1 for b in build_pack.zone_choices(buildings, zone, lat0, radius) if b["id"] in landmark_buildings)
 
 
 def main(config_path, pack_path, first):
@@ -45,21 +45,22 @@ def main(config_path, pack_path, first):
     network, clear = build_pack.start_network(buildings, walk["nodes"], sorted(walk["edges"]), lat0, start_bounds)
     centres = [[by_id[l["building"]]["lon"], by_id[l["building"]]["lat"]] for l in pack["landmarks"]]
     best = build_pack.ZONE_LANDMARK_TIERS[0]
+    radius = build_pack.zone_radius(pack)
+    low, high = build_pack.start_range(radius)
     moved = 0
     for date in sorted(d for d in pack["daily"] if d >= first):
         puzzle = pack["daily"][date]
-        have = landmark_choices(buildings, landmark_buildings, puzzle["zone"], lat0)
+        have = landmark_choices(buildings, landmark_buildings, puzzle["zone"], lat0, radius)
         if have >= best:
             continue
         target = by_id[landmarks[puzzle["landmark"]]["building"]]
         rng = random.Random(int(hashlib.sha256((config["id"] + date + "-rezone").encode()).hexdigest(), 16))
         for _ in range(20):
-            zone = build_pack.zone_around(target, buildings, landmark_buildings, network, lat0, rng)
-            if zone is None or landmark_choices(buildings, landmark_buildings, zone, lat0) <= have:
+            zone = build_pack.zone_around(target, buildings, landmark_buildings, network, lat0, rng, radius)
+            if zone is None or landmark_choices(buildings, landmark_buildings, zone, lat0, radius) <= have:
                 break   # this target's spot allows no more landmarks than the zone already has
-            starts = build_pack.on_campus([p for p in network
-                                           if build_pack.MIN_START <= build_pack.metres(p, zone, lat0)
-                                           <= build_pack.MAX_START], centres, lat0)
+            starts = build_pack.on_campus([p for p in network if low <= build_pack.metres(p, zone, lat0) <= high],
+                                          centres, lat0)
             rng.shuffle(starts)
             start = next((p for p in starts[:40] if clear(p)), None)
             if start:

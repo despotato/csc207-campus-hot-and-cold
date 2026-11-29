@@ -1,6 +1,7 @@
 package campus.infrastructure;
 
 import campus.domain.explore.CampusMap;
+import campus.domain.explore.Difficulty;
 import campus.domain.explore.CampusMap.Building;
 import campus.domain.explore.CampusMap.CampusLandmark;
 import campus.domain.explore.GeoPoint;
@@ -92,7 +93,10 @@ public final class CampusPackLoader {
                 cluePhotos.add((int) Json.number(Json.object(photo).get("building")));
             }
         }
-        return new CampusMap(id, (String) pack.get("campus"), zone, daily, buildings, landmarks, ground, cluePhotos);
+        double zoneRadius = pack.get("zoneRadius") == null ? Difficulty.NORMAL.zoneRadius()
+                : Json.number(pack.get("zoneRadius"));
+        return new CampusMap(id, (String) pack.get("campus"), zone, daily, buildings, landmarks, ground, cluePhotos,
+                zoneRadius);
     }
 
     private static GeoPoint point(Object lonLat) {
