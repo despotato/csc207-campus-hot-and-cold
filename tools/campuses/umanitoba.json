@@ -27,7 +27,11 @@
       "osm": "w105921924",
       "name": "Max Bell Centre",
       "category": "Athletics",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1981,
+        "source": "wikidata:Q14875050"
+      }
     },
     {
       "osm": "w54724752",
@@ -46,7 +50,11 @@
       "wikipedia": null,
       "facts": [
         "It was built for the 1999 Pan American Games."
-      ]
+      ],
+      "history": {
+        "built": 1999,
+        "source": "wikidata:Q6060946"
+      }
     },
     {
       "osm": "w54724739",
@@ -336,5 +344,6 @@
       "wikipedia": null
     }
   ],
-  "dailyStartInsideBounds": true
+  "dailyStartInsideBounds": true,
+  "zoneRadius": 110
 }

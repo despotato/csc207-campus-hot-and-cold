@@ -53,7 +53,11 @@
       "osm": "w143810519",
       "name": "Faculté de musique de Université de Montréal",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "architect": "Félix Racicot",
+        "source": "wikidata:Q123740818"
+      }
     },
     {
       "osm": "w4637289",
@@ -63,7 +67,12 @@
       "facts": [
         "Its Art Deco tower, designed by Ernest Cormier, can be seen from all over the campus and the mountain.",
         "It was called the Main Pavilion until 2003, when it was renamed after a former rector."
-      ]
+      ],
+      "history": {
+        "built": 1943,
+        "architect": "Ernest Cormier",
+        "source": "wikidata:Q69895960"
+      }
     },
     {
       "osm": "r17696790",
@@ -181,7 +190,11 @@
       "osm": "w26418417",
       "name": "Pavillon J.-A.-DeSève",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "architect": "Ludger Venne",
+        "source": "wikidata:Q135259972"
+      }
     },
     {
       "osm": "w26417764",
@@ -226,5 +239,6 @@
       "wikipedia": null
     }
   ],
-  "dailyStartInsideBounds": true
+  "dailyStartInsideBounds": true,
+  "zoneRadius": 110
 }

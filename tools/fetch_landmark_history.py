@@ -42,7 +42,7 @@ def fetch(request):
             with urllib.request.urlopen(request, timeout=90, context=TLS) as r:
                 return json.load(r)
         except urllib.error.HTTPError as error:
-            if error.code not in (429, 503):
+            if error.code not in (429, 502, 503, 504):
                 raise
             time.sleep(int(error.headers.get("Retry-After") or 10 * (attempt + 1)))
     sys.exit(f"gave up on {request.full_url} (throttled); try again later")
@@ -111,13 +111,26 @@ def items_by_name(landmarks, french):
 
 def history_of(items, university=None):
     """Year built and architects of each item that is a structure (and, if given, linked to the university)."""
-    values = " ".join("wd:" + q for q in set(items))
-    linked = f"?item ({LINKS})+ wd:{university}." if university else ""
-    rows = sparql(f"""SELECT ?item ?opened ?inception ?architectLabel WHERE {{ VALUES ?item {{ {values} }}
+    items = sorted(set(items))
+    rows = []
+    for i in range(0, len(items), 50):   # small queries: a big one times out
+        rows += history_rows(items[i:i + 50], university)
+    return summarise(rows)
+
+
+def history_rows(items, university):
+    values = " ".join("wd:" + q for q in items)
+    # One or two links (a hall that is part of a college that is part of the university), not any chain: an open
+    # chain through "located in" is slow and reaches the university from anything in its city.
+    linked = f"?item ({LINKS})/({LINKS})? wd:{university}." if university else ""
+    return sparql(f"""SELECT ?item ?opened ?inception ?architectLabel WHERE {{ VALUES ?item {{ {values} }}
         ?item wdt:P31/wdt:P279* wd:{STRUCTURE}. {linked}
         OPTIONAL {{ ?item wdt:P1619 ?opened }} OPTIONAL {{ ?item wdt:P571 ?inception }}
         OPTIONAL {{ ?item wdt:P84 ?architect }}
         SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,fr". }} }}""")
+
+
+def summarise(rows):
     out = {}
     for row in rows:
         entry = out.setdefault(qid(row["item"]["value"]), {"opened": set(), "inception": set(), "architects": set()})
@@ -134,7 +147,7 @@ def history_of(items, university=None):
         history = {}
         if years:
             history["built"] = min(years)
-        if entry["architects"]:
+        if 0 < len(entry["architects"]) <= 2:   # a longer list (every firm of every wing) makes a clumsy hint
             history["architect"] = " and ".join(sorted(entry["architects"]))
         if history:
             result[item] = history

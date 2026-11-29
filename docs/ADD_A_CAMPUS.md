@@ -121,7 +121,10 @@ out geom;
    mention it by its full name; rewrite them to stand alone; never include the building's name or a distinctive
    word from it (write `____` instead); check every claim. Leave a landmark without facts rather than guess.
    Apply them with `python3 -I tools/apply_facts.py tools/campuses/<id>.json src/main/resources/campus/packs/<id>.json`.
-   Random rounds only target landmarks with facts or OSM history (former name, year built, architect).
+   Random rounds only target landmarks with facts or recorded history (former name, year built, architect).
+   OpenStreetMap rarely records history; `python3 -I tools/fetch_landmark_history.py <id>` fills in the year built and
+   architect from Wikidata (only items that are buildings; matched by OSM id, else by name if linked to the
+   university), saved as `"history"` on the config's landmarks and copied into the pack by `apply_facts.py`.
    Then run `python3 -I tools/retarget_dailies.py tools/campuses/<id>.json src/main/resources/campus/packs/<id>.json
    <tomorrow>` so future dailies only target those landmarks too (past and today's puzzles never change), and
    run the repair step again.
@@ -132,7 +135,14 @@ out geom;
    Then pick the clue views with `python3 tools/fetch_clue_photos.py <pack>` (docs/CLUE_PHOTOS.md).
 5. Add the campus to `src/main/resources/campus/packs/index.json` (`file` must match `[a-z0-9-]+\.json`). Order
    matters: the first entry is the default campus.
-6. Keep the pack around 1 MB or less (St. George is about 1 MB). If it's much bigger, shrink the bounds.
+6. **Zone radius.** Run `python3 -I tools/fit_zone_radius.py tools/campuses/<id>.json
+   src/main/resources/campus/packs/<id>.json`. A zone needs a real choice of buildings; on a campus of big
+   buildings far apart, a 90 m zone rarely has one, and the dailies keep coming back to the few targets that fit.
+   The tool picks the smallest radius (90, 110, 130 or 150 m) that gives at least 8 targets (or as many as 150 m
+   gives) and writes `zoneRadius`; starts move out by as much, so the walk is the same. If it changed, re-pick the
+   dailies from tomorrow with `tools/reschedule_dailies.py`, then run the repair step. Dailies take turns: every
+   target once, in a shuffled order, before any comes back.
+7. Keep the pack around 1 MB or less (St. George is about 1 MB). If it's much bigger, shrink the bounds.
 
 ## Step 4: tests
 

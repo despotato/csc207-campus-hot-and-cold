@@ -212,7 +212,11 @@
       "wikipedia": null,
       "facts": [
         "It opened in September 2025 as a 12,000-square-foot arts and cultural facility."
-      ]
+      ],
+      "history": {
+        "built": 2025,
+        "source": "wikidata:Q140466940"
+      }
     },
     {
       "osm": "w1084905106",
@@ -290,5 +294,6 @@
       "wikipedia": null
     }
   ],
-  "dailyStartInsideBounds": true
+  "dailyStartInsideBounds": true,
+  "zoneRadius": 110
 }

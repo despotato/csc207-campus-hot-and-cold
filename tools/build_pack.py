@@ -359,13 +359,17 @@ def daily_schedule(buildings, landmarks, coords, edges, lat0, campus_id, daily_f
     for day in range(DAILY_DAYS):
         date = (daily_from + datetime.timedelta(days=day)).isoformat()
         rng = random.Random(int(hashlib.sha256((campus_id + date).encode()).hexdigest(), 16))
-        for _ in range(len(landmarks)):   # every target gets a turn today before the day is given up
+        for _ in range(2 * len(landmarks)):   # every target gets a turn today before the day is given up
             if not waiting:
                 waiting = list(landmarks)
                 order.shuffle(waiting)
-                if len(waiting) > 1 and waiting[0] is last:
-                    waiting.append(waiting.pop(0))   # never the same target two days running across rounds
             landmark = waiting.pop(0)
+            if landmark is last and len(landmarks) > 1:   # never two days running: it waits one more turn
+                if not waiting:
+                    waiting = [l for l in landmarks if l is not landmark]
+                    order.shuffle(waiting)
+                waiting.insert(1, landmark)
+                continue
             puzzle = daily_puzzle(landmark, by_id, buildings, landmark_buildings, network, clear, landmark_centres,
                                   lat0, rng, radius)
             if puzzle:

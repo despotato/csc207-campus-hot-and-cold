@@ -62,7 +62,11 @@
       "facts": [
         "It is named after the founding president of the University of Alberta, who also led the National Research Council.",
         "It was one of the first three buildings, built in 1959 with the library and Paterson Hall."
-      ]
+      ],
+      "history": {
+        "built": 1957,
+        "source": "wikidata:Q108385537"
+      }
     },
     {
       "osm": "w220485353",

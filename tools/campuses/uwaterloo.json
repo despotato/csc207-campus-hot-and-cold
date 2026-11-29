@@ -417,7 +417,11 @@
       "osm": "w43250639",
       "name": "Columbia Icefield",
       "category": "Athletics",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1983,
+        "source": "wikidata:Q141669112"
+      }
     },
     {
       "osm": "w692358718",
