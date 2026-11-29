@@ -316,6 +316,13 @@
     margin: auto; display: flex; flex-direction: column; }
   #history.hidden { display: none; }
   #historyHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  #historyTabs { display: flex; gap: 8px; }
+  #historyTabs button { padding: 6px 10px; }
+  #statsView { margin-top: 10px; overflow-y: auto; }
+  #statsView dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 8px 0; }
+  #statsView dd { margin: 0; color: var(--gold); }
+  #statsView .histogram { display: grid; grid-template-columns: 64px 1fr 24px; gap: 4px 8px; align-items: center; font-size: 11px; }
+  #statsView .histogram i { display: block; min-width: 2px; height: 10px; background: var(--mint); }
   #historyList { min-height: 120px; overflow-y: auto; margin: 10px 0; }
   .historyRow { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; text-align: left;
     margin: 0 0 8px; background: var(--paper); }
@@ -601,6 +608,7 @@
     <tr><td>Time to zone</td><td id="zoneTime"></td></tr>
     <tr><td>Checks used</td><td id="checksUsed"></td></tr>
     <tr><td>Guesses</td><td id="guessesUsed"></td></tr>
+    <tr id="streakRow" class="hidden"><td>Streak</td><td id="streak"></td></tr>
   </table>
   <p id="saveError" class="hidden"></p>
   <div id="wiki" class="hidden"><img id="wikiImg" alt=""><div><b id="wikiTitle"></b><p id="wikiText"></p><a id="wikiLink" target="_blank" rel="noopener noreferrer">Read on Wikipedia ↗</a></div></div>
@@ -610,7 +618,9 @@
 
 <aside id="history" class="panel hidden" aria-label="Explore history">
   <div id="historyHead"><h2>History</h2><button id="historyClose" class="secondary" type="button">Close</button></div>
+  <div id="historyTabs"><button id="historyTab" type="button">History</button><button id="statsTab" class="secondary" type="button">Stats</button></div>
   <div id="historyList"></div>
+  <div id="statsView" class="hidden"></div>
 </aside>
 
 <script>
@@ -625,6 +635,8 @@ if (!STATIC) {
   $('historyBtn').classList.remove('hidden');
   $('historyBtn').addEventListener('click', openHistory);
   $('historyClose').addEventListener('click', () => hide('history'));
+  $('historyTab').addEventListener('click', openHistory);
+  $('statsTab').addEventListener('click', openStats);
 }
 const HEAT_COLORS = { hot: '#ff4d2e', warm: '#ff9f1c', cool: '#4cc9f0', cold: '#6f8cff' };
 const TREND_TEXT = { first: '', warmer: '▲ Warmer', same: '■ Same', colder: '▼ Colder' };
@@ -2970,7 +2982,7 @@ function orbit(centre) {
   requestAnimationFrame(spin);
 }
 
-function fillResults(r, saveError) {
+async function fillResults(r, saveError) {
   $('modeLabel').textContent = game.mode === 'daily' ? `Daily · ${game.date} · ${$('campusName').textContent}`
     : game.mode === 'practice' ? 'Practice · not saved' : 'Unlimited';
   const fmt = m => m >= 1000 ? (m / 1000).toFixed(2) + ' km' : m + ' m';
@@ -3020,6 +3032,14 @@ function fillResults(r, saveError) {
     if (w.image) $('wikiImg').src = w.image;
     $('wikiLink').classList.toggle('hidden', !w.url);
     if (w.url) $('wikiLink').href = w.url;
+  }
+  $('streakRow').classList.add('hidden');
+  if (!STATIC && game.mode === 'daily') {
+    const stats = await api('stats', { campus: homeCampus() || pack.id }).catch(() => null);
+    if (stats?.status === 200) {
+      $('streak').textContent = `${stats.body.currentDailyStreak} days`;
+      $('streakRow').classList.remove('hidden');
+    }
   }
 }
 
@@ -3239,6 +3259,8 @@ function countUp(el, target) {
 
 async function openHistory() {
   show('history');
+  show('historyList');
+  hide('statsView');
   const list = $('historyList');
   list.textContent = 'Loading…';
   const response = await api('history', { campus: pack.id }).catch(() => null);
@@ -3269,6 +3291,61 @@ async function openHistory() {
     button.addEventListener('click', () => openRecap(round.roundId));
     list.append(button);
   }
+}
+
+async function openStats() {
+  show('history');
+  hide('historyList');
+  show('statsView');
+  const view = $('statsView');
+  view.textContent = 'Loading…';
+  const response = await api('stats', { campus: homeCampus() || pack.id }).catch(() => null);
+  if (!response || response.status !== 200) {
+    view.textContent = response?.body?.error || 'Could not load player statistics.';
+    return;
+  }
+  const stats = response.body;
+  const dl = document.createElement('dl');
+  const rows = [
+    ['Rounds played', stats.roundsPlayed],
+    ['Win rate', stats.winRate + '%'],
+    ['Average score', stats.averageScore],
+    ['Best score', stats.bestScore],
+    ['Average route efficiency', stats.averageRouteEfficiency + '%'],
+    ['Favourite hint', stats.favouriteHintLevel],
+    ['Current daily streak', stats.currentDailyStreak + ' days'],
+    ['Longest daily streak', stats.longestDailyStreak + ' days'],
+  ];
+  for (const [label, value] of rows) {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = label; dd.textContent = value;
+    dl.append(dt, dd);
+  }
+  view.replaceChildren();
+  const campusTitle = document.createElement('h3');
+  campusTitle.textContent = 'Best score by campus';
+  view.append(campusTitle);
+  for (const [campus, score] of Object.entries(stats.bestScorePerCampus || {})) {
+    const p = document.createElement('p');
+    p.textContent = `${campus}: ${score}`;
+    view.append(p);
+  }
+  const histogramTitle = document.createElement('h3');
+  histogramTitle.textContent = 'Score histogram';
+  view.append(histogramTitle);
+  const histogram = document.createElement('div');
+  histogram.className = 'histogram';
+  const buckets = Object.entries(stats.scoreHistogram || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
+  const maxCount = Math.max(1, ...buckets.map(([, count]) => Number(count)));
+  for (const [bucket, count] of buckets) {
+    const label = document.createElement('span'), bar = document.createElement('i'), total = document.createElement('span');
+    label.textContent = `${bucket}–${Math.min(1000, Number(bucket) + 99)}`;
+    bar.style.width = `${Math.max(2, Number(count) / maxCount * 100)}%`;
+    total.textContent = count;
+    histogram.append(label, bar, total);
+  }
+  view.append(histogram);
+  view.append(dl);
 }
 
 async function openRecap(roundId) {
@@ -3428,6 +3505,8 @@ function packDaily(date) {
 const LocalRules = (() => {
   const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 100, 25], FULL_ROUTE = 0.8;
   const MULT = { easy: 1, normal: 1.5, hard: 2 };
+  // Mirrors Difficulty.on: a spread-out campus has a bigger zone, and its starts move out by as much.
+  const zoneRadius = () => pack.zoneRadius || RADIUS, extraRadius = () => zoneRadius() - RADIUS;
   let round = null, openCells = null;
   const ok = body => ({ status: 200, body });
   const fail = (error, status = 400) => ({ status, body: { type: 'error', error } });
@@ -3568,7 +3647,7 @@ const LocalRules = (() => {
     if (!puzzle) return fail("There's no daily puzzle today. Try unlimited mode.");
     if (store.get('claimed:' + dailyKey())) return fail("You've already played today's daily. Come back tomorrow, or play unlimited.");
     const target = pack.landmarks.find(l => l.id === puzzle.landmark), building = buildings.get(target.building);
-    const zone = { centre: puzzle.zone, radius: RADIUS }, startPoint = nearestOpen(puzzle.start, 8);
+    const zone = { centre: puzzle.zone, radius: zoneRadius() }, startPoint = nearestOpen(puzzle.start, 8);
     const route = startPoint && shortestRoute(startPoint, p => playerInZone(zone, p),
       p => Math.max(0, distOf(p, zone.centre) - zone.radius - PLAYER_RADIUS), 600000);
     if (!route) return fail('Could not set up the daily puzzle.');
@@ -3579,7 +3658,7 @@ const LocalRules = (() => {
   /** A practice round the Java app chose (see startRound): its target, zone and start, played here. */
   function startGiven(given) {
     const target = pack.landmarks.find(l => l.id === given.target), building = target && buildings.get(target.building);
-    const zone = { centre: given.zone, radius: given.radius || RADIUS }, startPoint = nearestOpen(given.start, 8);
+    const zone = { centre: given.zone, radius: given.radius || zoneRadius() }, startPoint = nearestOpen(given.start, 8);
     const route = building && startPoint && shortestRoute(startPoint, p => playerInZone(zone, p),
       p => Math.max(0, distOf(p, zone.centre) - zone.radius - PLAYER_RADIUS), 300000);
     if (!route) return fail('Could not set up a practice round. Please retry.');
@@ -3621,7 +3700,7 @@ const LocalRules = (() => {
     const ids = landmarkIds();
     for (const needed of ZONE_LANDMARK_TIERS) {
       for (let i = 0; i < ZONE_TRIES; i++) {
-        const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: RADIUS };
+        const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: zoneRadius() };
         const choices = zoneBuildings(zone).filter(b => b.height >= 4);
         if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
         if (choices.filter(b => ids.has(b.id)).length >= needed) return zone;
@@ -3634,7 +3713,8 @@ const LocalRules = (() => {
     if (body.mode === 'daily') return startDaily();
     if (body.mode === 'practice' && body.given) return startGiven(body.given);
     // Practice: a normal round, but a short walk (150 to 300 m) to a zone around a landmark with real hints.
-    const practising = body.mode === 'practice', nearest = practising ? 150 : MIN_START, farthest = practising ? 300 : MAX_START;
+    const practising = body.mode === 'practice';
+    const nearest = (practising ? 150 : MIN_START) + extraRadius(), farthest = (practising ? 300 : MAX_START) + extraRadius();
     const open = cells();
     // Prefer buildings with a real fact or recorded history (the hard hint is then history; mirrors CampusMap.targets).
     // On sparse campuses those may never fit a valid zone, so later attempts fall back to every landmark.
