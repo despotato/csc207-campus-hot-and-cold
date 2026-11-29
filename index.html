@@ -3505,8 +3505,8 @@ function packDaily(date) {
 const LocalRules = (() => {
   const CHECKS = 6, RADIUS = 90, MIN_START = 450, MAX_START = 900, GUESSES = 3, GUESS_POINTS = [250, 100, 25], FULL_ROUTE = 0.8;
   const MULT = { easy: 1, normal: 1.5, hard: 2 };
-  // Mirrors Difficulty.on: a spread-out campus has a bigger zone, and its starts move out by as much.
-  const zoneRadius = () => pack.zoneRadius || RADIUS, extraRadius = () => zoneRadius() - RADIUS;
+  // Mirrors Expedition.ZONE_GROWTH and MAX_ZONE_RADIUS: a zone grows only where 90 m offers no real choice.
+  const ZONE_GROWTH = 20, MAX_ZONE_RADIUS = 150;
   let round = null, openCells = null;
   const ok = body => ({ status: 200, body });
   const fail = (error, status = 400) => ({ status, body: { type: 'error', error } });
@@ -3647,7 +3647,7 @@ const LocalRules = (() => {
     if (!puzzle) return fail("There's no daily puzzle today. Try unlimited mode.");
     if (store.get('claimed:' + dailyKey())) return fail("You've already played today's daily. Come back tomorrow, or play unlimited.");
     const target = pack.landmarks.find(l => l.id === puzzle.landmark), building = buildings.get(target.building);
-    const zone = { centre: puzzle.zone, radius: zoneRadius() }, startPoint = nearestOpen(puzzle.start, 8);
+    const zone = { centre: puzzle.zone, radius: puzzle.radius || RADIUS }, startPoint = nearestOpen(puzzle.start, 8);
     const route = startPoint && shortestRoute(startPoint, p => playerInZone(zone, p),
       p => Math.max(0, distOf(p, zone.centre) - zone.radius - PLAYER_RADIUS), 600000);
     if (!route) return fail('Could not set up the daily puzzle.');
@@ -3658,7 +3658,7 @@ const LocalRules = (() => {
   /** A practice round the Java app chose (see startRound): its target, zone and start, played here. */
   function startGiven(given) {
     const target = pack.landmarks.find(l => l.id === given.target), building = target && buildings.get(target.building);
-    const zone = { centre: given.zone, radius: given.radius || zoneRadius() }, startPoint = nearestOpen(given.start, 8);
+    const zone = { centre: given.zone, radius: given.radius || RADIUS }, startPoint = nearestOpen(given.start, 8);
     const route = building && startPoint && shortestRoute(startPoint, p => playerInZone(zone, p),
       p => Math.max(0, distOf(p, zone.centre) - zone.radius - PLAYER_RADIUS), 300000);
     if (!route) return fail('Could not set up a practice round. Please retry.');
@@ -3698,12 +3698,14 @@ const LocalRules = (() => {
   const landmarkIds = () => new Set(pack.landmarks.map(l => l.building));
   function zoneAround(building) {
     const ids = landmarkIds();
-    for (const needed of ZONE_LANDMARK_TIERS) {
-      for (let i = 0; i < ZONE_TRIES; i++) {
-        const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius: zoneRadius() };
-        const choices = zoneBuildings(zone).filter(b => b.height >= 4);
-        if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
-        if (choices.filter(b => ids.has(b.id)).length >= needed) return zone;
+    for (let radius = RADIUS; radius <= MAX_ZONE_RADIUS; radius += ZONE_GROWTH) {
+      for (const needed of ZONE_LANDMARK_TIERS) {
+        for (let i = 0; i < ZONE_TRIES; i++) {
+          const zone = { centre: offsetPt(building.center, Math.random() * 360, Math.random() * 50), radius };
+          const choices = zoneBuildings(zone).filter(b => b.height >= 4);
+          if (choices.length < 5 || choices.filter(b => b.name).length < 3) continue;
+          if (choices.filter(b => ids.has(b.id)).length >= needed) return zone;
+        }
       }
     }
     return null;
@@ -3713,8 +3715,7 @@ const LocalRules = (() => {
     if (body.mode === 'daily') return startDaily();
     if (body.mode === 'practice' && body.given) return startGiven(body.given);
     // Practice: a normal round, but a short walk (150 to 300 m) to a zone around a landmark with real hints.
-    const practising = body.mode === 'practice';
-    const nearest = (practising ? 150 : MIN_START) + extraRadius(), farthest = (practising ? 300 : MAX_START) + extraRadius();
+    const practising = body.mode === 'practice', nearest0 = practising ? 150 : MIN_START, farthest0 = practising ? 300 : MAX_START;
     const open = cells();
     // Prefer buildings with a real fact or recorded history (the hard hint is then history; mirrors CampusMap.targets).
     // On sparse campuses those may never fit a valid zone, so later attempts fall back to every landmark.
@@ -3726,6 +3727,8 @@ const LocalRules = (() => {
       const building = buildings.get(target.building);
       const zone = zoneAround(building);
       if (!zone) continue;
+      // A grown zone moves the starts out by as much (mirrors Difficulty.grownBy).
+      const nearest = nearest0 + zone.radius - RADIUS, farthest = farthest0 + zone.radius - RADIUS;
       const ring = open.filter(p => { const d = distOf(p, zone.centre); return d >= nearest && d <= farthest; });
       if (!ring.length) continue;
       const starts = onCampus(ring);
