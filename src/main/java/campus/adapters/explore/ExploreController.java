@@ -9,6 +9,7 @@ import campus.application.explore.GuessBuildingInputBoundary;
 import campus.application.explore.MoveInputBoundary;
 import campus.application.explore.PracticeInputBoundary;
 import campus.application.explore.ReviewExploreHistoryInputBoundary;
+import campus.application.explore.PlayerStatsInputBoundary;
 import campus.application.explore.StartExpeditionInputBoundary;
 import campus.application.explore.StartRequest;
 import campus.application.explore.TravelInputBoundary;
@@ -42,6 +43,8 @@ public final class ExploreController {
     private ResumeDailyInputBoundary resumeDaily;
     private ReviewExploreHistoryInputBoundary history;
     private PracticeInputBoundary practice;
+    private PlayerStatsInputBoundary stats;
+    private PlayerStatsPresenter statsPresenter;
 
     public ExploreController(StartExpeditionInputBoundary start, MoveInputBoundary move, TravelInputBoundary travel,
                              CheckTemperatureInputBoundary check, ChooseHintInputBoundary hint,
@@ -83,6 +86,13 @@ public final class ExploreController {
                     }
                     practice.practice(campus(fields));
                 }
+                case "stats" -> {
+                    if (stats == null || statsPresenter == null) {
+                        throw new IllegalArgumentException("Player statistics aren't available here.");
+                    }
+                    stats.stats(campus(fields));
+                    return statsViewModel();
+                }
                 default -> {
                     return new ExploreViewModel(404, Map.of("type", "error", "error", "Unknown action."));
                 }
@@ -116,6 +126,19 @@ public final class ExploreController {
     public ExploreController withHistory(ReviewExploreHistoryInputBoundary reviewHistory) {
         this.history = Objects.requireNonNull(reviewHistory);
         return this;
+    }
+
+    /** Adds player statistics (optional for simpler setups and tests). */
+    public ExploreController withStats(PlayerStatsInputBoundary playerStats,
+                                       PlayerStatsPresenter presenter) {
+        this.stats = Objects.requireNonNull(playerStats);
+        this.statsPresenter = Objects.requireNonNull(presenter);
+        return this;
+    }
+
+    private ExploreViewModel statsViewModel() {
+        PlayerStatsViewModel statsModel = statsPresenter.viewModel();
+        return new ExploreViewModel(statsModel.status(), statsModel.body());
     }
 
     private DailyStatusInputBoundary requireDaily() {
