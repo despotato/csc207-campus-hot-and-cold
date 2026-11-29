@@ -37,8 +37,7 @@ def main(config_path, pack_path, first, salt):
     fresh = build_pack.daily_schedule(pack["buildings"], good, walk["nodes"], walk["edges"],
                                       (bounds["south"] + bounds["north"]) / 2, f"{config['id']}-{salt}",
                                       datetime.date.fromisoformat(first),
-                                      bounds if config.get("dailyStartInsideBounds") else None, pack["landmarks"],
-                                      build_pack.zone_radius(pack))
+                                      bounds if config.get("dailyStartInsideBounds") else None, pack["landmarks"])
     missing = [d for d in dates if d not in fresh]
     for date in dates:
         if date in fresh:

@@ -135,13 +135,10 @@ out geom;
    Then pick the clue views with `python3 tools/fetch_clue_photos.py <pack>` (docs/CLUE_PHOTOS.md).
 5. Add the campus to `src/main/resources/campus/packs/index.json` (`file` must match `[a-z0-9-]+\.json`). Order
    matters: the first entry is the default campus.
-6. **Zone radius.** Run `python3 -I tools/fit_zone_radius.py tools/campuses/<id>.json
-   src/main/resources/campus/packs/<id>.json`. A zone needs a real choice of buildings; on a campus of big
-   buildings far apart, a 90 m zone rarely has one, and the dailies keep coming back to the few targets that fit.
-   The tool picks the smallest radius (90, 110, 130 or 150 m) that gives at least 8 targets (or as many as 150 m
-   gives) and writes `zoneRadius`; starts move out by as much, so the walk is the same. If it changed, re-pick the
-   dailies from tomorrow with `tools/reschedule_dailies.py`, then run the repair step. Dailies take turns: every
-   target once, in a shuffled order, before any comes back.
+6. **Zone sizes.** Zones are 90 m. Where no 90 m zone around a target offers a real choice (big buildings far
+   apart, e.g. Laval), that zone alone grows to 110, 130 or 150 m (the smallest that works); a daily stores it as
+   `"radius"`, and random rounds do the same (`Expedition.zoneAround`). Starts move out by as much, so the walk is the
+   same. Dailies take turns: every target once, in a shuffled order, before any comes back, never two days running.
 7. Keep the pack around 1 MB or less (St. George is about 1 MB). If it's much bigger, shrink the bounds.
 
 ## Step 4: tests

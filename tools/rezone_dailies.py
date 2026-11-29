@@ -45,18 +45,19 @@ def main(config_path, pack_path, first):
     network, clear = build_pack.start_network(buildings, walk["nodes"], sorted(walk["edges"]), lat0, start_bounds)
     centres = [[by_id[l["building"]]["lon"], by_id[l["building"]]["lat"]] for l in pack["landmarks"]]
     best = build_pack.ZONE_LANDMARK_TIERS[0]
-    radius = build_pack.zone_radius(pack)
-    low, high = build_pack.start_range(radius)
     moved = 0
     for date in sorted(d for d in pack["daily"] if d >= first):
         puzzle = pack["daily"][date]
+        radius = build_pack.puzzle_radius(puzzle)   # same size: zones grow only where 90 m offers no real choice
+        low, high = build_pack.start_range(radius)
         have = landmark_choices(buildings, landmark_buildings, puzzle["zone"], lat0, radius)
         if have >= best:
             continue
         target = by_id[landmarks[puzzle["landmark"]]["building"]]
         rng = random.Random(int(hashlib.sha256((config["id"] + date + "-rezone").encode()).hexdigest(), 16))
         for _ in range(20):
-            zone = build_pack.zone_around(target, buildings, landmark_buildings, network, lat0, rng, radius)
+            found = build_pack.zone_around(target, buildings, landmark_buildings, network, lat0, rng, (radius,))
+            zone = found and found[0]
             if zone is None or landmark_choices(buildings, landmark_buildings, zone, lat0, radius) <= have:
                 break   # this target's spot allows no more landmarks than the zone already has
             starts = build_pack.on_campus([p for p in network if low <= build_pack.metres(p, zone, lat0) <= high],
@@ -64,8 +65,7 @@ def main(config_path, pack_path, first):
             rng.shuffle(starts)
             start = next((p for p in starts[:40] if clear(p)), None)
             if start:
-                pack["daily"][date] = {"landmark": puzzle["landmark"], "zone": [round(zone[0], 7), round(zone[1], 7)],
-                                       "start": start}
+                pack["daily"][date] = {**puzzle, "zone": [round(zone[0], 7), round(zone[1], 7)], "start": start}
                 moved += 1
                 break
     with open(pack_path, "w") as out:

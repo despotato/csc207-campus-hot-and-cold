@@ -25,6 +25,10 @@ public final class Expedition {
     public static final int GUESS_LIMIT = 3;
     /** The target sits at most this far from the zone centre, so the centre never gives it away exactly. */
     static final double MAX_ZONE_OFFSET = 50;
+    /** Where no normal-size zone offers a real choice, the zone grows in steps of this many metres... */
+    static final double ZONE_GROWTH = 20;
+    /** ...up to this radius: a zone much bigger than this is no longer a short search. */
+    public static final double MAX_ZONE_RADIUS = 150;
     /** A start counts as on campus within this many metres of a landmark building's centre. */
     static final double CAMPUS_REACH = 120;
     /** A check reaches 15 m around the player, so standing just outside the edge still finds the zone. */
@@ -216,8 +220,7 @@ public final class Expedition {
                 .orElseThrow(() -> new IllegalStateException("The daily puzzle names an unknown landmark."));
         GeoPoint start = map.openSpace().nearestOpen(puzzle.start(), 8)
                 .orElseThrow(() -> new IllegalStateException("The daily puzzle starts inside a building."));
-        Difficulty difficulty = Difficulty.NORMAL.on(map);
-        return new Expedition(difficulty, map, target, new Zone(puzzle.zoneCentre(), difficulty.zoneRadius()), start,
+        return new Expedition(Difficulty.NORMAL, map, target, new Zone(puzzle.zoneCentre(), puzzle.zoneRadius()), start,
                 now);
     }
 
@@ -226,8 +229,7 @@ public final class Expedition {
         return begin(Difficulty.NORMAL, map, random, now);
     }
 
-    public static Expedition begin(Difficulty preset, CampusMap map, RandomGenerator random, Instant now) {
-        Difficulty difficulty = preset.on(map);
+    public static Expedition begin(Difficulty difficulty, CampusMap map, RandomGenerator random, Instant now) {
         CampusMap.StartGround ground = map.startGround();
         List<GeoPoint> open = ground.points();
         // Prefer targets with a reviewed fact or recorded history; on sparse campuses those may never fit a valid
@@ -241,10 +243,11 @@ public final class Expedition {
             if (zone == null) {
                 continue;
             }
+            Difficulty grown = difficulty.grownBy(zone.radiusMetres() - difficulty.zoneRadius());
             List<Integer> ring = new ArrayList<>();
             for (int i = 0; i < open.size(); i++) {
                 double distance = open.get(i).distanceTo(zone.centre());
-                if (distance >= difficulty.minStartDistance() && distance <= difficulty.maxStartDistance()) {
+                if (distance >= grown.minStartDistance() && distance <= grown.maxStartDistance()) {
                     ring.add(i);
                 }
             }
@@ -280,20 +283,25 @@ public final class Expedition {
 
     /**
      * A zone around the target offering a real choice, with as many landmark choices as the target's spot allows (see
-     * {@link #ZONE_LANDMARK_TIERS}); empty if no placement offers a real choice.
+     * {@link #ZONE_LANDMARK_TIERS}); empty if no placement offers a real choice. The zone has the difficulty's radius
+     * unless no zone that size offers a real choice there (big buildings far apart): then it grows by
+     * {@link #ZONE_GROWTH} steps, up to {@link #MAX_ZONE_RADIUS}, until one does.
      */
     static Optional<Zone> zoneAround(Difficulty difficulty, CampusMap map, CampusLandmark target,
                                      RandomGenerator random) {
         GeoPoint targetCentre = map.buildingOf(target).centre();
-        double maxOffset = Math.min(MAX_ZONE_OFFSET, difficulty.zoneRadius() * 0.6);
-        for (int landmarks : ZONE_LANDMARK_TIERS) {
-            for (int i = 0; i < ZONE_TRIES; i++) {
-                Zone zone = new Zone(targetCentre.offset(random.nextDouble(360), random.nextDouble(maxOffset)),
-                        difficulty.zoneRadius());
-                List<Building> choices = choices(map, zone);
-                long landmarkChoices = choices.stream().filter(b -> map.isLandmark(b.id())).count();
-                if (offersARealChoice(choices) && landmarkChoices >= landmarks) {
-                    return Optional.of(zone);
+        for (double growth = 0; difficulty.zoneRadius() + growth <= MAX_ZONE_RADIUS; growth += ZONE_GROWTH) {
+            double radius = difficulty.zoneRadius() + growth;
+            double maxOffset = Math.min(MAX_ZONE_OFFSET, radius * 0.6);
+            for (int landmarks : ZONE_LANDMARK_TIERS) {
+                for (int i = 0; i < ZONE_TRIES; i++) {
+                    Zone zone = new Zone(targetCentre.offset(random.nextDouble(360), random.nextDouble(maxOffset)),
+                            radius);
+                    List<Building> choices = choices(map, zone);
+                    long landmarkChoices = choices.stream().filter(b -> map.isLandmark(b.id())).count();
+                    if (offersARealChoice(choices) && landmarkChoices >= landmarks) {
+                        return Optional.of(zone);
+                    }
                 }
             }
         }

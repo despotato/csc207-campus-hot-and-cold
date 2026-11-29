@@ -20,11 +20,10 @@ public record Difficulty(String name, int checks, double zoneRadius, double minS
     }
 
     /**
-     * These settings on {@code map}: a campus with a bigger zone radius than {@link #NORMAL}'s widens the zone by the
-     * difference and moves the starts out by as much, so the walk to the zone's edge stays the same.
+     * These settings with the zone grown by {@code extra} metres (where a zone of the normal size offers no real
+     * choice). The starts move out by as much, so the walk to the zone's edge stays the same.
      */
-    public Difficulty on(CampusMap map) {
-        double extra = map.zoneRadius() - NORMAL.zoneRadius();
+    public Difficulty grownBy(double extra) {
         return extra == 0 ? this
                 : new Difficulty(name, checks, zoneRadius + extra, minStartDistance + extra, maxStartDistance + extra);
     }

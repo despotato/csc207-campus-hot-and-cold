@@ -93,10 +93,7 @@ public final class CampusPackLoader {
                 cluePhotos.add((int) Json.number(Json.object(photo).get("building")));
             }
         }
-        double zoneRadius = pack.get("zoneRadius") == null ? Difficulty.NORMAL.zoneRadius()
-                : Json.number(pack.get("zoneRadius"));
-        return new CampusMap(id, (String) pack.get("campus"), zone, daily, buildings, landmarks, ground, cluePhotos,
-                zoneRadius);
+        return new CampusMap(id, (String) pack.get("campus"), zone, daily, buildings, landmarks, ground, cluePhotos);
     }
 
     private static GeoPoint point(Object lonLat) {
@@ -123,8 +120,10 @@ public final class CampusPackLoader {
         Map<LocalDate, CampusMap.DailyPuzzle> daily = new HashMap<>();
         schedule.forEach((date, value) -> {
             Map<String, Object> puzzle = Json.object(value);
+            double radius = puzzle.get("radius") == null ? Difficulty.NORMAL.zoneRadius()
+                    : Json.number(puzzle.get("radius"));
             daily.put(date, new CampusMap.DailyPuzzle((int) Json.number(puzzle.get("landmark")),
-                    point(puzzle.get("zone")), point(puzzle.get("start"))));
+                    point(puzzle.get("zone")), point(puzzle.get("start")), radius));
         });
         return daily;
     }

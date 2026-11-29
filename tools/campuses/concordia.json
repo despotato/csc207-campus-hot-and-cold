@@ -112,6 +112,5 @@
       "wikipedia": null
     }
   ],
-  "dailyStartInsideBounds": true,
-  "zoneRadius": 110
+  "dailyStartInsideBounds": true
 }

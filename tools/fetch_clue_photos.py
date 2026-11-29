@@ -313,9 +313,7 @@ def main():
     def zone_xy(puzzle):
         return to_xy(*puzzle["zone"]) if isinstance(puzzle["zone"], list) else to_xy(
             puzzle["zone"]["lon"], puzzle["zone"]["lat"])
-    zone_radius = pack.get("zoneRadius", 90)   # spread-out campuses have bigger zones (CampusMap.zoneRadius)
-
-    def inside(b, xy, radius=zone_radius - 10):
+    def inside(b, xy, radius):
         bx, by_ = to_xy(b["lon"], b["lat"])
         return math.hypot(bx - xy[0], by_ - xy[1]) <= radius
 
@@ -323,7 +321,8 @@ def main():
         """The photographable part of ZoneClue.candidates: ordinary buildings 10 m in, else anywhere in the zone."""
         xy = zone_xy(puzzle)
         ordinary = [b for b in pack["buildings"] if b["id"] not in landmark_ids]
-        return [b for b in ordinary if inside(b, xy)] or [b for b in ordinary if inside(b, xy, zone_radius)]
+        radius = puzzle.get("radius", 90)   # a zone grows only where 90 m offers no real choice
+        return [b for b in ordinary if inside(b, xy, radius - 10)] or [b for b in ordinary if inside(b, xy, radius)]
 
     tried = set()
     for date, puzzle in sorted(pack.get("daily", {}).items()):

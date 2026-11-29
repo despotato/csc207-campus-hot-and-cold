@@ -10,9 +10,6 @@ import java.util.stream.Collectors;
 
 /** A playable campus: its buildings, the landmarks that can be targets, and the open ground to walk on. */
 public final class CampusMap {
-    /** The largest campus zone radius allowed: a zone much bigger than this is no longer a short search. */
-    public static final double MAX_ZONE_RADIUS = 150;
-
     private final String id;
     private final String name;
     private final java.time.ZoneId timezone;
@@ -22,7 +19,6 @@ public final class CampusMap {
     private final Set<Integer> cluePhotos;
     private final OpenSpace openSpace;
     private final Set<Integer> landmarkBuildings;
-    private final double zoneRadius;
     private volatile StartGround startGround;
 
     /**
@@ -93,10 +89,23 @@ public final class CampusMap {
     }
 
     /** Today's shared puzzle: everyone playing the daily on this date gets the same target, zone and start. */
-    public record DailyPuzzle(int landmarkId, GeoPoint zoneCentre, GeoPoint start) {
+    /**
+     * {@code zoneRadius}: the zone's radius in metres. Normally {@link Difficulty#NORMAL}'s; bigger only where no zone
+     * of that size around the target offers a real choice (big buildings far apart), up to
+     * {@link Expedition#MAX_ZONE_RADIUS}.
+     */
+    public record DailyPuzzle(int landmarkId, GeoPoint zoneCentre, GeoPoint start, double zoneRadius) {
         public DailyPuzzle {
             Objects.requireNonNull(zoneCentre);
             Objects.requireNonNull(start);
+            if (!(zoneRadius >= Difficulty.NORMAL.zoneRadius() && zoneRadius <= Expedition.MAX_ZONE_RADIUS)) {
+                throw new IllegalArgumentException("A daily zone's radius must be between "
+                        + (int) Difficulty.NORMAL.zoneRadius() + " and " + (int) Expedition.MAX_ZONE_RADIUS + " m.");
+            }
+        }
+
+        public DailyPuzzle(int landmarkId, GeoPoint zoneCentre, GeoPoint start) {
+            this(landmarkId, zoneCentre, start, Difficulty.NORMAL.zoneRadius());
         }
     }
 
@@ -113,24 +122,9 @@ public final class CampusMap {
     public CampusMap(String id, String name, java.time.ZoneId timezone, Map<java.time.LocalDate, DailyPuzzle> daily,
                      List<Building> buildings, List<CampusLandmark> landmarks, OpenSpace openSpace,
                      Set<Integer> cluePhotos) {
-        this(id, name, timezone, daily, buildings, landmarks, openSpace, cluePhotos, Difficulty.NORMAL.zoneRadius());
-    }
-
-    /**
-     * {@code zoneRadius}: this campus's normal zone radius. Spread-out campuses (big buildings far apart) need a bigger
-     * zone than {@link Difficulty#NORMAL}'s to hold a real choice of buildings; see {@link Difficulty#on(CampusMap)}.
-     */
-    public CampusMap(String id, String name, java.time.ZoneId timezone, Map<java.time.LocalDate, DailyPuzzle> daily,
-                     List<Building> buildings, List<CampusLandmark> landmarks, OpenSpace openSpace,
-                     Set<Integer> cluePhotos, double zoneRadius) {
         if (id == null || id.isBlank() || name == null || name.isBlank() || landmarks.isEmpty()) {
             throw new IllegalArgumentException("A campus needs an ID, a name and landmarks.");
         }
-        if (!(zoneRadius >= Difficulty.NORMAL.zoneRadius() && zoneRadius <= MAX_ZONE_RADIUS)) {
-            throw new IllegalArgumentException("A campus zone radius must be between "
-                    + (int) Difficulty.NORMAL.zoneRadius() + " and " + (int) MAX_ZONE_RADIUS + " metres.");
-        }
-        this.zoneRadius = zoneRadius;
         this.id = id;
         this.timezone = Objects.requireNonNull(timezone);
         this.daily = Map.copyOf(daily);
@@ -150,11 +144,6 @@ public final class CampusMap {
 
     public String id() {
         return id;
-    }
-
-    /** This campus's normal zone radius in metres (90 unless its buildings are too spread out for that). */
-    public double zoneRadius() {
-        return zoneRadius;
     }
 
     public String name() {
