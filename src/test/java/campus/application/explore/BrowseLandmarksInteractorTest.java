@@ -26,13 +26,7 @@ class BrowseLandmarksInteractorTest {
             @Override public void presentLandmark(LandmarkGuideDetail value) { detail.set(value); }
             @Override public void presentFailure(String message) { failure.set(message); }
         };
-        CampusCatalog catalog = new CampusCatalog() {
-            @Override public List<String> campusIds() { return List.of(map.id()); }
-            @Override public Optional<CampusMap> campus(String id) {
-                return map.id().equals(id) ? Optional.of(map) : Optional.empty();
-            }
-        };
-        BrowseLandmarksInteractor interactor = new BrowseLandmarksInteractor(catalog, title -> {
+        BrowseLandmarksInteractor interactor = new BrowseLandmarksInteractor(catalogOf(map), title -> {
             summaries.add(title);
             return Optional.of(new ExploreResponse.LandmarkSummary(title, "A checked summary.", null, null));
         }, output);
@@ -50,5 +44,34 @@ class BrowseLandmarksInteractorTest {
 
         interactor.landmark(map.id(), 999);
         assertEquals("That landmark isn't in the campus guide.", failure.get());
+    }
+
+    @Test void anUnknownCampusIsReportedForTheGuideAndForALandmark() {
+        List<String> failures = new java.util.ArrayList<>();
+        List<Object> presented = new java.util.ArrayList<>();
+        BrowseLandmarksOutputBoundary output = new BrowseLandmarksOutputBoundary() {
+            @Override public void presentGuide(String id, String name, List<LandmarkGuideEntry> entries) {
+                presented.add(entries);
+            }
+            @Override public void presentLandmark(LandmarkGuideDetail value) { presented.add(value); }
+            @Override public void presentFailure(String message) { failures.add(message); }
+        };
+        BrowseLandmarksInteractor interactor = new BrowseLandmarksInteractor(catalogOf(TestCampus.map()),
+                title -> Optional.empty(), output);
+
+        interactor.guide("no-such-campus");
+        interactor.landmark("no-such-campus", 1);
+
+        assertEquals(List.of("Unknown campus.", "Unknown campus."), failures);
+        assertTrue(presented.isEmpty());
+    }
+
+    private static CampusCatalog catalogOf(CampusMap map) {
+        return new CampusCatalog() {
+            @Override public List<String> campusIds() { return List.of(map.id()); }
+            @Override public Optional<CampusMap> campus(String id) {
+                return map.id().equals(id) ? Optional.of(map) : Optional.empty();
+            }
+        };
     }
 }
