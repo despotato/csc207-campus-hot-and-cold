@@ -39,7 +39,11 @@
       "osm": "w83433027",
       "name": "Mathematics Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1924,
+        "source": "wikidata:Q135651575"
+      }
     },
     {
       "osm": "w36810746",
@@ -96,7 +100,12 @@
       "facts": [
         "It holds close to 50,000 ethnographic objects and about 535,000 archaeological objects.",
         "Its building, designed by Arthur Erickson, opened in 1976; the collection began with the purchase of the Frank Burnett Collection in 1927."
-      ]
+      ],
+      "history": {
+        "built": 1947,
+        "architect": "Arthur Erickson and Nick Milkovich",
+        "source": "wikidata:Q1954743"
+      }
     },
     {
       "osm": "w98969616",
@@ -106,7 +115,11 @@
       "facts": [
         "It is home to the university's men's and women's ice hockey teams.",
         "It was built around an older rink, the historic Father Bauer Arena, which opened in October 1963."
-      ]
+      ],
+      "history": {
+        "built": 2008,
+        "source": "wikidata:Q839071"
+      }
     },
     {
       "osm": "w27318163",
@@ -132,7 +145,11 @@
       "facts": [
         "It is home to the university's basketball and volleyball teams.",
         "It was dedicated on October 26, 1951, to the families of service members who died in the two world wars."
-      ]
+      ],
+      "history": {
+        "built": 1951,
+        "source": "wikidata:Q7863813"
+      }
     },
     {
       "osm": "w258742026",
@@ -172,7 +189,12 @@
       "facts": [
         "It houses the university's collection of contemporary art.",
         "Its building, designed by Peter Cardew, opened in 1995 and won a gold medal from the Royal Architectural Institute of Canada in 2012."
-      ]
+      ],
+      "history": {
+        "built": 1948,
+        "architect": "Peter Cardew",
+        "source": "wikidata:Q6913959"
+      }
     },
     {
       "osm": "w36835375",
@@ -369,7 +391,11 @@
       "osm": "w98838332",
       "name": "Douglas T. Kenny Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1983,
+        "source": "wikidata:Q135651484"
+      }
     },
     {
       "osm": "w83433026",
@@ -441,7 +467,11 @@
       "osm": "w33176124",
       "name": "Food, Nutrition and Health Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "architect": "http://www.wikidata.org/.well-known/genid/f82d923b6d13dd5fc5176b9f2d533a7e",
+        "source": "wikidata:Q141982130"
+      }
     },
     {
       "osm": "w98963080",

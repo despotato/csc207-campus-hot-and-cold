@@ -31,7 +31,11 @@
       "facts": [
         "It is the undergraduate student government's headquarters, with a theatre inside.",
         "It opened in 1967 as the largest building of its kind in Canada."
-      ]
+      ],
+      "history": {
+        "built": 1967,
+        "source": "wikidata:Q139770698"
+      }
     },
     {
       "osm": "w51060517",
@@ -82,7 +86,11 @@
       "wikipedia": "Clare Drake Arena",
       "facts": [
         "It is home to the Golden Bears and Pandas ice hockey teams, and named after a legendary Golden Bears coach."
-      ]
+      ],
+      "history": {
+        "built": 1959,
+        "source": "wikidata:Q5126155"
+      }
     },
     {
       "osm": "w51065219",
@@ -113,7 +121,11 @@
       "wikipedia": null,
       "facts": [
         "It is a long glass-roofed street of shops with student apartments above."
-      ]
+      ],
+      "history": {
+        "built": 1971,
+        "source": "wikidata:Q141552700"
+      }
     },
     {
       "osm": "w51063089",

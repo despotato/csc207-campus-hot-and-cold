@@ -30,31 +30,53 @@
       "wikipedia": null,
       "facts": [
         "It is the main athletics complex, with pools, gyms and an indoor stadium."
-      ]
+      ],
+      "history": {
+        "built": 1971,
+        "source": "wikidata:Q3373081"
+      }
     },
     {
       "osm": "r35018",
       "name": "Pavillon Adrien-Pouliot",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1962,
+        "source": "wikidata:Q3373004"
+      }
     },
     {
       "osm": "r35017",
       "name": "Pavillon Alexandre-Vachon",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1962,
+        "source": "wikidata:Q3373005"
+      }
     },
     {
       "osm": "r35015",
       "name": "Pavillon Charles-De Koninck",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1964,
+        "architect": "Édouard Fiset",
+        "source": "wikidata:Q3373015"
+      }
     },
     {
       "osm": "w128523972",
       "name": "Pavillon Louis-Jacques-Casault",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1958,
+        "architect": "Ernest Cormier",
+        "source": "wikidata:Q3373031"
+      }
     },
     {
       "osm": "r3728043",
@@ -63,7 +85,11 @@
       "wikipedia": null,
       "facts": [
         "It houses health sciences faculties."
-      ]
+      ],
+      "history": {
+        "built": 1957,
+        "source": "wikidata:Q3373021"
+      }
     },
     {
       "osm": "w148704391",
@@ -72,19 +98,31 @@
       "wikipedia": null,
       "facts": [
         "It is the home field of the Rouge et Or football team."
-      ]
+      ],
+      "history": {
+        "architect": "ABCP Architecture",
+        "source": "wikidata:Q3495882"
+      }
     },
     {
       "osm": "r35020",
       "name": "Pavillon Agathe-Lacerte",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1964,
+        "source": "wikidata:Q64032242"
+      }
     },
     {
       "osm": "r35019",
       "name": "Pavillon Paul-Comtois",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1966,
+        "source": "wikidata:Q3373039"
+      }
     },
     {
       "osm": "w27438173",
@@ -93,7 +131,11 @@
       "wikipedia": null,
       "facts": [
         "It houses the university's main library."
-      ]
+      ],
+      "history": {
+        "built": 1968,
+        "source": "wikidata:Q3373029"
+      }
     },
     {
       "osm": "w162322156",
@@ -102,7 +144,11 @@
       "wikipedia": null,
       "facts": [
         "It is the student centre, named after the founder of Quebec's credit union movement."
-      ]
+      ],
+      "history": {
+        "built": 1995,
+        "source": "wikidata:Q3373006"
+      }
     },
     {
       "osm": "r3741236",
@@ -114,13 +160,21 @@
       "osm": "w27438075",
       "name": "Pavillon Palasis-Prince",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1952,
+        "source": "wikidata:Q3373038"
+      }
     },
     {
       "osm": "r3728532",
       "name": "Pavillon Gene-H.-Kruger",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2005,
+        "source": "wikidata:Q3373027"
+      }
     },
     {
       "osm": "w195278975",
@@ -129,13 +183,22 @@
       "wikipedia": null,
       "facts": [
         "It houses student services, set up with help from a businessman's foundation."
-      ]
+      ],
+      "history": {
+        "built": 1957,
+        "source": "wikidata:Q3373035"
+      }
     },
     {
       "osm": "r3728533",
       "name": "Pavillon Abitibi-Price",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1950,
+        "architect": "René Blanchet",
+        "source": "wikidata:Q3373003"
+      }
     },
     {
       "osm": "w127680668",
@@ -144,49 +207,82 @@
       "wikipedia": null,
       "facts": [
         "It is a residence hall named after two donors, one of them a Belgian businessman."
-      ]
+      ],
+      "history": {
+        "architect": "Édouard Fiset",
+        "source": "wikidata:Q64138915"
+      }
     },
     {
       "osm": "w27438340",
       "name": "Pavillon Charles-Eugène-Marchand",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1994,
+        "source": "wikidata:Q3373016"
+      }
     },
     {
       "osm": "w27438478",
       "name": "Pavillon Ernest-Lemieux",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1961,
+        "architect": "Paul Deschamps and Édouard Fiset",
+        "source": "wikidata:Q64099941"
+      }
     },
     {
       "osm": "w27438123",
       "name": "Pavillon La Laurentiennne",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1990,
+        "source": "wikidata:Q48760925"
+      }
     },
     {
       "osm": "w27438088",
       "name": "Pavillon J.-A.-DeSève",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1990,
+        "source": "wikidata:Q64825373"
+      }
     },
     {
       "osm": "w308294330",
       "name": "Pavillon des sciences de l'éducation",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1972,
+        "source": "wikidata:Q3373103"
+      }
     },
     {
       "osm": "w308294329",
       "name": "Pavillon Félix-Antoine-Savard",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1968,
+        "source": "wikidata:Q3373026"
+      }
     },
     {
       "osm": "r7145131",
       "name": "Centre d'optique, photonique et laser",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2006,
+        "source": "wikidata:Q3373056"
+      }
     },
     {
       "osm": "w128588311",

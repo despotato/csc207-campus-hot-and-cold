@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -15,7 +16,16 @@ public final class CampusMap {
     private final Map<java.time.LocalDate, DailyPuzzle> daily;
     private final Map<Integer, Building> buildings;
     private final List<CampusLandmark> landmarks;
+    private final Set<Integer> cluePhotos;
     private final OpenSpace openSpace;
+    private final Set<Integer> landmarkBuildings;
+    private volatile StartGround startGround;
+
+    /**
+     * Open ground every third grid cell, where random rounds may start, with each spot's distance from campus
+     * ({@link #metresFromCampus}). Computing those distances is the slow part of setting up a round, so it's done once.
+     */
+    public record StartGround(List<GeoPoint> points, double[] metresFromCampus) { }
 
     /**
      * A building as players see it. {@code material} is its facade (brick, stone, glass or concrete); the
@@ -40,13 +50,23 @@ public final class CampusMap {
      * A building that can be the hidden target. {@code facts} are reviewed facts about it (name blanked), best known
      * first then historical, stored in the campus pack so every player sees the same hints.
      */
+    /**
+     * A possible target. {@code facts}: reviewed hint facts, best known first. {@code services}: what students go
+     * there for, from the services mapped inside it (e.g. "coffee", "the bookstore"), never naming them.
+     */
     public record CampusLandmark(int id, int buildingId, String name, String category, String wikipediaTitle,
-                                 List<String> facts) {
+                                 List<String> facts, List<String> services) {
         public CampusLandmark {
             if (id <= 0 || name == null || name.isBlank() || category == null || category.isBlank()) {
                 throw new IllegalArgumentException("A landmark needs an ID, name, and category.");
             }
             facts = facts == null ? List.of() : List.copyOf(facts);
+            services = services == null ? List.of() : List.copyOf(services);
+        }
+
+        public CampusLandmark(int id, int buildingId, String name, String category, String wikipediaTitle,
+                              List<String> facts) {
+            this(id, buildingId, name, category, wikipediaTitle, facts, List.of());
         }
 
         public CampusLandmark(int id, int buildingId, String name, String category, String wikipediaTitle) {
@@ -69,10 +89,23 @@ public final class CampusMap {
     }
 
     /** Today's shared puzzle: everyone playing the daily on this date gets the same target, zone and start. */
-    public record DailyPuzzle(int landmarkId, GeoPoint zoneCentre, GeoPoint start) {
+    /**
+     * {@code zoneRadius}: the zone's radius in metres. Normally {@link Difficulty#NORMAL}'s; bigger only where no zone
+     * of that size around the target offers a real choice (big buildings far apart), up to
+     * {@link Expedition#MAX_ZONE_RADIUS}.
+     */
+    public record DailyPuzzle(int landmarkId, GeoPoint zoneCentre, GeoPoint start, double zoneRadius) {
         public DailyPuzzle {
             Objects.requireNonNull(zoneCentre);
             Objects.requireNonNull(start);
+            if (!(zoneRadius >= Difficulty.NORMAL.zoneRadius() && zoneRadius <= Expedition.MAX_ZONE_RADIUS)) {
+                throw new IllegalArgumentException("A daily zone's radius must be between "
+                        + (int) Difficulty.NORMAL.zoneRadius() + " and " + (int) Expedition.MAX_ZONE_RADIUS + " m.");
+            }
+        }
+
+        public DailyPuzzle(int landmarkId, GeoPoint zoneCentre, GeoPoint start) {
+            this(landmarkId, zoneCentre, start, Difficulty.NORMAL.zoneRadius());
         }
     }
 
@@ -82,6 +115,13 @@ public final class CampusMap {
 
     public CampusMap(String id, String name, java.time.ZoneId timezone, Map<java.time.LocalDate, DailyPuzzle> daily,
                      List<Building> buildings, List<CampusLandmark> landmarks, OpenSpace openSpace) {
+        this(id, name, timezone, daily, buildings, landmarks, openSpace, Set.of());
+    }
+
+    /** {@code cluePhotos}: buildings with a stored street photo, shown as the start-of-round clue. */
+    public CampusMap(String id, String name, java.time.ZoneId timezone, Map<java.time.LocalDate, DailyPuzzle> daily,
+                     List<Building> buildings, List<CampusLandmark> landmarks, OpenSpace openSpace,
+                     Set<Integer> cluePhotos) {
         if (id == null || id.isBlank() || name == null || name.isBlank() || landmarks.isEmpty()) {
             throw new IllegalArgumentException("A campus needs an ID, a name and landmarks.");
         }
@@ -92,6 +132,9 @@ public final class CampusMap {
         this.buildings = buildings.stream().collect(Collectors.toUnmodifiableMap(Building::id, Function.identity()));
         this.landmarks = List.copyOf(landmarks);
         this.openSpace = Objects.requireNonNull(openSpace);
+        this.cluePhotos = Set.copyOf(cluePhotos);
+        this.landmarkBuildings = landmarks.stream().map(CampusLandmark::buildingId)
+                .collect(Collectors.toUnmodifiableSet());
         for (CampusLandmark landmark : landmarks) {
             if (!this.buildings.containsKey(landmark.buildingId())) {
                 throw new IllegalArgumentException("Landmark " + landmark.name() + " has no building.");
@@ -144,6 +187,27 @@ public final class CampusMap {
     public double metresFromCampus(GeoPoint point) {
         return landmarks.stream().mapToDouble(landmark -> buildingOf(landmark).centre().distanceTo(point))
                 .min().orElse(Double.POSITIVE_INFINITY);
+    }
+
+    /** Whether the building has a stored street photo for the start-of-round clue. */
+    public boolean hasCluePhoto(int buildingId) {
+        return cluePhotos.contains(buildingId);
+    }
+
+    /** Whether the building is a landmark's (a possible target). */
+    public boolean isLandmark(int buildingId) {
+        return landmarkBuildings.contains(buildingId);
+    }
+
+    /** See {@link StartGround}; computed on first use. */
+    public StartGround startGround() {
+        StartGround ground = startGround;
+        if (ground == null) {
+            List<GeoPoint> points = openSpace.openCells(3);
+            ground = new StartGround(points, points.stream().mapToDouble(this::metresFromCampus).toArray());
+            startGround = ground;
+        }
+        return ground;
     }
 
     /** Buildings whose centre lies inside the zone: the choices for stage two. */

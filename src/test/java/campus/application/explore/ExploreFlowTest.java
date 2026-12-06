@@ -3,6 +3,8 @@ package campus.application.explore;
 import campus.adapters.explore.ExploreController;
 import campus.adapters.explore.ExplorePresenter;
 import campus.adapters.explore.ExploreViewModel;
+import campus.adapters.explore.CampusGuidePresenter;
+import campus.adapters.explore.DifficultiesPresenter;
 import campus.domain.explore.CampusMap;
 import campus.domain.explore.GeoPoint;
 import campus.domain.explore.TestCampus;
@@ -66,6 +68,17 @@ class ExploreFlowTest {
                 new CheckTemperatureInteractor(clock, session, finisher(info), presenter),
                 new ChooseHintInteractor(session, presenter),
                 new GuessBuildingInteractor(session, finisher(info), presenter), presenter);
+        DifficultiesPresenter difficultiesPresenter = new DifficultiesPresenter();
+        controller.withDifficulties(new ListDifficultiesInteractor(difficultiesPresenter), difficultiesPresenter);
+        CampusGuidePresenter guidePresenter = new CampusGuidePresenter();
+        CampusCatalog guideCatalog = new CampusCatalog() {
+            @Override public List<String> campusIds() { return List.of(map.id()); }
+            @Override public Optional<CampusMap> campus(String id) {
+                return map.id().equals(id) ? Optional.of(map) : Optional.empty();
+            }
+        };
+        controller.withGuide(new BrowseLandmarksInteractor(guideCatalog, LandmarkInfoGateway.NONE, guidePresenter),
+                guidePresenter);
     }
 
     private RoundFinisher finisher(LandmarkInfoGateway info) {
@@ -143,8 +156,12 @@ class ExploreFlowTest {
         assertEquals("checked", checked.body().get("type"));
         assertEquals(5, checked.body().get("checksRemaining"));
         assertEquals(1, checked.body().get("number"));
-        assertTrue(checked.body().get("temperature") instanceof Integer, "a whole-degree temperature");
+        assertTrue(checked.body().get("temperature") instanceof Double degrees && degrees % 2.5 == 0,
+                "a temperature in 2.5° steps");
         assertNull(checked.body().get("change"), "nothing to compare the first check with");
+        assertEquals("east", checked.body().get("direction"), "the first miss points broadly at the zone");
+        assertTrue(((String) checked.body().get("message")).startsWith("Cold · Search east from here."),
+                "lead with what to do next; degrees come after");
         assertFalse(Json.write(checked.body()).contains("metres"), "exact distance hidden");
 
         assertEquals(400, call("guess", Map.of("buildingId", 1)).status(), "can't guess before the zone");
@@ -169,8 +186,8 @@ class ExploreFlowTest {
         assertEquals(true, result.get("won"));
         assertEquals("Target Hall", map(result.get("target")).get("name"));
         Map<String, Object> score = map(result.get("score"));
-        assertEquals(200, score.get("guess"), "second guess");
-        assertEquals(200, score.get("hintBonus"), "hard doubles it");
+        assertEquals(100, score.get("guess"), "second guess (250/100/25)");
+        assertEquals(100, score.get("hintBonus"), "hard doubles it");
         assertEquals(1000, score.get("max"));
         assertTrue(((Number) score.get("route")).intValue() >= 390, "walked the shortest route");
         assertFalse(((List<?>) result.get("shortestRoute")).isEmpty());
@@ -261,6 +278,37 @@ class ExploreFlowTest {
     @Test void onlyKnownDifficultiesCanStartARound() {
         assertEquals(400, call("start", Map.of("difficulty", "nightmare")).status());
         assertEquals(200, call("start", Map.of("difficulty", "NORMAL")).status());
+    }
+
+    @Test void difficultyListIsAvailableAndDailyAlwaysUsesNormal() {
+        ExploreViewModel list = controller.handle("difficulties", Map.of());
+        assertEquals(200, list.status());
+        assertEquals("difficulties", list.body().get("type"));
+        assertEquals(3, ((List<?>) list.body().get("difficulties")).size());
+
+        ExploreViewModel easy = call("start", Map.of("difficulty", "easy"));
+        assertEquals("easy", easy.body().get("difficulty"));
+        assertEquals(8, easy.body().get("checksRemaining"));
+
+        ExploreViewModel daily = call("start", Map.of("mode", "daily", "difficulty", "hard"));
+        assertEquals("normal", daily.body().get("difficulty"));
+        assertEquals(6, daily.body().get("checksRemaining"));
+    }
+
+    @Test void guideActionsExposeOnlyGuideInformation() {
+        ExploreViewModel guide = controller.handle("guide", Map.of("campus", map.id()));
+        assertEquals(200, guide.status());
+        assertEquals("guide", guide.body().get("type"));
+        assertFalse(guide.body().containsKey("target"));
+        List<?> landmarks = (List<?>) guide.body().get("landmarks");
+        assertFalse(landmarks.isEmpty());
+
+        int id = ((Number) ((Map<?, ?>) landmarks.getFirst()).get("landmarkId")).intValue();
+        ExploreViewModel detail = controller.handle("landmark", Map.of("campus", map.id(), "landmarkId", id));
+        assertEquals(200, detail.status());
+        assertEquals("landmark", detail.body().get("type"));
+        assertFalse(detail.body().containsKey("target"));
+        assertEquals(400, controller.handle("landmark", Map.of("campus", map.id(), "landmarkId", 999)).status());
     }
 
     @Test void badInputIsRejectedWithoutChangingTheRound() {

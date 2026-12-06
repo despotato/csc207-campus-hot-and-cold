@@ -1,0 +1,684 @@
+{
+ "campus": "ulaval",
+ "university": "Université Laval",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "r35018",
+   "name": "Pavillon Adrien-Pouliot",
+   "category": "Teaching",
+   "name_words": [
+    "Adrien",
+    "Pouliot"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Adrien Pouliot",
+      "url": "https://fr.wikipedia.org/wiki/Adrien_Pouliot",
+      "about_the_building": false
+     },
+     "original": "Le Pavillon Adrien-Pouliot de la faculté des sciences et génie de l'Université Laval a été nommé en son honneur.",
+     "context": "2000 : le Prix Acfas Adrien-Pouliot, dédié à une personne réalisant des travaux de recherche en collaboration avec la France, est nommé en son honneur. Le Pavillon Adrien-Pouliot de la faculté des sciences et génie de l'Université Laval a été nommé en son honneur. Une passerelle porta son nom pour traverser l'autoroute Laurentienne au centre-ville de Québec (Ville) entre 1985 et 2026.",
+     "fact": "Le ____ de la faculté des sciences et génie de l'Université Laval a été nommé en son honneur.",
+     "decision": null,
+     "id": "r35018-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Adrien-Pouliot",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Adrien-Pouliot",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Adrien-Pouliot (PLT) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon Adrien-Pouliot (PLT) est l'un des bâtiments de l'Université Laval, à Québec. Il comprend plusieurs départements de sciences appliquées (génies chimique, civil, métallurgie et matériaux, électrique et informatique, géologique, mécanique) ainsi que les départements d'informatique et génie logiciel et de géologie de la Faculté des sciences et de génie.",
+     "fact": "Le ____ (PLT) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "r35018-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Adrien-Pouliot",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Adrien-Pouliot",
+      "about_the_building": true
+     },
+     "original": "Il héberge aussi des centres et des chaires de recherche, tels le Centre de recherche sur les infrastructures en béton (CRIB), le Regroupement Aluminium (REGAL) et la Chaire industrielle de recherche en exploitation des infrastructures soumises au gel (CREIG).",
+     "context": "Il comprend plusieurs départements de sciences appliquées (génies chimique, civil, métallurgie et matériaux, électrique et informatique, géologique, mécanique) ainsi que les départements d'informatique et génie logiciel et de géologie de la Faculté des sciences et de génie. Il héberge aussi des centres et des chaires de recherche, tels le Centre de recherche sur les infrastructures en béton (CRIB), le Regroupement Aluminium (REGAL) et la Chaire industrielle de recherche en exploitation des infrastructures soumises au gel (CREIG). Construit en 1958 et conçu par Lucien Mainguy, il fut nommé en l'honneur du mathématicien Adrien Pouliot, doyen de la faculté entre 1940 et 1956.",
+     "fact": "Il héberge aussi des centres et des chaires de recherche, tels le Centre de recherche sur les infrastructures en béton (CRIB), le Regroupement Aluminium (REGAL) et la Chaire industrielle de recherche en exploitation des infrastructures soumises au gel (CREIG).",
+     "decision": null,
+     "id": "r35018-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Adrien-Pouliot",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Adrien-Pouliot",
+      "about_the_building": true
+     },
+     "original": "Construit en 1958 et conçu par Lucien Mainguy, il fut nommé en l'honneur du mathématicien Adrien Pouliot, doyen de la faculté entre 1940 et 1956.",
+     "context": "Il héberge aussi des centres et des chaires de recherche, tels le Centre de recherche sur les infrastructures en béton (CRIB), le Regroupement Aluminium (REGAL) et la Chaire industrielle de recherche en exploitation des infrastructures soumises au gel (CREIG). Construit en 1958 et conçu par Lucien Mainguy, il fut nommé en l'honneur du mathématicien Adrien Pouliot, doyen de la faculté entre 1940 et 1956. Plusieurs œuvres d'art public ornent ce pavillon, à l'extérieur comme à l'intérieur. Liste des bâtiments de l'Université Laval Université Laval Adrien Pouliot Site des pavillons de l'Université Laval Portail de Québec et de la Capitale-Nationale Portail de l'éducation au Québec Portail de l’architecture et de l’urbanisme Portail des universités",
+     "fact": "Construit en 1958 et conçu par Lucien Mainguy, il fut nommé en l'honneur du mathématicien ____ , doyen de la faculté entre 1940 et 1956.",
+     "decision": null,
+     "id": "r35018-4"
+    }
+   ]
+  },
+  {
+   "osm": "r35017",
+   "name": "Pavillon Alexandre-Vachon",
+   "category": "Teaching",
+   "name_words": [
+    "Alexandre",
+    "Vachon"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Alexandre-Vachon",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Alexandre-Vachon",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Alexandre-Vachon (VCH) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon Alexandre-Vachon (VCH) est l'un des bâtiments de l'Université Laval, à Québec. Il compte plusieurs départements de sciences pures de la Faculté des sciences et de génie (physique, génie physique et optique, biochimie et microbiologie, biologie, chimie (incluant le Centre de recherche en science et ingénierie des macromolécules, dit CERSIM), mathématiques et statistiques), l'école d'actuariat ainsi que la bibliothèque scientifique.",
+     "fact": "Le ____ (VCH) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "r35017-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Alexandre-Vachon",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Alexandre-Vachon",
+      "about_the_building": true
+     },
+     "original": "On y retrouve également le Centre de recherche sur les propriétés des interfaces et la catalyse (CERPIC) ainsi que le Centre d'optique, photonique et laser (COPL).",
+     "context": "Il compte plusieurs départements de sciences pures de la Faculté des sciences et de génie (physique, génie physique et optique, biochimie et microbiologie, biologie, chimie (incluant le Centre de recherche en science et ingénierie des macromolécules, dit CERSIM), mathématiques et statistiques), l'école d'actuariat ainsi que la bibliothèque scientifique. On y retrouve également le Centre de recherche sur les propriétés des interfaces et la catalyse (CERPIC) ainsi que le Centre d'optique, photonique et laser (COPL). Conçu par Lucien Mainguy, le pavillon est rénové en 2012 par STGM Architectes.",
+     "fact": "On y retrouve également le Centre de recherche sur les propriétés des interfaces et la catalyse (CERPIC) ainsi que le Centre d'optique, photonique et laser (COPL).",
+     "decision": null,
+     "id": "r35017-2"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Alexandre-Vachon",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Alexandre-Vachon",
+      "about_the_building": true
+     },
+     "original": "Conçu par Lucien Mainguy, le pavillon est rénové en 2012 par STGM Architectes.",
+     "context": "On y retrouve également le Centre de recherche sur les propriétés des interfaces et la catalyse (CERPIC) ainsi que le Centre d'optique, photonique et laser (COPL). Conçu par Lucien Mainguy, le pavillon est rénové en 2012 par STGM Architectes. Il est nommé en l'honneur d'Alexandre Vachon, recteur de l'Université en 1939-1940.",
+     "fact": "Conçu par Lucien Mainguy, le pavillon est rénové en 2012 par STGM Architectes.",
+     "decision": null,
+     "id": "r35017-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Alexandre-Vachon",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Alexandre-Vachon",
+      "about_the_building": true
+     },
+     "original": "Il est nommé en l'honneur d'Alexandre Vachon, recteur de l'Université en 1939-1940.",
+     "context": "Conçu par Lucien Mainguy, le pavillon est rénové en 2012 par STGM Architectes. Il est nommé en l'honneur d'Alexandre Vachon, recteur de l'Université en 1939-1940. Le Colosse de Québec, qui se trouve dans l'ancienne tour de l'accélérateur de particules, est situé au nord-ouest du pavillon.",
+     "fact": "Il est nommé en l'honneur d'____ , recteur de l'Université en 1939-1940.",
+     "decision": null,
+     "id": "r35017-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Alexandre-Vachon",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Alexandre-Vachon",
+      "about_the_building": true
+     },
+     "original": "Le Colosse de Québec, qui se trouve dans l'ancienne tour de l'accélérateur de particules, est situé au nord-ouest du pavillon.",
+     "context": "Il est nommé en l'honneur d'Alexandre Vachon, recteur de l'Université en 1939-1940. Le Colosse de Québec, qui se trouve dans l'ancienne tour de l'accélérateur de particules, est situé au nord-ouest du pavillon. Deux œuvres d'art public ornent ce pavillon : la Mosaïque murale du pavillon des sciences pures d'Omer Parent et le vitrail Tableau périodique des éléments de Marius Plamondon. Liste des bâtiments de l'Université Laval Université Laval Alexandre Vachon (fr + en) Site des pavillons de l'Université Laval Portail de Québec et de la Capitale-Nationale Portail de l'éducation au Québec Portail des universités Portail de l’architecture et de l’urbanisme",
+     "fact": "Le Colosse de Québec, qui se trouve dans l'ancienne tour de l'accélérateur de particules, est situé au nord-ouest du pavillon.",
+     "decision": null,
+     "id": "r35017-5"
+    }
+   ]
+  },
+  {
+   "osm": "w128523972",
+   "name": "Pavillon Louis-Jacques-Casault",
+   "category": "Teaching",
+   "name_words": [
+    "Louis",
+    "Jacques",
+    "Casault"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Louis-Jacques-Casault",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Louis-Jacques-Casault",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Louis-Jacques-Casault (CSL) est l'un des bâtiments de l'Université Laval, à Québec au Canada.",
+     "context": "Le pavillon Louis-Jacques-Casault (CSL) est l'un des bâtiments de l'Université Laval, à Québec au Canada. Créé tout d'abord sous le nom de Grand Séminaire, il fut intégré à l'Université en 1978.",
+     "fact": "Le ____ (CSL) est l'un des bâtiments de l'Université Laval, à Québec au Canada.",
+     "decision": null,
+     "id": "w128523972-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Louis-Jacques-Casault",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Louis-Jacques-Casault",
+      "about_the_building": true
+     },
+     "original": "Créé tout d'abord sous le nom de Grand Séminaire, il fut intégré à l'Université en 1978.",
+     "context": "Le pavillon Louis-Jacques-Casault (CSL) est l'un des bâtiments de l'Université Laval, à Québec au Canada. Créé tout d'abord sous le nom de Grand Séminaire, il fut intégré à l'Université en 1978. Conçu au départ par le moine architecte Dom Bellot, à la suite de son décès, l'oeuvre fut complétée en majeure partie par le célèbre architecte québécois Ernest Cormier.",
+     "fact": "Créé tout d'abord sous le nom de Grand Séminaire, il fut intégré à l'Université en 1978.",
+     "decision": null,
+     "id": "w128523972-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Louis-Jacques-Casault",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Louis-Jacques-Casault",
+      "about_the_building": true
+     },
+     "original": "Conçu au départ par le moine architecte Dom Bellot, à la suite de son décès, l'oeuvre fut complétée en majeure partie par le célèbre architecte québécois Ernest Cormier.",
+     "context": "Créé tout d'abord sous le nom de Grand Séminaire, il fut intégré à l'Université en 1978. Conçu au départ par le moine architecte Dom Bellot, à la suite de son décès, l'oeuvre fut complétée en majeure partie par le célèbre architecte québécois Ernest Cormier. Sa forme rappelle les lignes épurées d'une église et est l'un des symboles de l'identité visuelle de l'Université Laval.",
+     "fact": "Conçu au départ par le moine architecte Dom Bellot, à la suite de son décès, l'oeuvre fut complétée en majeure partie par le célèbre architecte québécois Ernest Cormier.",
+     "decision": null,
+     "id": "w128523972-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Louis-Jacques-Casault",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Louis-Jacques-Casault",
+      "about_the_building": true
+     },
+     "original": "Sa forme rappelle les lignes épurées d'une église et est l'un des symboles de l'identité visuelle de l'Université Laval.",
+     "context": "Conçu au départ par le moine architecte Dom Bellot, à la suite de son décès, l'oeuvre fut complétée en majeure partie par le célèbre architecte québécois Ernest Cormier. Sa forme rappelle les lignes épurées d'une église et est l'un des symboles de l'identité visuelle de l'Université Laval. Son nom rappelle le nom du premier recteur de l'Université, Louis-Jacques Casault.",
+     "fact": "Sa forme rappelle les lignes épurées d'une église et est l'un des symboles de l'identité visuelle de l'Université Laval.",
+     "decision": null,
+     "id": "w128523972-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Louis-Jacques-Casault",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Louis-Jacques-Casault",
+      "about_the_building": true
+     },
+     "original": "Son nom rappelle le nom du premier recteur de l'Université, Louis-Jacques Casault.",
+     "context": "Sa forme rappelle les lignes épurées d'une église et est l'un des symboles de l'identité visuelle de l'Université Laval. Son nom rappelle le nom du premier recteur de l'Université, Louis-Jacques Casault. On y retrouve la Faculté de musique, la Faculté des lettres et des sciences humaines avec le département d'information et de communication, et le département des littératures, ainsi que le département des sciences géomatiques et le Centre de recherche en géomatique de la Faculté de foresterie, de géographie et de géomatique (situé principalement au pavillon Abitibi-Price).",
+     "fact": "Son nom rappelle le nom du premier recteur de l'Université, ____ .",
+     "decision": null,
+     "id": "w128523972-5"
+    }
+   ]
+  },
+  {
+   "osm": "r35020",
+   "name": "Pavillon Agathe-Lacerte",
+   "category": "Residence",
+   "name_words": [
+    "Agathe",
+    "Lacerte"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Agathe Lacerte",
+      "url": "https://fr.wikipedia.org/wiki/Agathe_Lacerte",
+      "about_the_building": false
+     },
+     "original": "Le Pavillon Agathe-Lacerte sur le campus de l'Université Laval a été nommé en son honneur.",
+     "context": "Agathe Lacourcière-Lacerte commence à enseigner à l'Université Laval en 1937 en donnant des cours d'été, mais ce n'est qu'en 1948 qu'elle devient professeur titulaire. Le Pavillon Agathe-Lacerte sur le campus de l'Université Laval a été nommé en son honneur. Portail des femmes et du féminisme Portail de l’éducation Portail du Québec",
+     "fact": "Le ____ sur le campus de l'Université Laval a été nommé en son honneur.",
+     "decision": null,
+     "id": "r35020-1"
+    }
+   ]
+  },
+  {
+   "osm": "r35019",
+   "name": "Pavillon Paul-Comtois",
+   "category": "Teaching",
+   "name_words": [
+    "Paul",
+    "Comtois"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Paul-Comtois",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Paul-Comtois",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Paul-Comtois (CMT) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon Paul-Comtois (CMT) est l'un des bâtiments de l'Université Laval, à Québec. Conçu par Gilles Guité et Paul Gauthier, ce bâtiment se distingue des pavillons précédents du campus en ce qu'il rompt avec le schéma Beaux-Arts du master plan d'Edouard Fiset.",
+     "fact": "Le ____ (CMT) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "r35019-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Paul-Comtois",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Paul-Comtois",
+      "about_the_building": true
+     },
+     "original": "Conçu par Gilles Guité et Paul Gauthier, ce bâtiment se distingue des pavillons précédents du campus en ce qu'il rompt avec le schéma Beaux-Arts du master plan d'Edouard Fiset.",
+     "context": "Le pavillon Paul-Comtois (CMT) est l'un des bâtiments de l'Université Laval, à Québec. Conçu par Gilles Guité et Paul Gauthier, ce bâtiment se distingue des pavillons précédents du campus en ce qu'il rompt avec le schéma Beaux-Arts du master plan d'Edouard Fiset. Le bâtiment comportait des modules en béton préfabriqués, l'absence de façade et des traitements bruts des surfaces.",
+     "fact": "Conçu par Gilles Guité et ____ Gauthier, ce bâtiment se distingue des pavillons précédents du campus en ce qu'il rompt avec le schéma Beaux-Arts du master plan d'Edouard Fiset.",
+     "decision": null,
+     "id": "r35019-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Paul-Comtois",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Paul-Comtois",
+      "about_the_building": true
+     },
+     "original": "Le bâtiment comportait des modules en béton préfabriqués, l'absence de façade et des traitements bruts des surfaces.",
+     "context": "Conçu par Gilles Guité et Paul Gauthier, ce bâtiment se distingue des pavillons précédents du campus en ce qu'il rompt avec le schéma Beaux-Arts du master plan d'Edouard Fiset. Le bâtiment comportait des modules en béton préfabriqués, l'absence de façade et des traitements bruts des surfaces. Il est reconnu comme un exemple majeur de l'architecture québécoise des années 1960.",
+     "fact": "Le bâtiment comportait des modules en béton préfabriqués, l'absence de façade et des traitements bruts des surfaces.",
+     "decision": null,
+     "id": "r35019-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Paul-Comtois",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Paul-Comtois",
+      "about_the_building": true
+     },
+     "original": "Il est reconnu comme un exemple majeur de l'architecture québécoise des années 1960.",
+     "context": "Le bâtiment comportait des modules en béton préfabriqués, l'absence de façade et des traitements bruts des surfaces. Il est reconnu comme un exemple majeur de l'architecture québécoise des années 1960. Il porte le nom de Paul Comtois, agronome et lieutenant-gouverneur du Québec de 1961 à 1966.",
+     "fact": "Il est reconnu comme un exemple majeur de l'architecture québécoise des années 1960.",
+     "decision": null,
+     "id": "r35019-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Paul-Comtois",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Paul-Comtois",
+      "about_the_building": true
+     },
+     "original": "Il porte le nom de Paul Comtois, agronome et lieutenant-gouverneur du Québec de 1961 à 1966.",
+     "context": "Il est reconnu comme un exemple majeur de l'architecture québécoise des années 1960. Il porte le nom de Paul Comtois, agronome et lieutenant-gouverneur du Québec de 1961 à 1966. Il comporte les locaux de la Faculté des sciences de l'agriculture et de l'alimentation, de l'école d'actuariat et de l'Université du 3e âge de Québec (UTAQ).",
+     "fact": "Il porte le nom de ____ , agronome et lieutenant-gouverneur du Québec de 1961 à 1966.",
+     "decision": null,
+     "id": "r35019-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Paul-Comtois",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Paul-Comtois",
+      "about_the_building": true
+     },
+     "original": "Il comporte les locaux de la Faculté des sciences de l'agriculture et de l'alimentation, de l'école d'actuariat et de l'Université du 3e âge de Québec (UTAQ).",
+     "context": "Il porte le nom de Paul Comtois, agronome et lieutenant-gouverneur du Québec de 1961 à 1966. Il comporte les locaux de la Faculté des sciences de l'agriculture et de l'alimentation, de l'école d'actuariat et de l'Université du 3e âge de Québec (UTAQ). On y retrouve de plus le Groupe d'études en nutrition publique (GENUP), le Centre de recherche en sciences et technologies du lait (STELA), le Centre de recherche en économie agroalimentaire (CRÉA), et le Groupe de recherche en économie et politique agricoles (GREPA). Liste des bâtiments de l'Université Laval Université Laval Paul Comtois Site des pavillons de l'Université Laval http://www2.ulaval.ca/plan-du-campus/pavillons.html?tx_tacticunitepavillon_pi1%5Bmode%5D=pavillon&tx_tacticunitepavillon_pi1%5Buid%5D=34 Portail de Québec et de la Capitale-Nationale Portail de l'éducation au Québec Portail des universités Portail de l’architecture et de l’urbanisme",
+     "fact": "Il comporte les locaux de la Faculté des sciences de l'agriculture et de l'alimentation, de l'école d'actuariat et de l'Université du 3e âge de Québec (UTAQ).",
+     "decision": null,
+     "id": "r35019-6"
+    }
+   ]
+  },
+  {
+   "osm": "w27438075",
+   "name": "Pavillon Palasis-Prince",
+   "category": "Teaching",
+   "name_words": [
+    "Palasis",
+    "Prince"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Palasis-Prince",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Palasis-Prince",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Palasis-Prince (PAP) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon Palasis-Prince (PAP) est l'un des bâtiments de l'Université Laval, à Québec. Conçu dans le style moderne par Lucien Mainguy.",
+     "fact": "Le ____ (PAP) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "w27438075-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Palasis-Prince",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Palasis-Prince",
+      "about_the_building": true
+     },
+     "original": "Conçu dans le style moderne par Lucien Mainguy.",
+     "context": "Le pavillon Palasis-Prince (PAP) est l'un des bâtiments de l'Université Laval, à Québec. Conçu dans le style moderne par Lucien Mainguy. Nommé d'après Palasis Prince, fondateur de la Faculté des sciences de l'administration de l'Université Laval (FSA ULaval), on y retrouve tous les départements dépendant de cette faculté.",
+     "fact": "Conçu dans le style moderne par Lucien Mainguy.",
+     "decision": null,
+     "id": "w27438075-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Palasis-Prince",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Palasis-Prince",
+      "about_the_building": true
+     },
+     "original": "Nommé d'après Palasis Prince, fondateur de la Faculté des sciences de l'administration de l'Université Laval (FSA ULaval), on y retrouve tous les départements dépendant de cette faculté.",
+     "context": "Conçu dans le style moderne par Lucien Mainguy. Nommé d'après Palasis Prince, fondateur de la Faculté des sciences de l'administration de l'Université Laval (FSA ULaval), on y retrouve tous les départements dépendant de cette faculté. On y enseigne les différentes disciplines propres à la gestion des entreprises.",
+     "fact": "Nommé d'après ____ , fondateur de la Faculté des sciences de l'administration de l'Université Laval (FSA ULaval), on y retrouve tous les départements dépendant de cette faculté.",
+     "decision": null,
+     "id": "w27438075-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Palasis-Prince",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Palasis-Prince",
+      "about_the_building": true
+     },
+     "original": "On y enseigne les différentes disciplines propres à la gestion des entreprises.",
+     "context": "Nommé d'après Palasis Prince, fondateur de la Faculté des sciences de l'administration de l'Université Laval (FSA ULaval), on y retrouve tous les départements dépendant de cette faculté. On y enseigne les différentes disciplines propres à la gestion des entreprises. On y retrouve le Théâtre de la cité universitaire (TCU), pouvant contenir plus de 600 personnes.",
+     "fact": "On y enseigne les différentes disciplines propres à la gestion des entreprises.",
+     "decision": null,
+     "id": "w27438075-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Palasis-Prince",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Palasis-Prince",
+      "about_the_building": true
+     },
+     "original": "On y retrouve le Théâtre de la cité universitaire (TCU), pouvant contenir plus de 600 personnes.",
+     "context": "On y enseigne les différentes disciplines propres à la gestion des entreprises. On y retrouve le Théâtre de la cité universitaire (TCU), pouvant contenir plus de 600 personnes. Le pavillon Palasis-Prince est construit en 1952, trois ans après le pavillon Abitibi-Price.",
+     "fact": "On y retrouve le Théâtre de la cité universitaire (TCU), pouvant contenir plus de 600 personnes.",
+     "decision": null,
+     "id": "w27438075-5"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Palasis-Prince",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Palasis-Prince",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Palasis-Prince est construit en 1952, trois ans après le pavillon Abitibi-Price.",
+     "context": "On y retrouve le Théâtre de la cité universitaire (TCU), pouvant contenir plus de 600 personnes. Le pavillon Palasis-Prince est construit en 1952, trois ans après le pavillon Abitibi-Price. C'est le deuxième bâtiment érigé sur le campus principal de l'université Laval.",
+     "fact": "Le ____ est construit en 1952, trois ans après le pavillon Abitibi-Price.",
+     "decision": null,
+     "id": "w27438075-6"
+    }
+   ]
+  },
+  {
+   "osm": "r3728533",
+   "name": "Pavillon Abitibi-Price",
+   "category": "Teaching",
+   "name_words": [
+    "Abitibi",
+    "Price"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Abitibi-Price",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Abitibi-Price",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Abitibi-Price (ABP) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon Abitibi-Price (ABP) est l'un des bâtiments de l'Université Laval, à Québec. Il comprend la Faculté de foresterie, de géographie et de géomatique, ainsi que les départements de géographie, sciences du bois et de la forêt et de géomatique.",
+     "fact": "Le ____ (ABP) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "r3728533-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Abitibi-Price",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Abitibi-Price",
+      "about_the_building": true
+     },
+     "original": "Il comprend la Faculté de foresterie, de géographie et de géomatique, ainsi que les départements de géographie, sciences du bois et de la forêt et de géomatique.",
+     "context": "Le pavillon Abitibi-Price (ABP) est l'un des bâtiments de l'Université Laval, à Québec. Il comprend la Faculté de foresterie, de géographie et de géomatique, ainsi que les départements de géographie, sciences du bois et de la forêt et de géomatique. Des centres de recherches sont aussi présents dont le Centre d'étude de la forêt ainsi que le Centre d'études nordiques.",
+     "fact": "Il comprend la Faculté de foresterie, de géographie et de géomatique, ainsi que les départements de géographie, sciences du bois et de la forêt et de géomatique.",
+     "decision": null,
+     "id": "r3728533-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Abitibi-Price",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Abitibi-Price",
+      "about_the_building": true
+     },
+     "original": "Des centres de recherches sont aussi présents dont le Centre d'étude de la forêt ainsi que le Centre d'études nordiques.",
+     "context": "Il comprend la Faculté de foresterie, de géographie et de géomatique, ainsi que les départements de géographie, sciences du bois et de la forêt et de géomatique. Des centres de recherches sont aussi présents dont le Centre d'étude de la forêt ainsi que le Centre d'études nordiques. Il fut ainsi nommé en l'honneur de la compagnie Abitibi-Price, généreuse donatrice.",
+     "fact": "Des centres de recherches sont aussi présents dont le Centre d'étude de la forêt ainsi que le Centre d'études nordiques.",
+     "decision": null,
+     "id": "r3728533-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Abitibi-Price",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Abitibi-Price",
+      "about_the_building": true
+     },
+     "original": "Il fut ainsi nommé en l'honneur de la compagnie Abitibi-Price, généreuse donatrice.",
+     "context": "Des centres de recherches sont aussi présents dont le Centre d'étude de la forêt ainsi que le Centre d'études nordiques. Il fut ainsi nommé en l'honneur de la compagnie Abitibi-Price, généreuse donatrice. Une plaque historique a été installée en 1987 honorant le don.",
+     "fact": "Il fut ainsi nommé en l'honneur de la compagnie ____ , généreuse donatrice.",
+     "decision": null,
+     "id": "r3728533-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Abitibi-Price",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Abitibi-Price",
+      "about_the_building": true
+     },
+     "original": "Une plaque historique a été installée en 1987 honorant le don.",
+     "context": "Il fut ainsi nommé en l'honneur de la compagnie Abitibi-Price, généreuse donatrice. Une plaque historique a été installée en 1987 honorant le don. La sculpture monumentale d'une feuille d'arbre en acier corten orne le bâtiment.",
+     "fact": "Une plaque historique a été installée en 1987 honorant le don.",
+     "decision": null,
+     "id": "r3728533-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Abitibi-Price",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_Abitibi-Price",
+      "about_the_building": true
+     },
+     "original": "La sculpture monumentale d'une feuille d'arbre en acier corten orne le bâtiment.",
+     "context": "Une plaque historique a été installée en 1987 honorant le don. La sculpture monumentale d'une feuille d'arbre en acier corten orne le bâtiment. C´est le premier pavillon qui fut construit sur le site de la cité-universitaire. Liste des bâtiments de l'Université Laval Université Laval Site des pavillons de l'Université Laval Portail de Québec et de la Capitale-Nationale Portail des universités Portail de l’architecture et de l’urbanisme Portail de l'éducation au Québec",
+     "fact": "La sculpture monumentale d'une feuille d'arbre en acier corten orne le bâtiment.",
+     "decision": null,
+     "id": "r3728533-6"
+    }
+   ]
+  },
+  {
+   "osm": "w27438340",
+   "name": "Pavillon Charles-Eugène-Marchand",
+   "category": "Teaching",
+   "name_words": [
+    "Charles",
+    "Eugène",
+    "Marchand"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Herbier Louis-Marie",
+      "url": "https://fr.wikipedia.org/wiki/Herbier_Louis-Marie",
+      "about_the_building": false
+     },
+     "original": "L’Herbier Louis-Marie est situé dans les locaux du Pavillon Charles-Eugène-Marchand de l'Université Laval.",
+     "context": "L’Herbier Louis-Marie est situé dans les locaux du Pavillon Charles-Eugène-Marchand de l'Université Laval. Il contient plus de 790 000 spécimens provenant principalement du Québec.",
+     "fact": "L’Herbier Louis-Marie est situé dans les locaux du ____ de l'Université Laval.",
+     "decision": null,
+     "id": "w27438340-1"
+    }
+   ]
+  },
+  {
+   "osm": "w27438088",
+   "name": "Pavillon J.-A.-DeSève",
+   "category": "Teaching",
+   "name_words": [
+    "DeSève"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon J.-A.-DeSève de l'Université Laval",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_J.-A.-DeS%C3%A8ve_de_l%27Universit%C3%A9_Laval",
+      "about_the_building": true
+     },
+     "original": "Le pavillon J.-A.-DeSève de l’Université Laval (DES) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon J.-A.-DeSève de l’Université Laval (DES) est l'un des bâtiments de l'Université Laval, à Québec. Nommé en référence à Joseph-Alexandre DeSève et construit en 1990, ce pavillon abrite les départements d'économique et des relations industrielles ainsi que diverses unités de recherche.",
+     "fact": "Le ____ de l’Université Laval (DES) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "w27438088-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon J.-A.-DeSève de l'Université Laval",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_J.-A.-DeS%C3%A8ve_de_l%27Universit%C3%A9_Laval",
+      "about_the_building": true
+     },
+     "original": "Nommé en référence à Joseph-Alexandre DeSève et construit en 1990, ce pavillon abrite les départements d'économique et des relations industrielles ainsi que diverses unités de recherche.",
+     "context": "Le pavillon J.-A.-DeSève de l’Université Laval (DES) est l'un des bâtiments de l'Université Laval, à Québec. Nommé en référence à Joseph-Alexandre DeSève et construit en 1990, ce pavillon abrite les départements d'économique et des relations industrielles ainsi que diverses unités de recherche. Une sculpture en bois d'Annie Forand — Espace René-Richard — (en l'honneur de René Richard) est située dans la section centrale du hall Banque Royale du Canada. Liste des bâtiments de l'Université Laval Université Laval Joseph-Alexandre DeSève Site des pavillons de l'Université Laval Portail de Québec et de la Capitale-Nationale Portail de l'éducation au Québec",
+     "fact": "Nommé en référence à Joseph-Alexandre ____ et construit en 1990, ce pavillon abrite les départements d'économique et des relations industrielles ainsi que diverses unités de recherche.",
+     "decision": null,
+     "id": "w27438088-2"
+    }
+   ]
+  },
+  {
+   "osm": "w308294329",
+   "name": "Pavillon Félix-Antoine-Savard",
+   "category": "Teaching",
+   "name_words": [
+    "Félix",
+    "Antoine",
+    "Savard"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Félix-Antoine-Savard",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_F%C3%A9lix-Antoine-Savard",
+      "about_the_building": true
+     },
+     "original": "Le pavillon Félix-Antoine-Savard (FAS) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "context": "Le pavillon Félix-Antoine-Savard (FAS) est l'un des bâtiments de l'Université Laval, à Québec. L'une des deux tours jumelles du campus, son nom rappelle celui de Félix-Antoine Savard, doyen de la Faculté des lettres entre 1950 et 1957.",
+     "fact": "Le ____ (FAS) est l'un des bâtiments de l'Université Laval, à Québec.",
+     "decision": null,
+     "id": "w308294329-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Pavillon Félix-Antoine-Savard",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_F%C3%A9lix-Antoine-Savard",
+      "about_the_building": true
+     },
+     "original": "L'une des deux tours jumelles du campus, son nom rappelle celui de Félix-Antoine Savard, doyen de la Faculté des lettres entre 1950 et 1957.",
+     "context": "Le pavillon Félix-Antoine-Savard (FAS) est l'un des bâtiments de l'Université Laval, à Québec. L'une des deux tours jumelles du campus, son nom rappelle celui de Félix-Antoine Savard, doyen de la Faculté des lettres entre 1950 et 1957. Il abrite quelques services mais surtout la Faculté de philosophie ainsi que de la Faculté de théologie et des sciences religieuses.",
+     "fact": "L'une des deux tours jumelles du campus, son nom rappelle celui de ____ , doyen de la Faculté des lettres entre 1950 et 1957.",
+     "decision": null,
+     "id": "w308294329-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Pavillon Félix-Antoine-Savard",
+      "url": "https://fr.wikipedia.org/wiki/Pavillon_F%C3%A9lix-Antoine-Savard",
+      "about_the_building": true
+     },
+     "original": "Il abrite quelques services mais surtout la Faculté de philosophie ainsi que de la Faculté de théologie et des sciences religieuses.",
+     "context": "L'une des deux tours jumelles du campus, son nom rappelle celui de Félix-Antoine Savard, doyen de la Faculté des lettres entre 1950 et 1957. Il abrite quelques services mais surtout la Faculté de philosophie ainsi que de la Faculté de théologie et des sciences religieuses. Ce pavillon inclut également l'École de psychologie ainsi que l'École supérieure d'aménagement du territoire et de développement régional. Liste des bâtiments de l'Université Laval Liste des plus hauts gratte-ciel de Québec Université Laval Félix-Antoine Savard Site des pavillons de l'Université Laval Portail de Québec et de la Capitale-Nationale Portail de l'éducation au Québec",
+     "fact": "Il abrite quelques services mais surtout la Faculté de philosophie ainsi que de la Faculté de théologie et des sciences religieuses.",
+     "decision": null,
+     "id": "w308294329-3"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "r35015",
+   "name": "Pavillon Charles-De Koninck",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r3741236",
+   "name": "Pavillon Alphonse-Marie-Parent",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r3728532",
+   "name": "Pavillon Gene-H.-Kruger",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w27438478",
+   "name": "Pavillon Ernest-Lemieux",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w27438123",
+   "name": "Pavillon La Laurentiennne",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w308294330",
+   "name": "Pavillon des sciences de l'éducation",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r7145131",
+   "name": "Centre d'optique, photonique et laser",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w128588311",
+   "name": "Pavillon de la Médecine dentaire",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1457055926",
+   "name": "Milieu de vie YAHNDAWA'",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1527421414",
+   "name": "Institut Nordique du Québec (CSINQ)",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1456522858",
+   "name": "Bibliothèque scientifique",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}

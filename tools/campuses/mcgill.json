@@ -27,13 +27,21 @@
       "osm": "r15982217",
       "name": "Institut-Hôpital neurologique de Montréal",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1934,
+        "source": "wikidata:Q3152227"
+      }
     },
     {
       "osm": "w30176590",
       "name": "McConnell Winter Stadium",
       "category": "Athletics",
-      "wikipedia": "McConnell Arena"
+      "wikipedia": "McConnell Arena",
+      "history": {
+        "built": 1956,
+        "source": "wikidata:Q2866185"
+      }
     },
     {
       "osm": "w19912993",
@@ -45,7 +53,12 @@
       "osm": "w1434436103",
       "name": "McIntyre Medical Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1966,
+        "architect": "Janet Leys Shaw Mactavish",
+        "source": "wikidata:Q17009777"
+      }
     },
     {
       "osm": "w19913855",
@@ -57,7 +70,12 @@
       "osm": "w20168923",
       "name": "Redpath Library Building",
       "category": "Library",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1893,
+        "architect": "Andrew Taylor",
+        "source": "wikidata:Q4405650"
+      }
     },
     {
       "osm": "w80263149",

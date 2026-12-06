@@ -37,7 +37,11 @@
       "facts": [
         "It hosted basketball and volleyball at the 2017 North American Indigenous Games.",
         "It is named after a renowned sculptor, doctor, soldier and physical educator."
-      ]
+      ],
+      "history": {
+        "built": 1966,
+        "source": "wikidata:Q7676464"
+      }
     },
     {
       "osm": "w15398936",
@@ -132,7 +136,11 @@
       "wikipedia": null,
       "facts": [
         "The Sound and Moving Images Library, with the audiovisual collection, is on its first floor."
-      ]
+      ],
+      "history": {
+        "built": 1971,
+        "source": "wikidata:Q105401354"
+      }
     },
     {
       "osm": "w29003113",
@@ -144,7 +152,11 @@
       "osm": "w29003925",
       "name": "Steacie Science & Engineering Library",
       "category": "Library",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1966,
+        "source": "wikidata:Q105401242"
+      }
     },
     {
       "osm": "w170051140",

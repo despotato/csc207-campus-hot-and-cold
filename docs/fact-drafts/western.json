@@ -1,0 +1,871 @@
+{
+ "campus": "western",
+ "university": "Western University",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [
+  {
+   "osm": "w118764110",
+   "name": "Spencer Engineering Building",
+   "category": "Teaching",
+   "name_words": [
+    "Spencer"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Spencer Engineering Building",
+      "url": "https://en.wikipedia.org/wiki/Spencer_Engineering_Building",
+      "about_the_building": true
+     },
+     "original": "The Alexander Charles Spencer Engineering Building, known as Spencer Engineering Building (SEB) is the main building of engineering faculty in University of Western Ontario.",
+     "context": "The Alexander Charles Spencer Engineering Building, known as Spencer Engineering Building (SEB) is the main building of engineering faculty in University of Western Ontario. The Dean's office, Mechanical and Materials Engineering Department and Civil and Environmental Engineering Departments are in this building.",
+     "fact": "The Alexander Charles ____ , known as ____ (SEB) is the main building of engineering faculty in University of Western Ontario.",
+     "decision": null,
+     "id": "w118764110-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Spencer Engineering Building",
+      "url": "https://en.wikipedia.org/wiki/Spencer_Engineering_Building",
+      "about_the_building": true
+     },
+     "original": "The Dean's office, Mechanical and Materials Engineering Department and Civil and Environmental Engineering Departments are in this building.",
+     "context": "The Alexander Charles Spencer Engineering Building, known as Spencer Engineering Building (SEB) is the main building of engineering faculty in University of Western Ontario. The Dean's office, Mechanical and Materials Engineering Department and Civil and Environmental Engineering Departments are in this building. The Electrical and Computer Engineering Department as well as the Chemical and Biochemical Engineering Department reside in the Thompson Engineering Building, which was opened in 2004.",
+     "fact": "The Dean's office, Mechanical and Materials Engineering Department and Civil and Environmental Engineering Departments are in this building.",
+     "decision": null,
+     "id": "w118764110-2"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Spencer Engineering Building",
+      "url": "https://en.wikipedia.org/wiki/Spencer_Engineering_Building",
+      "about_the_building": true
+     },
+     "original": "The Electrical and Computer Engineering Department as well as the Chemical and Biochemical Engineering Department reside in the Thompson Engineering Building, which was opened in 2004.",
+     "context": "The Dean's office, Mechanical and Materials Engineering Department and Civil and Environmental Engineering Departments are in this building. The Electrical and Computer Engineering Department as well as the Chemical and Biochemical Engineering Department reside in the Thompson Engineering Building, which was opened in 2004. There became an increased need for an engineering-specific building on the Western campus ever since the establishment of the Department of Engineering Sciences in 1954.",
+     "fact": "The Electrical and Computer Engineering Department as well as the Chemical and Biochemical Engineering Department reside in the Thompson Engineering Building, which was opened in 2004.",
+     "decision": null,
+     "id": "w118764110-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Spencer Engineering Building",
+      "url": "https://en.wikipedia.org/wiki/Spencer_Engineering_Building",
+      "about_the_building": true
+     },
+     "original": "There became an increased need for an engineering-specific building on the Western campus ever since the establishment of the Department of Engineering Sciences in 1954.",
+     "context": "The Electrical and Computer Engineering Department as well as the Chemical and Biochemical Engineering Department reside in the Thompson Engineering Building, which was opened in 2004. There became an increased need for an engineering-specific building on the Western campus ever since the establishment of the Department of Engineering Sciences in 1954. After much deliberation, construction began in early 1958 and was finished by April 1959.",
+     "fact": "There became an increased need for an engineering-specific building on the Western campus ever since the establishment of the Department of Engineering Sciences in 1954.",
+     "decision": null,
+     "id": "w118764110-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Spencer Engineering Building",
+      "url": "https://en.wikipedia.org/wiki/Spencer_Engineering_Building",
+      "about_the_building": true
+     },
+     "original": "After much deliberation, construction began in early 1958 and was finished by April 1959.",
+     "context": "There became an increased need for an engineering-specific building on the Western campus ever since the establishment of the Department of Engineering Sciences in 1954. After much deliberation, construction began in early 1958 and was finished by April 1959. The cost of construction was totalled at $1.75 million. $500,000 of this cost was donated by Major General Alexander Charles Spencer.",
+     "fact": "After much deliberation, construction began in early 1958 and was finished by April 1959.",
+     "decision": null,
+     "id": "w118764110-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Spencer Engineering Building",
+      "url": "https://en.wikipedia.org/wiki/Spencer_Engineering_Building",
+      "about_the_building": true
+     },
+     "original": "The cost of construction was totalled at $1.75 million. $500,000 of this cost was donated by Major General Alexander Charles Spencer.",
+     "context": "After much deliberation, construction began in early 1958 and was finished by April 1959. The cost of construction was totalled at $1.75 million. $500,000 of this cost was donated by Major General Alexander Charles Spencer. After being presented with this large donation, the Western Board of Governors agreed that the building would bear his name.",
+     "fact": "The cost of construction was totalled at $1.75 million. $500,000 of this cost was donated by Major General Alexander Charles ____ .",
+     "decision": null,
+     "id": "w118764110-6"
+    }
+   ]
+  },
+  {
+   "osm": "w126668336",
+   "name": "Huron University College",
+   "category": "College",
+   "name_words": [
+    "Huron"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "Huron University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada.",
+     "context": "Huron University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada. It was Incorporated on the 5 May 1863.",
+     "fact": "____ is a university college affiliated with the University of Western Ontario in London, Ontario, Canada.",
+     "decision": null,
+     "id": "w126668336-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "It was Incorporated on the 5 May 1863.",
+     "context": "Huron University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada. It was Incorporated on the 5 May 1863. Huron is the founding institution of the University of Western Ontario.",
+     "fact": "It was Incorporated on the 5 May 1863.",
+     "decision": null,
+     "id": "w126668336-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "Huron is the founding institution of the University of Western Ontario.",
+     "context": "It was Incorporated on the 5 May 1863. Huron is the founding institution of the University of Western Ontario. It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario.",
+     "fact": "____ is the founding institution of the University of Western Ontario.",
+     "decision": null,
+     "id": "w126668336-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario.",
+     "context": "Huron is the founding institution of the University of Western Ontario. It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario. Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university.",
+     "fact": "It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario.",
+     "decision": null,
+     "id": "w126668336-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university.",
+     "context": "It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario. Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university. In the latter half of the 20th century, Huron evolved from its theological roots into a modern liberal arts college.",
+     "fact": "____ is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university.",
+     "decision": null,
+     "id": "w126668336-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "In the latter half of the 20th century, Huron evolved from its theological roots into a modern liberal arts college.",
+     "context": "Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university. In the latter half of the 20th century, Huron evolved from its theological roots into a modern liberal arts college. Huron was founded on 5 May 1863 by Benjamin Cronyn (first Bishop of Huron) and Isaac Hellmuth (Archdeacon of Huron), as an evangelical low-church alternative to the high-church University of Trinity College in Toronto.",
+     "fact": "In the latter half of the 20th century, ____ evolved from its theological roots into a modern liberal arts college.",
+     "decision": null,
+     "id": "w126668336-6"
+    }
+   ]
+  },
+  {
+   "osm": "w141710485",
+   "name": "Taylor Library",
+   "category": "Library",
+   "name_words": [
+    "Taylor"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "The Health Sciences Library would eventually become the Allyn and Betty Taylor Library, merging with the Natural Sciences Library, Sciences Library, and Engineering Library.",
+     "context": "With the construction of a new Medical School building on Ottaway Avenue (now South Street) the library moved to this location and moved once again in 1965 to the new Health Sciences Centre on main campus, when it officially became known as the Health Sciences Library. The Health Sciences Library would eventually become the Allyn and Betty Taylor Library, merging with the Natural Sciences Library, Sciences Library, and Engineering Library. During the tenure of Fred Landon, University Librarian from 1923 to 1947, the Medical School Library at the Ottaway Avenue location held a collection of over 20K volumes and underwent some minor space improvements (enhanced lighting, increased seating).",
+     "fact": "The Health Sciences Library would eventually become the Allyn and Betty ____ , merging with the Natural Sciences Library, Sciences Library, and Engineering Library.",
+     "decision": null,
+     "id": "w141710485-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "The Allyn and Betty Taylor Library was officially opened on November 22, 1991, with the design and construction of the new library funded through the Renaissance Campaign (1989 –1994).",
+     "context": "A Sciences Library facility was approved in 1988 by the Steering Committee for the Western Science Centre and was constructed adjacent to the existing Natural Sciences library stacks and main floor reading room, resulting in a 66,000 square foot library space. The Allyn and Betty Taylor Library was officially opened on November 22, 1991, with the design and construction of the new library funded through the Renaissance Campaign (1989 –1994). At the time of the Library's opening, Allyn Taylor (Western's Chancellor from 1976 to 1980) was quoted as saying: \"My long association with Western is very close to my heart.",
+     "fact": "The Allyn and Betty ____ was officially opened on November 22, 1991, with the design and construction of the new library funded through the Renaissance Campaign (1989 –1994).",
+     "decision": null,
+     "id": "w141710485-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "The opening of The Allyn and Taylor Library brought together the holdings of the former Natural Sciences Library and Health Sciences Library into one physical location.",
+     "context": "Betty and I are proud and thankful indeed to have our names linked with this fine, new library, and can only say how grateful we are to the anonymous benefactor responsible.\" The $11.8 million three-floor addition to the north side of the Natural Sciences Building had a total seating capacity of 1,000 in 1991. The opening of The Allyn and Taylor Library brought together the holdings of the former Natural Sciences Library and Health Sciences Library into one physical location. Until this time services had been centralized but collections divided across two physical sites.",
+     "fact": "The opening of The Allyn and ____ brought together the holdings of the former Natural Sciences Library and Health Sciences Library into one physical location.",
+     "decision": null,
+     "id": "w141710485-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "In 1997, Engineering collections were also merged into the Taylor Library, and in 2001 all library services for Engineering were moved to Taylor.",
+     "context": "Until this time services had been centralized but collections divided across two physical sites. In 1997, Engineering collections were also merged into the Taylor Library, and in 2001 all library services for Engineering were moved to Taylor. The Medical Library at Western began as a room on the second floor of the Medical School at York and Waterloo streets around 1900.",
+     "fact": "In 1997, Engineering collections were also merged into the ____ , and in 2001 all library services for Engineering were moved to ____ .",
+     "decision": null,
+     "id": "w141710485-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "The Engineering Library opened in 1959 in the Engineering Building, and remained open until 1997, when the collection was consolidated into the Allyn and Betty Taylor Library.",
+     "context": "In 1982 the Natural Sciences and Health Sciences Libraries amalgamated services and began operating under one name, the Sciences Library, however both physical locations remained open to provide access to their respective collections. The Engineering Library opened in 1959 in the Engineering Building, and remained open until 1997, when the collection was consolidated into the Allyn and Betty Taylor Library. An Engineering Resource Centre with a focus on undergraduate support was resident in the Engineering Building until it ceased operations in 2001, when all library support for the Faculty moved to Taylor Library.",
+     "fact": "The Engineering Library opened in 1959 in the Engineering Building, and remained open until 1997, when the collection was consolidated into the Allyn and Betty ____ .",
+     "decision": null,
+     "id": "w141710485-5"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "An Engineering Resource Centre with a focus on undergraduate support was resident in the Engineering Building until it ceased operations in 2001, when all library support for the Faculty moved to Taylor Library.",
+     "context": "The Engineering Library opened in 1959 in the Engineering Building, and remained open until 1997, when the collection was consolidated into the Allyn and Betty Taylor Library. An Engineering Resource Centre with a focus on undergraduate support was resident in the Engineering Building until it ceased operations in 2001, when all library support for the Faculty moved to Taylor Library. The main floor (M) contains the Info Desk, study rooms, as well as many large study tables, and is considered a conversation-friendly learning zone.",
+     "fact": "An Engineering Resource Centre with a focus on undergraduate support was resident in the Engineering Building until it ceased operations in 2001, when all library support for the Faculty moved to ____ .",
+     "decision": null,
+     "id": "w141710485-6"
+    }
+   ]
+  },
+  {
+   "osm": "w119875060",
+   "name": "London Hall",
+   "category": "Residence",
+   "name_words": [
+    "London"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "University of Western Ontario",
+      "url": "https://en.wikipedia.org/wiki/University_of_Western_Ontario",
+      "about_the_building": false
+     },
+     "original": "Suite-styled residences include Alumni House, Elgin Hall, Essex Hall, London Hall and Lambton Hall.",
+     "context": "Traditional-styled residences include Delaware Hall, Medway-Sydenham Hall, and Saugeen-Maitland Hall. Suite-styled residences include Alumni House, Elgin Hall, Essex Hall, London Hall and Lambton Hall. Hybrid-styled residences include Perth Hall, Ontario Hall, Bayfield Hall and Clare Hall.",
+     "fact": "Suite-styled residences include Alumni House, Elgin Hall, Essex Hall, ____ and Lambton Hall.",
+     "decision": null,
+     "id": "w119875060-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "University of Western Ontario",
+      "url": "https://en.wikipedia.org/wiki/University_of_Western_Ontario",
+      "about_the_building": false
+     },
+     "original": "Alumni House, London Hall, Bayfield Hall and Lambton Hall were reserved strictly for upper-year students when built but later turned into residences for first year students due to demand.",
+     "context": "Hybrid-styled residences include Perth Hall, Ontario Hall, Bayfield Hall and Clare Hall. Alumni House, London Hall, Bayfield Hall and Lambton Hall were reserved strictly for upper-year students when built but later turned into residences for first year students due to demand. The largest residential building at the university is Saugeen–Maitland Hall, which houses 1,252 first-year students.",
+     "fact": "Alumni House, ____ , Bayfield Hall and Lambton Hall were reserved strictly for upper-year students when built but later turned into residences for first year students due to demand.",
+     "decision": null,
+     "id": "w119875060-2"
+    }
+   ]
+  },
+  {
+   "osm": "w126668347",
+   "name": "Saugeen Maitland Hall (Residence)",
+   "category": "Residence",
+   "name_words": [
+    "Saugeen",
+    "Maitland"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Saugeen–Maitland Hall",
+      "url": "https://en.wikipedia.org/wiki/Saugeen%E2%80%93Maitland_Hall",
+      "about_the_building": true
+     },
+     "original": "Saugeen–Maitland Hall is a co-ed students' residence at the University of Western Ontario in London, Ontario, Canada.",
+     "context": "Saugeen–Maitland Hall is a co-ed students' residence at the University of Western Ontario in London, Ontario, Canada. It is currently home to 1250 students and is the largest student residence on campus.",
+     "fact": "____ Hall is a co-ed students' residence at the University of Western Ontario in London, Ontario, Canada.",
+     "decision": null,
+     "id": "w126668347-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Saugeen–Maitland Hall",
+      "url": "https://en.wikipedia.org/wiki/Saugeen%E2%80%93Maitland_Hall",
+      "about_the_building": true
+     },
+     "original": "It is currently home to 1250 students and is the largest student residence on campus.",
+     "context": "Saugeen–Maitland Hall is a co-ed students' residence at the University of Western Ontario in London, Ontario, Canada. It is currently home to 1250 students and is the largest student residence on campus. Saugeen–Maitland Hall is actually a combination of two residences which are built upon the same foundation and share the same entry floor.",
+     "fact": "It is currently home to 1250 students and is the largest student residence on campus.",
+     "decision": null,
+     "id": "w126668347-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Saugeen–Maitland Hall",
+      "url": "https://en.wikipedia.org/wiki/Saugeen%E2%80%93Maitland_Hall",
+      "about_the_building": true
+     },
+     "original": "Saugeen–Maitland Hall is actually a combination of two residences which are built upon the same foundation and share the same entry floor.",
+     "context": "It is currently home to 1250 students and is the largest student residence on campus. Saugeen–Maitland Hall is actually a combination of two residences which are built upon the same foundation and share the same entry floor. The building is divided at the upper elevator lobbies with Saugeen on the east side and Maitland on the west side.",
+     "fact": "____ Hall is actually a combination of two residences which are built upon the same foundation and share the same entry floor.",
+     "decision": null,
+     "id": "w126668347-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Saugeen–Maitland Hall",
+      "url": "https://en.wikipedia.org/wiki/Saugeen%E2%80%93Maitland_Hall",
+      "about_the_building": true
+     },
+     "original": "The building is divided at the upper elevator lobbies with Saugeen on the east side and Maitland on the west side.",
+     "context": "Saugeen–Maitland Hall is actually a combination of two residences which are built upon the same foundation and share the same entry floor. The building is divided at the upper elevator lobbies with Saugeen on the east side and Maitland on the west side. The residence has a cafeteria and snack bar, a large main floor lounge with a home theatre system and projection screen, an exercise room, four academic cafes, and music practice rooms.",
+     "fact": "The building is divided at the upper elevator lobbies with ____ on the east side and ____ on the west side.",
+     "decision": null,
+     "id": "w126668347-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Saugeen–Maitland Hall",
+      "url": "https://en.wikipedia.org/wiki/Saugeen%E2%80%93Maitland_Hall",
+      "about_the_building": true
+     },
+     "original": "The residence has a cafeteria and snack bar, a large main floor lounge with a home theatre system and projection screen, an exercise room, four academic cafes, and music practice rooms.",
+     "context": "The building is divided at the upper elevator lobbies with Saugeen on the east side and Maitland on the west side. The residence has a cafeteria and snack bar, a large main floor lounge with a home theatre system and projection screen, an exercise room, four academic cafes, and music practice rooms. The residence is sub-divided into units, each consisting of three floors.",
+     "fact": "The residence has a cafeteria and snack bar, a large main floor lounge with a home theatre system and projection screen, an exercise room, four academic cafes, and music practice rooms.",
+     "decision": null,
+     "id": "w126668347-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Saugeen–Maitland Hall",
+      "url": "https://en.wikipedia.org/wiki/Saugeen%E2%80%93Maitland_Hall",
+      "about_the_building": true
+     },
+     "original": "The residence is sub-divided into units, each consisting of three floors.",
+     "context": "The residence has a cafeteria and snack bar, a large main floor lounge with a home theatre system and projection screen, an exercise room, four academic cafes, and music practice rooms. The residence is sub-divided into units, each consisting of three floors. Maitland has three units and Saugeen has nine.",
+     "fact": "The residence is sub-divided into units, each consisting of three floors.",
+     "decision": null,
+     "id": "w126668347-6"
+    }
+   ]
+  },
+  {
+   "osm": "w141710483",
+   "name": "Robarts Research Institute",
+   "category": "Teaching",
+   "name_words": [
+    "Robarts"
+   ],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "John Robarts",
+      "url": "https://en.wikipedia.org/wiki/John_Robarts",
+      "about_the_building": false
+     },
+     "original": "Robarts Research Institute (renamed The Robarts Research Institute in 2005) at the University of Western Ontario was officially opened in 1986.",
+     "context": "The John P. Robarts Research Institute (renamed The Robarts Research Institute in 2005) at the University of Western Ontario was officially opened in 1986. Also in London is the Robarts School for the Deaf, and the John P.",
+     "fact": "____ (renamed The ____ in 2005) at the University of Western Ontario was officially opened in 1986.",
+     "decision": null,
+     "id": "w141710483-1"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Robarts Research Institute",
+      "url": "https://en.wikipedia.org/wiki/Robarts_Research_Institute",
+      "about_the_building": true
+     },
+     "original": "The Robarts Research Institute is a medical research institute at the University of Western Ontario, as part of the Schulich School of Medicine and Dentistry.",
+     "context": "The Robarts Research Institute is a medical research institute at the University of Western Ontario, as part of the Schulich School of Medicine and Dentistry. Staff scientists work to investigate a range of diseases including heart disease, stroke, diabetes, Alzheimer's disease, and cancer.",
+     "fact": "The ____ is a medical research institute at the University of Western Ontario, as part of the Schulich School of Medicine and Dentistry.",
+     "decision": null,
+     "id": "w141710483-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Robarts Research Institute",
+      "url": "https://en.wikipedia.org/wiki/Robarts_Research_Institute",
+      "about_the_building": true
+     },
+     "original": "Staff scientists work to investigate a range of diseases including heart disease, stroke, diabetes, Alzheimer's disease, and cancer.",
+     "context": "The Robarts Research Institute is a medical research institute at the University of Western Ontario, as part of the Schulich School of Medicine and Dentistry. Staff scientists work to investigate a range of diseases including heart disease, stroke, diabetes, Alzheimer's disease, and cancer. The institute was founded in 1986 by neurologist Henry Barnett, known for his discovery of aspirin as a preventive therapy for heart attack and stroke.",
+     "fact": "Staff scientists work to investigate a range of diseases including heart disease, stroke, diabetes, Alzheimer's disease, and cancer.",
+     "decision": null,
+     "id": "w141710483-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Robarts Research Institute",
+      "url": "https://en.wikipedia.org/wiki/Robarts_Research_Institute",
+      "about_the_building": true
+     },
+     "original": "The institute was founded in 1986 by neurologist Henry Barnett, known for his discovery of aspirin as a preventive therapy for heart attack and stroke.",
+     "context": "Staff scientists work to investigate a range of diseases including heart disease, stroke, diabetes, Alzheimer's disease, and cancer. The institute was founded in 1986 by neurologist Henry Barnett, known for his discovery of aspirin as a preventive therapy for heart attack and stroke. Mark J.",
+     "fact": "The institute was founded in 1986 by neurologist Henry Barnett, known for his discovery of aspirin as a preventive therapy for heart attack and stroke.",
+     "decision": null,
+     "id": "w141710483-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Robarts Research Institute",
+      "url": "https://en.wikipedia.org/wiki/Robarts_Research_Institute",
+      "about_the_building": true
+     },
+     "original": "Poznansky became Scientific Director in 1993 and was awarded the Order of Canada in 2005 for his work at Robarts.",
+     "context": "Mark J. Poznansky became Scientific Director in 1993 and was awarded the Order of Canada in 2005 for his work at Robarts. Robarts is located in London, Ontario (1151 Richmond Street, London, Ontario, Canada, N6A 3K7). Official site",
+     "fact": "Poznansky became Scientific Director in 1993 and was awarded the Order of Canada in 2005 for his work at ____ .",
+     "decision": null,
+     "id": "w141710483-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Robarts Research Institute",
+      "url": "https://en.wikipedia.org/wiki/Robarts_Research_Institute",
+      "about_the_building": true
+     },
+     "original": "Robarts is located in London, Ontario (1151 Richmond Street, London, Ontario, Canada, N6A 3K7).",
+     "context": "Poznansky became Scientific Director in 1993 and was awarded the Order of Canada in 2005 for his work at Robarts. Robarts is located in London, Ontario (1151 Richmond Street, London, Ontario, Canada, N6A 3K7). Official site",
+     "fact": "____ is located in London, Ontario (1151 Richmond Street, London, Ontario, Canada, N6A 3K7).",
+     "decision": null,
+     "id": "w141710483-6"
+    }
+   ]
+  },
+  {
+   "osm": "w118764097",
+   "name": "Law School",
+   "category": "Teaching",
+   "name_words": [],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Case Western Reserve University School of Law",
+      "url": "https://en.wikipedia.org/wiki/Case_Western_Reserve_University_School_of_Law",
+      "about_the_building": false
+     },
+     "original": "The Law School Transparency estimated debt-financed cost of attendance for three years is $320,718, while 47.8% of students received an annual discount greater than or equal to $40,000.",
+     "context": "Case Western Reserve's tuition and fees on average increase 3.03% annually. The Law School Transparency estimated debt-financed cost of attendance for three years is $320,718, while 47.8% of students received an annual discount greater than or equal to $40,000. According to Case Western Reserve's official 2018 ABA-required disclosures, 65.9% of the Class of 2018 obtained full-time, long-term, bar passage-required employment nine months after graduation, excluding solo-practitioners.",
+     "fact": "The ____ Transparency estimated debt-financed cost of attendance for three years is $320,718, while 47.8% of students received an annual discount greater than or equal to $40,000.",
+     "decision": null,
+     "id": "w118764097-1"
+    }
+   ]
+  },
+  {
+   "osm": "w142286122",
+   "name": "Physics Building",
+   "category": "Teaching",
+   "name_words": [],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "James D. Moffat",
+      "url": "https://en.wikipedia.org/wiki/James_D._Moffat",
+      "about_the_building": false
+     },
+     "original": "The college built a new gymnasium (now the Old Gym) in 1893; Hays Hall was completed in 1903; Thompson Memorial Library opened in 1905; and Thistle Physics Building was completed in 1912.",
+     "context": "The student body agreed to contribute one dollar each term to finance the purchase. The college built a new gymnasium (now the Old Gym) in 1893; Hays Hall was completed in 1903; Thompson Memorial Library opened in 1905; and Thistle Physics Building was completed in 1912. In 1893, the campus installed an electric lighting system.",
+     "fact": "The college built a new gymnasium (now the Old Gym) in 1893; Hays Hall was completed in 1903; Thompson Memorial Library opened in 1905; and Thistle ____ was completed in 1912.",
+     "decision": null,
+     "id": "w142286122-1"
+    }
+   ]
+  },
+  {
+   "osm": "w118764093",
+   "name": "Western Science Centre",
+   "category": "Teaching",
+   "name_words": [],
+   "candidates": [
+    {
+     "kind": "history",
+     "source": {
+      "title": "Western Libraries",
+      "url": "https://en.wikipedia.org/wiki/Western_Libraries",
+      "about_the_building": false
+     },
+     "original": "A Sciences Library facility was approved in 1988 by the Steering Committee for the Western Science Centre and was constructed adjacent to the existing Natural Sciences library stacks and main floor reading room, resulting in a 66,000 square foot library space.",
+     "context": "It serves the faculties of Engineering, Science, Health Sciences and the Schulich School of Medicine & Dentistry. A Sciences Library facility was approved in 1988 by the Steering Committee for the Western Science Centre and was constructed adjacent to the existing Natural Sciences library stacks and main floor reading room, resulting in a 66,000 square foot library space. The Allyn and Betty Taylor Library was officially opened on November 22, 1991, with the design and construction of the new library funded through the Renaissance Campaign (1989 –1994).",
+     "fact": "A Sciences Library facility was approved in 1988 by the Steering Committee for the ____ and was constructed adjacent to the existing Natural Sciences library stacks and main floor reading room, resulting in a 66,000 square foot library space.",
+     "decision": null,
+     "id": "w118764093-1"
+    }
+   ]
+  },
+  {
+   "osm": "w126668339",
+   "name": "Beaver Hall (Residence)",
+   "category": "Residence",
+   "name_words": [
+    "Beaver"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Beaver Stadium",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "about_the_building": true
+     },
+     "original": "Beaver Stadium is a college football stadium on the campus of Pennsylvania State University in Penn State University Park.",
+     "context": "Beaver Stadium is a college football stadium on the campus of Pennsylvania State University in Penn State University Park. It has been home to the Penn State Nittany Lions football of the Big Ten Conference since 1960, though some parts of the stadium date back to 1909.",
+     "fact": "____ Stadium is a college football stadium on the campus of Pennsylvania State University in Penn State University Park.",
+     "decision": null,
+     "id": "w126668339-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Beaver Stadium",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "about_the_building": true
+     },
+     "original": "It has been home to the Penn State Nittany Lions football of the Big Ten Conference since 1960, though some parts of the stadium date back to 1909.",
+     "context": "Beaver Stadium is a college football stadium on the campus of Pennsylvania State University in Penn State University Park. It has been home to the Penn State Nittany Lions football of the Big Ten Conference since 1960, though some parts of the stadium date back to 1909. It was also the site of university commencements until 1984.",
+     "fact": "It has been home to the Penn State Nittany Lions football of the Big Ten Conference since 1960, though some parts of the stadium date back to 1909.",
+     "decision": null,
+     "id": "w126668339-2"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Beaver Stadium",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "about_the_building": true
+     },
+     "original": "It was also the site of university commencements until 1984.",
+     "context": "It has been home to the Penn State Nittany Lions football of the Big Ten Conference since 1960, though some parts of the stadium date back to 1909. It was also the site of university commencements until 1984. The stadium, as well as its predecessors, is named after James A.",
+     "fact": "It was also the site of university commencements until 1984.",
+     "decision": null,
+     "id": "w126668339-3"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Beaver Stadium",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "about_the_building": true
+     },
+     "original": "The stadium, as well as its predecessors, is named after James A.",
+     "context": "It was also the site of university commencements until 1984. The stadium, as well as its predecessors, is named after James A. Beaver (1837–1914), a governor of Pennsylvania (1887–91), president of the university's board of trustees, and native of nearby Millerstown.",
+     "fact": "The stadium, as well as its predecessors, is named after James A.",
+     "decision": null,
+     "id": "w126668339-4"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Beaver Stadium",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "about_the_building": true
+     },
+     "original": "Beaver (1837–1914), a governor of Pennsylvania (1887–91), president of the university's board of trustees, and native of nearby Millerstown.",
+     "context": "The stadium, as well as its predecessors, is named after James A. Beaver (1837–1914), a governor of Pennsylvania (1887–91), president of the university's board of trustees, and native of nearby Millerstown. The stadium is part of College Township and has a University Park address.",
+     "fact": "____ (1837–1914), a governor of Pennsylvania (1887–91), president of the university's board of trustees, and native of nearby Millerstown.",
+     "decision": null,
+     "id": "w126668339-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Beaver Stadium",
+      "url": "https://en.wikipedia.org/wiki/Beaver_Stadium",
+      "about_the_building": true
+     },
+     "original": "The stadium is part of College Township and has a University Park address.",
+     "context": "Beaver (1837–1914), a governor of Pennsylvania (1887–91), president of the university's board of trustees, and native of nearby Millerstown. The stadium is part of College Township and has a University Park address. Beaver Stadium has an official seating capacity of 106,572, making it currently the second-largest stadium in the Western Hemisphere and the fourth-largest in the world.",
+     "fact": "The stadium is part of College Township and has a University Park address.",
+     "decision": null,
+     "id": "w126668339-6"
+    }
+   ]
+  },
+  {
+   "osm": "w126668534",
+   "name": "Huron Dining Hall",
+   "category": "Campus life",
+   "name_words": [
+    "Huron"
+   ],
+   "candidates": [
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "Huron University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada.",
+     "context": "Huron University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada. It was Incorporated on the 5 May 1863.",
+     "fact": "____ University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada.",
+     "decision": null,
+     "id": "w126668534-1"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "It was Incorporated on the 5 May 1863.",
+     "context": "Huron University College is a university college affiliated with the University of Western Ontario in London, Ontario, Canada. It was Incorporated on the 5 May 1863. Huron is the founding institution of the University of Western Ontario.",
+     "fact": "It was Incorporated on the 5 May 1863.",
+     "decision": null,
+     "id": "w126668534-2"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "Huron is the founding institution of the University of Western Ontario.",
+     "context": "It was Incorporated on the 5 May 1863. Huron is the founding institution of the University of Western Ontario. It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario.",
+     "fact": "____ is the founding institution of the University of Western Ontario.",
+     "decision": null,
+     "id": "w126668534-3"
+    },
+    {
+     "kind": "history",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario.",
+     "context": "Huron is the founding institution of the University of Western Ontario. It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario. Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university.",
+     "fact": "It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario.",
+     "decision": null,
+     "id": "w126668534-4"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university.",
+     "context": "It was established by two Anglican clergyman in the year 1863 and the oldest affiliated institution of the University of Western Ontario. Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university. In the latter half of the 20th century, Huron evolved from its theological roots into a modern liberal arts college.",
+     "fact": "____ is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university.",
+     "decision": null,
+     "id": "w126668534-5"
+    },
+    {
+     "kind": "well-known",
+     "source": {
+      "title": "Huron University College",
+      "url": "https://en.wikipedia.org/wiki/Huron_University_College",
+      "about_the_building": true
+     },
+     "original": "In the latter half of the 20th century, Huron evolved from its theological roots into a modern liberal arts college.",
+     "context": "Huron is also home to an Anglican seminary and predates the establishment of the University of Western Ontario by 15 years and acted as a founding element of the larger university. In the latter half of the 20th century, Huron evolved from its theological roots into a modern liberal arts college. Huron was founded on 5 May 1863 by Benjamin Cronyn (first Bishop of Huron) and Isaac Hellmuth (Archdeacon of Huron), as an evangelical low-church alternative to the high-church University of Trinity College in Toronto.",
+     "fact": "In the latter half of the 20th century, ____ evolved from its theological roots into a modern liberal arts college.",
+     "decision": null,
+     "id": "w126668534-6"
+    }
+   ]
+  }
+ ],
+ "no_candidates": [
+  {
+   "osm": "w141710486",
+   "name": "University Community Center",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w141710484",
+   "name": "Social Science Center",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w310134768",
+   "name": "Ontario Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w682172580",
+   "name": "Dental Sciences Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w119875073",
+   "name": "Essex Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r7932251",
+   "name": "Biological & Geological Sciences",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w141710482",
+   "name": "Medical Sciences Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w310135962",
+   "name": "Perth Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w142216964",
+   "name": "Somerville House",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1203774692",
+   "name": "Arts & Humanities",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r7380709",
+   "name": "John Labatt Visual Art Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w141710478",
+   "name": "Delaware Hall (Residence)",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w1346111803",
+   "name": "Burnlea Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "r7932252",
+   "name": "Chemistry Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118764098",
+   "name": "Thompson Engineering Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w126668540",
+   "name": "Siebens Centre",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w126668341",
+   "name": "Lambton Hall (Residence)",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w126668543",
+   "name": "Health Sciences Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w126668520",
+   "name": "Bayfield Hall (Residence)",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w142216960",
+   "name": "J W Little Memorial Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w126668340",
+   "name": "Ausable Hall (Residence)",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118764109",
+   "name": "Stevenson Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w126668348",
+   "name": "Westminister Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w255852502",
+   "name": "Western Centre for Public Health and Family Medicine",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w141710480",
+   "name": "Kresge Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w562894113",
+   "name": "Dr. Don Rix Clinical Skills Learning Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w310131575",
+   "name": "South Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w310131577",
+   "name": "Hellmuth Hall",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w118764089",
+   "name": "Collip Medical Research Building",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}

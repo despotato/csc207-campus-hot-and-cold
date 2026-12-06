@@ -6,6 +6,8 @@ import campus.adapters.StartRoundController;
 import campus.adapters.StartRoundPresenter;
 import campus.adapters.SubmitGuessController;
 import campus.adapters.SubmitGuessPresenter;
+import campus.adapters.explore.CampusGuidePresenter;
+import campus.adapters.explore.DifficultiesPresenter;
 import campus.adapters.explore.ExploreController;
 import campus.adapters.explore.ExplorePresenter;
 import campus.adapters.explore.PlayerStatsPresenter;
@@ -13,14 +15,17 @@ import campus.application.GameSession;
 import campus.application.SavedResultsInteractor;
 import campus.application.StartRoundInteractor;
 import campus.application.SubmitGuessInteractor;
+import campus.application.explore.BrowseLandmarksInteractor;
 import campus.application.explore.CampusTrafficInteractor;
 import campus.application.explore.CheckTemperatureInteractor;
 import campus.application.explore.ChooseHintInteractor;
 import campus.application.explore.DailyRunInteractor;
 import campus.application.explore.ExpeditionSession;
 import campus.application.explore.GuessBuildingInteractor;
+import campus.application.explore.ListDifficultiesInteractor;
 import campus.application.explore.MoveInteractor;
 import campus.application.explore.PlayerStatsInteractor;
+import campus.application.explore.PracticeInteractor;
 import campus.application.explore.ReviewExploreHistoryInteractor;
 import campus.application.explore.RoundFinisher;
 import campus.application.explore.StartExpeditionInteractor;
@@ -98,7 +103,7 @@ public final class Main {
         var dailyAttempts = new FileDailyAttempts(daily);
         var dailyRuns = new FileDailyRunStore(daily);
         var session = new ExpeditionSession(dailyRuns, clock);
-        var presenter = new ExplorePresenter();
+        var presenter = new ExplorePresenter(campuses);
         var results = new FileExpeditionResultRepository(Path.of(System.getProperty("user.home"),
                 ".campus-hot-and-cold", "explore"));
         // Anonymous foot trails for the walking students (shared online later: docs/SHARED_PATHS.md).
@@ -115,12 +120,18 @@ public final class Main {
                 new ChooseHintInteractor(session, new WikipediaFactsGateway(client), presenter),
                 new GuessBuildingInteractor(session, finisher, presenter),
                 presenter);
+        var difficultiesPresenter = new DifficultiesPresenter();
+        controller.withDifficulties(new ListDifficultiesInteractor(difficultiesPresenter), difficultiesPresenter);
+        var guidePresenter = new CampusGuidePresenter();
+        controller.withGuide(new BrowseLandmarksInteractor(campuses, new WikipediaSummaryGateway(client),
+                guidePresenter), guidePresenter);
         controller.withHistory(new ReviewExploreHistoryInteractor(campuses, results, presenter));
         var statsPresenter = new PlayerStatsPresenter();
         controller.withStats(new PlayerStatsInteractor(campuses, results, statsPresenter, clock), statsPresenter);
         var dailyRun = new DailyRunInteractor(campuses, dailyAttempts, dailyRuns, session, finisher, clock, presenter);
         controller.withDailyRuns(dailyRun, dailyRun);
         controller.withTraffic(new CampusTrafficInteractor(trails, presenter));
+        controller.withPractice(new PracticeInteractor(campuses, RandomGenerator.getDefault(), clock, presenter));
         Integer chosenPort = Integer.getInteger("campus.explore.port");
         // Debug only: the hidden zone and a shortest route to it, so automated visual tests can walk there.
         Supplier<Map<String, Object>> debug = Boolean.getBoolean("campus.explore.debug") ? () ->

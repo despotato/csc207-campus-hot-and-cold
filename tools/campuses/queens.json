@@ -87,7 +87,11 @@
       "facts": [
         "Its clock tower is the university's most famous landmark, used for convocations and exams.",
         "It was built between 1902 and 1905."
-      ]
+      ],
+      "history": {
+        "built": 1905,
+        "source": "wikidata:Q5596243"
+      }
     },
     {
       "osm": "r13218813",
@@ -409,7 +413,12 @@
       "osm": "w5145344",
       "name": "Nicol Hall",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1912,
+        "architect": "Joseph William Power",
+        "source": "wikidata:Q109507275"
+      }
     },
     {
       "osm": "r13284009",

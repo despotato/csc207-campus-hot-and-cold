@@ -4,6 +4,8 @@ Usage: python3 -I build_pack.py campus.json area.json out.json [greenery.json]
 greenery.json (optional): trees (natural=tree nodes) and lawns/gardens/parks/pitches as an Overpass export.
 Landmarks are hand-picked in the campus config; everything else is generated.
 """
+import pathlib
+import importlib.util
 import datetime
 import hashlib
 import json
@@ -11,9 +13,15 @@ import math
 import random
 import sys
 
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
+
 # Daily puzzles: the same target, zone and start for every player on a given date.
 DAILY_DAYS = 400
-ZONE_RADIUS, MIN_START, MAX_START = 90, 450, 900
+ZONE_RADIUS, MIN_START, MAX_START = 90, 450, 900   # mirrors Difficulty.NORMAL
+# Mirrors Expedition.ZONE_GROWTH / MAX_ZONE_RADIUS: a zone grows in these steps only where 90 m offers no real choice.
+ZONE_RADII = (90, 110, 130, 150)
 CAMPUS_REACH = 120   # a start is on campus within this many metres of a landmark building's centre
 
 HIGHWAYS = {"footway", "path", "pedestrian", "steps", "living_street", "residential", "service",
@@ -165,6 +173,22 @@ def history(tags):
     return result
 
 
+def add_landmark_history(buildings, landmarks, landmarks_config):
+    """Copies "history" from the config's landmarks (tools/fetch_landmark_history.py) onto their buildings, where
+    OpenStreetMap recorded nothing. Returns how many buildings gained something."""
+    by_id = {b["id"]: b for b in buildings}
+    by_osm = {l["osm"]: by_id[l["building"]] for l in landmarks}
+    changed = 0
+    for item in landmarks_config:
+        building = by_osm.get(item["osm"])
+        before = dict(building) if building else None
+        for field in ("built", "architect"):
+            if building is not None and (item.get("history") or {}).get(field) and not building.get(field):
+                building[field] = item["history"][field]
+        changed += building is not None and building != before
+    return changed
+
+
 def appearance(tags):
     """Wall and roof material and colour, where OpenStreetMap records them (the page prefers these to guesses)."""
     result = {}
@@ -267,32 +291,95 @@ def start_network(buildings, coords, edges, lat0, start_bounds=None):
     return network, clear
 
 
+# Mirrors Expedition.ZONE_LANDMARK_TIERS: targets are always landmarks, so a zone tries for 4 landmark choices, then 3,
+# then any real choice (a zone of few landmarks lets a player guess every one).
+ZONE_LANDMARK_TIERS, ZONE_TRIES = (4, 3, 0), 40
+
+
+def puzzle_radius(puzzle):
+    """A daily zone's radius (mirrors CampusMap.DailyPuzzle.zoneRadius): 90 m unless stored."""
+    return puzzle.get("radius", ZONE_RADIUS)
+
+
+def start_range(radius):
+    """Start distances from the zone centre (mirrors Difficulty.grownBy): a bigger zone moves the starts out by
+    as much, so the walk to its edge stays the same."""
+    return MIN_START + radius - ZONE_RADIUS, MAX_START + radius - ZONE_RADIUS
+
+
+def zone_choices(buildings, zone, lat0, radius=ZONE_RADIUS):
+    return [b for b in buildings if b["height"] >= 4 and metres([b["lon"], b["lat"]], zone, lat0) <= radius]
+
+
+def real_choice(choices):
+    return len(choices) >= 5 and sum(1 for b in choices if b["name"]) >= 3
+
+
+def zone_around(target, buildings, landmark_buildings, network, lat0, rng, radii=ZONE_RADII):
+    """(zone centre, radius) near the target building with as many landmark choices as its spot allows, else None.
+    90 m unless no 90 m zone there offers a real choice; then the smallest of ZONE_RADII that does
+    (mirrors Expedition.zoneAround)."""
+    centre = [target["lon"], target["lat"]]
+    for radius in radii:
+        for needed in ZONE_LANDMARK_TIERS:
+            for _ in range(ZONE_TRIES):
+                zone = offset(centre, rng.uniform(0, 360), rng.uniform(0, 50), lat0)
+                choices = zone_choices(buildings, zone, lat0, radius)
+                if not real_choice(choices) or sum(1 for b in choices if b["id"] in landmark_buildings) < needed:
+                    continue
+                if any(metres(p, zone, lat0) <= radius - 10 for p in network):
+                    return zone, radius
+    return None
+
+
+def daily_puzzle(landmark, by_id, buildings, landmark_buildings, network, clear, landmark_centres, lat0, rng):
+    """A puzzle for this target (zone, its radius if not 90 m, and start), or None if its spot allows no valid zone."""
+    for _ in range(3):
+        found = zone_around(by_id[landmark["building"]], buildings, landmark_buildings, network, lat0, rng)
+        if found is None:
+            return None
+        zone, radius = found
+        low, high = start_range(radius)
+        starts = on_campus([p for p in network if low <= metres(p, zone, lat0) <= high], landmark_centres, lat0)
+        rng.shuffle(starts)
+        start = next((p for p in starts[:40] if clear(p)), None)
+        if start:
+            puzzle = {"landmark": landmark["id"], "zone": [round(zone[0], 7), round(zone[1], 7)], "start": start}
+            return {**puzzle, "radius": radius} if radius != ZONE_RADIUS else puzzle
+    return None
+
+
 def daily_schedule(buildings, landmarks, coords, edges, lat0, campus_id, daily_from, start_bounds=None,
                    all_landmarks=None):
-    """Deterministic daily puzzles. Starts are footpath points on the main network, clear of buildings."""
+    """Deterministic daily puzzles. Targets take turns: every target once in a shuffled order, then a new order, so
+    none comes back while another is waiting (a target whose spot allows no zone that day waits for the next round).
+    Starts are footpath points on the main network, clear of buildings."""
     network, clear = start_network(buildings, coords, edges, lat0, start_bounds)
     by_id = {b["id"]: b for b in buildings}
     landmark_centres = [[by_id[l["building"]]["lon"], by_id[l["building"]]["lat"]] for l in all_landmarks or landmarks]
+    landmark_buildings = {l["building"] for l in all_landmarks or landmarks}
+    order = random.Random(int(hashlib.sha256((campus_id + "-order").encode()).hexdigest(), 16))
+    waiting, last = [], None
     schedule = {}
     for day in range(DAILY_DAYS):
         date = (daily_from + datetime.timedelta(days=day)).isoformat()
         rng = random.Random(int(hashlib.sha256((campus_id + date).encode()).hexdigest(), 16))
-        for _ in range(4000):   # sparse campuses need more tries; earlier days are unaffected (same sequence)
-            landmark = rng.choice(landmarks)
-            centre = [by_id[landmark["building"]]["lon"], by_id[landmark["building"]]["lat"]]
-            zone = offset(centre, rng.uniform(0, 360), rng.uniform(0, 50), lat0)
-            choices = [b for b in buildings if b["height"] >= 4 and metres([b["lon"], b["lat"]], zone, lat0) <= ZONE_RADIUS]
-            if len(choices) < 5 or sum(1 for b in choices if b["name"]) < 3:
+        for _ in range(2 * len(landmarks)):   # every target gets a turn today before the day is given up
+            if not waiting:
+                waiting = list(landmarks)
+                order.shuffle(waiting)
+            landmark = waiting.pop(0)
+            if landmark is last and len(landmarks) > 1:   # never two days running: it waits one more turn
+                if not waiting:
+                    waiting = [l for l in landmarks if l is not landmark]
+                    order.shuffle(waiting)
+                waiting.insert(1, landmark)
                 continue
-            if not any(metres(p, zone, lat0) <= ZONE_RADIUS - 10 for p in network):
-                continue
-            starts = on_campus([p for p in network if MIN_START <= metres(p, zone, lat0) <= MAX_START],
-                               landmark_centres, lat0)
-            rng.shuffle(starts)
-            start = next((p for p in starts[:40] if clear(p)), None)
-            if start:
-                schedule[date] = {"landmark": landmark["id"], "zone": [round(zone[0], 7), round(zone[1], 7)],
-                                  "start": start}
+            puzzle = daily_puzzle(landmark, by_id, buildings, landmark_buildings, network, clear, landmark_centres,
+                                  lat0, rng)
+            if puzzle:
+                schedule[date] = puzzle
+                last = landmark
                 break
     return schedule
 
@@ -364,6 +451,7 @@ def main(config_src, src, dst, green_src=None):
                 edges.add((min(previous, n), max(previous, n)))
             previous = n
 
+    add_landmark_history(buildings, landmarks, landmarks_config)
     lat0 = (bounds["south"] + bounds["north"]) / 2
     pack = {
         "version": 2,
@@ -383,7 +471,7 @@ def main(config_src, src, dst, green_src=None):
                                     datetime.date.fromisoformat(config["dailyFrom"]),
                                     bounds if config.get("dailyStartInsideBounds") else None)
     with open(dst, "w") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
     print(f"{len(landmarks)} landmarks, {len(buildings)} buildings, "
           f"{len(coords)} walk nodes, {len(edges)} walk edges, {len(pack['daily'])} daily puzzles")
 

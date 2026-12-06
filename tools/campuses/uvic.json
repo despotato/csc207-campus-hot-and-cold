@@ -27,13 +27,21 @@
       "osm": "w419367673",
       "name": "Centre for Athletics, Recreation and Special Abilities",
       "category": "Athletics",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2015,
+        "source": "wikidata:Q107364951"
+      }
     },
     {
       "osm": "r21192426",
       "name": "Fraser Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1980,
+        "source": "wikidata:Q107435384"
+      }
     },
     {
       "osm": "r3959631",
@@ -42,7 +50,11 @@
       "wikipedia": null,
       "facts": [
         "It underwent a major $15 million redevelopment in 2013."
-      ]
+      ],
+      "history": {
+        "built": 1963,
+        "source": "wikidata:Q107379617"
+      }
     },
     {
       "osm": "r15028474",
@@ -52,7 +64,11 @@
       "facts": [
         "It was called the University Centre until 2020, when it was renamed after a departing president.",
         "The university's art gallery and museum was here until it moved to the main library in 2011."
-      ]
+      ],
+      "history": {
+        "built": 1978,
+        "source": "wikidata:Q107450156"
+      }
     },
     {
       "osm": "w40544564",
@@ -61,7 +77,11 @@
       "wikipedia": null,
       "facts": [
         "Its gym was the former home of the Vikes; the basketball court was named after two legendary coaches in 2002."
-      ]
+      ],
+      "history": {
+        "built": 1975,
+        "source": "wikidata:Q107455232"
+      }
     },
     {
       "osm": "w40547639",
@@ -71,7 +91,11 @@
       "facts": [
         "The student society runs it, with free phones, a darkroom and study space.",
         "It was one of the first buildings built on campus."
-      ]
+      ],
+      "history": {
+        "built": 1963,
+        "source": "wikidata:Q107580457"
+      }
     },
     {
       "osm": "r238664",
@@ -80,7 +104,11 @@
       "wikipedia": null,
       "facts": [
         "It is a sprawling complex of courts and staircases, home to Anthropology, Psychology and Sociology."
-      ]
+      ],
+      "history": {
+        "built": 1967,
+        "source": "wikidata:Q107379669"
+      }
     },
     {
       "osm": "w40545428",
@@ -89,7 +117,11 @@
       "wikipedia": null,
       "facts": [
         "This modernist complex houses the Faculty of Education, the School of Music and the David Lam Auditorium."
-      ]
+      ],
+      "history": {
+        "built": 1967,
+        "source": "wikidata:Q107454154"
+      }
     },
     {
       "osm": "w40545566",
@@ -104,7 +136,11 @@
       "wikipedia": null,
       "facts": [
         "It houses Biochemistry and Microbiology and the School of Earth and Ocean Sciences."
-      ]
+      ],
+      "history": {
+        "built": 1986,
+        "source": "wikidata:Q107575819"
+      }
     },
     {
       "osm": "w40548183",
@@ -119,25 +155,41 @@
       "wikipedia": null,
       "facts": [
         "It is home to Chemistry, Earth and Ocean Sciences and the Canadian Centre for Climate Modelling and Analysis."
-      ]
+      ],
+      "history": {
+        "built": 2008,
+        "source": "wikidata:Q107364461"
+      }
     },
     {
       "osm": "w40547634",
       "name": "Continuing Studies Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2003,
+        "source": "wikidata:Q107379664"
+      }
     },
     {
       "osm": "w40547633",
       "name": "Michael Williams Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2008,
+        "source": "wikidata:Q107466834"
+      }
     },
     {
       "osm": "w30351475",
       "name": "David Strong Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1996,
+        "source": "wikidata:Q107379699"
+      }
     },
     {
       "osm": "w40547628",
@@ -146,13 +198,21 @@
       "wikipedia": null,
       "facts": [
         "It houses the Gustavson School and the offices of senior university administrators."
-      ]
+      ],
+      "history": {
+        "built": 1997,
+        "source": "wikidata:Q107364912"
+      }
     },
     {
       "osm": "w30351509",
       "name": "Cunningham Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1972,
+        "source": "wikidata:Q107379692"
+      }
     },
     {
       "osm": "w40548184",
@@ -164,13 +224,21 @@
       "osm": "w40545570",
       "name": "Medical Sciences Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2004,
+        "source": "wikidata:Q107466728"
+      }
     },
     {
       "osm": "w40547644",
       "name": "Health and Wellness Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2003,
+        "source": "wikidata:Q107435389"
+      }
     },
     {
       "osm": "w40547629",
@@ -179,7 +247,11 @@
       "wikipedia": null,
       "facts": [
         "It is a gathering place for Indigenous students, co-designed by Alfred Waugh and Kenneth Wong."
-      ]
+      ],
+      "history": {
+        "built": 2010,
+        "source": "wikidata:Q107435380"
+      }
     },
     {
       "osm": "w40545423",
@@ -191,31 +263,51 @@
       "osm": "w114451766",
       "name": "Wallace",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1978,
+        "source": "wikidata:Q107595870"
+      }
     },
     {
       "osm": "w114454298",
       "name": "Wilson",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1978,
+        "source": "wikidata:Q107577914"
+      }
     },
     {
       "osm": "w114451788",
       "name": "Poole",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1988,
+        "source": "wikidata:Q107576808"
+      }
     },
     {
       "osm": "w40547635",
       "name": "Hut E",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1940,
+        "source": "wikidata:Q107448848"
+      }
     },
     {
       "osm": "w114434831",
       "name": "Hut R",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1940,
+        "source": "wikidata:Q107448860"
+      }
     },
     {
       "osm": "w114368832",
@@ -230,19 +322,31 @@
       "osm": "w40547666",
       "name": "Thompson",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1967,
+        "source": "wikidata:Q107379704"
+      }
     },
     {
       "osm": "w114451797",
       "name": "Park Residence",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 2004,
+        "source": "wikidata:Q107575730"
+      }
     },
     {
       "osm": "w114451789",
       "name": "Cunliffe",
       "category": "Residence",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1981,
+        "source": "wikidata:Q107450210"
+      }
     },
     {
       "osm": "w40545439",
@@ -251,7 +355,11 @@
       "wikipedia": null,
       "facts": [
         "It is the main library, home to the Special Collections and University Archives."
-      ]
+      ],
+      "history": {
+        "built": 2008,
+        "source": "wikidata:Q107541960"
+      }
     },
     {
       "osm": "w1123788803",
@@ -287,7 +395,11 @@
       "osm": "w40545441",
       "name": "Elliott Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "history": {
+        "built": 1964,
+        "source": "wikidata:Q107379720"
+      }
     },
     {
       "osm": "w40545568",
@@ -347,7 +459,11 @@
       "wikipedia": null,
       "facts": [
         "It is a large residence hall named after a writer and conservationist who worked to protect the Fraser River."
-      ]
+      ],
+      "history": {
+        "built": 1978,
+        "source": "wikidata:Q107577304"
+      }
     },
     {
       "osm": "w40545425",
@@ -392,7 +508,11 @@
       "wikipedia": null,
       "facts": [
         "It is an on-campus residence named after the general who commanded the Canadian Corps in the First World War."
-      ]
+      ],
+      "history": {
+        "built": 1967,
+        "source": "wikidata:Q107364254"
+      }
     }
   ],
   "dailyStartInsideBounds": true

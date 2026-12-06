@@ -43,7 +43,7 @@ public final class ExpeditionSession {
     }
 
     /** Starts (or resumes) a daily round, which is checkpointed from now on. */
-    public void startDaily(Expedition next, String campusId, LocalDate date) throws IOException {
+    public void startDaily(Expedition next, String campusId, LocalDate date) {
         current = Objects.requireNonNull(next);
         dailyCampus = Objects.requireNonNull(campusId);
         dailyDate = Objects.requireNonNull(date);

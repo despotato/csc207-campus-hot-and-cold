@@ -1,0 +1,39 @@
+{
+ "campus": "concordia",
+ "university": "Concordia University — Sir George Williams campus",
+ "instructions": "docs/fact-drafts/README.md",
+ "landmarks": [],
+ "no_candidates": [
+  {
+   "osm": "w103248050",
+   "name": "FG - Le Faubourg",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w103248058",
+   "name": "FB - Faubourg Tower",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w103248055",
+   "name": "CL Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w86068897",
+   "name": "GM - Guy Metro Building",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w979438074",
+   "name": "LS - Concordia Learning Square",
+   "reason": "no sentence about it on Wikipedia"
+  },
+  {
+   "osm": "w103248049",
+   "name": "TD - TD Bank Building",
+   "reason": "no sentence about it on Wikipedia"
+  }
+ ],
+ "lookup_failures": []
+}

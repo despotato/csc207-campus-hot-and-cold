@@ -67,17 +67,15 @@ public final class StartExpeditionInteractor implements StartExpeditionInputBoun
             return;
         }
         if (daily) {
-            try {
-                session.startDaily(expedition, map.id(), today);
-            } catch (IOException exception) {
-                session.start(expedition);   // still playable; just not resumable after a restart
-            }
+            session.startDaily(expedition, map.id(), today);   // a failed save is retried at the next checkpoint
         } else {
             session.start(expedition);
         }
         Difficulty difficulty = daily ? Difficulty.NORMAL : request.difficulty();
         output.present(new ExploreResponse.Started(expedition.id(), map.id(), map.name(), expedition.start(),
                 expedition.checksRemaining(), Expedition.GUESS_LIMIT, difficulty.name(),
-                daily ? "daily" : "unlimited", daily ? today.toString() : null));
+                daily ? "daily" : "unlimited", daily ? today.toString() : null,
+                expedition.clueBuilding().orElse(null),
+                expedition.clueText().orElse(null)));
     }
 }

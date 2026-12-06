@@ -72,13 +72,28 @@ class ExploreWebServerTest {
         assertTrue(index.body().contains("\"uwaterloo.json\""));
         var pack = send(HttpRequest.newBuilder(server.address().resolve("/packs/st-george.json")));
         assertEquals(200, pack.statusCode());
-        assertTrue(pack.body().contains("\"daily\""));
+        assertTrue(pack.body().contains("\"landmarks\""));
+        assertFalse(pack.body().contains("\"daily\""), "the daily schedule (every day's target) stays in Java");
+        assertFalse(pack.body().contains("\"cluePhotos\""), "which building each photo shows stays in Java");
+        assertFalse(pack.body().contains("\"dailyCodes\""), "nor the encoded schedule");
         var waterloo = send(HttpRequest.newBuilder(server.address().resolve("/packs/uwaterloo.json")));
         assertEquals(200, waterloo.statusCode());
         assertTrue(waterloo.body().contains("\"Dana Porter Library\""));
         assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/packs/secret.json"))).statusCode(),
                 "only packs listed in the index are served");
         assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/secret"))).statusCode());
+        assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/packs/clues/st-george/1.jpg")))
+                .statusCode(), "a photo that isn't stored");
+        assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/packs/clues/../index.html")))
+                .statusCode(), "only clue photo paths");
+        var sound = send(HttpRequest.newBuilder(server.address().resolve("/sounds/test-slot.mp3")));
+        assertEquals(200, sound.statusCode(), "a sound slot with a file is served");
+        assertEquals("audio/mpeg", sound.headers().firstValue("Content-Type").orElseThrow());
+        assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/sounds/zone-found.mp3"))).statusCode(),
+                "a slot without its file yet is simply missing (the page stays silent)");
+        assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/sounds/../index.html"))).statusCode());
+        assertEquals(404, send(HttpRequest.newBuilder(server.address().resolve("/sounds/Zone.wav"))).statusCode(),
+                "only lower-case .mp3 slot names");
         var debug = send(HttpRequest.newBuilder(server.address().resolve("/api/debug")));
         assertNotEquals(200, debug.statusCode(), "debug info is off unless explicitly enabled");
         assertFalse(debug.body().contains("zone"));
@@ -100,9 +115,27 @@ class ExploreWebServerTest {
                 "simple cross-site form posts can't reach the API");
         assertEquals(405, send(HttpRequest.newBuilder(server.address().resolve("/api/start"))).statusCode());
         assertEquals(400, send(post("start", "{not json")).statusCode());
+        assertEquals(400, send(post("start", "[".repeat(8000) + "]".repeat(8000))).statusCode(),
+                "deep nesting is refused instead of overflowing the stack");
         assertEquals(413, send(post("start", "{\"x\":\"" + "a".repeat(20_000) + "\"}")).statusCode());
         var raw = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + server.address().getPort() + "/"));
         assertEquals(200, send(raw).statusCode());
+    }
+
+    @Test void packsAreGzippedAndRevalidatedNotDownloadedAgain() throws Exception {
+        var pack = server.address().resolve("/packs/st-george.json");
+        var zipped = HttpClient.newHttpClient().send(HttpRequest.newBuilder(pack).header("Accept-Encoding", "gzip").build(),
+                HttpResponse.BodyHandlers.ofByteArray());
+        assertEquals(200, zipped.statusCode());
+        assertEquals("gzip", zipped.headers().firstValue("Content-Encoding").orElseThrow());
+        String json = new String(new java.util.zip.GZIPInputStream(new java.io.ByteArrayInputStream(zipped.body()))
+                .readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        assertTrue(json.startsWith("{") && json.contains("\"landmarks\""));
+        assertTrue(zipped.body().length * 3 < json.length(), "compressed to under a third");
+        String etag = zipped.headers().firstValue("ETag").orElseThrow();
+        var again = send(HttpRequest.newBuilder(pack).header("If-None-Match", etag));
+        assertEquals(304, again.statusCode(), "the browser's copy is current: no body");
+        assertEquals(200, send(HttpRequest.newBuilder(pack)).statusCode(), "without gzip or a tag: the plain pack");
     }
 
     @Test void rejectsForeignHostHeaders() throws Exception {

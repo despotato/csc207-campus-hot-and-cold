@@ -113,9 +113,9 @@ public final class DailyRunInteractor implements DailyStatusInputBoundary, Resum
 
     private ExploreResponse.Resumed resumed(CampusMap map, LocalDate today, Expedition round) {
         List<ExploreResponse.CheckView> checks = new ArrayList<>();
-        Integer previous = null;
+        Double previous = null;
         for (Expedition.Check check : round.checks()) {
-            Integer change = previous == null || check.inZone() ? null : check.temperature() - previous;
+            Double change = previous == null || check.inZone() ? null : check.temperature() - previous;
             checks.add(new ExploreResponse.CheckView(checks.size() + 1, check.point(),
                     check.inZone() ? "zone" : check.heat().name().toLowerCase(Locale.ROOT),
                     check.inZone() ? null : check.temperature(), change));
@@ -135,6 +135,7 @@ public final class DailyRunInteractor implements DailyStatusInputBoundary, Resum
         return new ExploreResponse.Resumed(round.id(), map.id(), map.name(), today.toString(), stage,
                 round.position(), round.metresWalked(), round.secondsElapsed(clock.instant()), zoneElapsed,
                 round.checksRemaining(), checks, trail, zone, hint, zoneBuildings, round.guesses(),
-                Expedition.GUESS_LIMIT);
+                Expedition.GUESS_LIMIT, round.clueBuilding().orElse(null),
+                round.clueText().orElse(null));
     }
 }

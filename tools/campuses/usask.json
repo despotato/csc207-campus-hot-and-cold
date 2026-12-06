@@ -31,7 +31,11 @@
       "facts": [
         "It is the campus hockey arena, which hosted the 2024 national women's university hockey championship.",
         "It officially opened in 2018."
-      ]
+      ],
+      "history": {
+        "built": 2018,
+        "source": "wikidata:Q60754720"
+      }
     },
     {
       "osm": "w39159869",
@@ -247,7 +251,11 @@
       "wikipedia": null,
       "facts": [
         "A campus museum moved into it in 2005, after the building was renovated."
-      ]
+      ],
+      "history": {
+        "built": 1910,
+        "source": "wikidata:Q7175577"
+      }
     },
     {
       "osm": "w39160457",

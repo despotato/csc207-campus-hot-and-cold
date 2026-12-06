@@ -25,6 +25,9 @@ public final class ExploreWebServer implements AutoCloseable {
     static final String PAGE = "/campus/explore/index.html";
     private static final int MAX_BODY = 16 * 1024;
     private static final String JSON_TYPE = "application/json; charset=utf-8";
+    /** Sound effects shipped with the page: /sounds/<slot>.mp3 (docs/SOUND_EFFECTS.md), nothing else. */
+    private static final java.util.regex.Pattern SOUND =
+            java.util.regex.Pattern.compile("/sounds/[a-z0-9-]{1,40}\\.mp3");
 
     private final HttpServer server;
     private final ExecutorService executor = Executors.newFixedThreadPool(4, runnable -> {
@@ -35,6 +38,25 @@ public final class ExploreWebServer implements AutoCloseable {
     private final ExploreController controller;
     private final PackCatalog packs;
     private final Supplier<Map<String, Object>> debug;
+    /** Packs as sent: they never change while the app runs, so each is compressed and tagged once. */
+    private final Map<String, Encoded> encodedPacks = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** A response body with its gzip form and an ETag, so reloads revalidate instead of downloading it again. */
+    private record Encoded(byte[] plain, byte[] gzip, String etag) {
+        static Encoded of(byte[] plain) {
+            try {
+                var out = new java.io.ByteArrayOutputStream(plain.length / 4);
+                try (var zip = new java.util.zip.GZIPOutputStream(out)) {
+                    zip.write(plain);
+                }
+                byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(plain);
+                return new Encoded(plain, out.toByteArray(),
+                        "W/\"" + java.util.HexFormat.of().formatHex(digest, 0, 12) + "\"");   // weak: same for gzip
+            } catch (IOException | java.security.NoSuchAlgorithmException exception) {
+                throw new IllegalStateException(exception);
+            }
+        }
+    }
 
     /**
      * @param debug optional supplier of round internals for automated visual tests; pass null in play.
@@ -63,26 +85,61 @@ public final class ExploreWebServer implements AutoCloseable {
                 send(exchange, 403, "text/plain", "Forbidden".getBytes(StandardCharsets.UTF_8));
                 return;
             }
-            String path = exchange.getRequestURI().getPath();
-            String method = exchange.getRequestMethod();
-            if ("GET".equals(method) && ("/".equals(path) || "/index.html".equals(path))) {
-                send(exchange, 200, "text/html; charset=utf-8", page());
-            } else if ("GET".equals(method) && "/packs/index.json".equals(path)) {
-                send(exchange, 200, JSON_TYPE, packs.rawIndex().getBytes(StandardCharsets.UTF_8));
-            } else if ("GET".equals(method) && path.startsWith("/packs/")) {
-                var pack = packs.rawPack(path.substring("/packs/".length()));
-                if (pack.isPresent()) {
-                    send(exchange, 200, JSON_TYPE, pack.get().getBytes(StandardCharsets.UTF_8));
-                } else {
-                    send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
-                }
-            } else if ("GET".equals(method) && "/api/debug".equals(path) && debug != null) {
-                json(exchange, 200, debug.get());
-            } else if (path.startsWith("/api/")) {
-                api(exchange, path.substring("/api/".length()), "http://" + host);
-            } else {
-                send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
+            try {
+                dispatch(exchange, host);
+            } catch (RuntimeException unexpected) {
+                // A bug must still answer (the page shows the error) rather than drop the connection.
+                json(exchange, 500, Map.of("type", "error", "error", "Something went wrong. Please retry."));
             }
+        }
+    }
+
+    private void dispatch(HttpExchange exchange, String host) throws IOException {
+        String path = exchange.getRequestURI().getPath();
+        String method = exchange.getRequestMethod();
+        if ("GET".equals(method) && ("/".equals(path) || "/index.html".equals(path))) {
+            sendEncoded(exchange, "text/html; charset=utf-8", Encoded.of(page()), false);
+        } else if ("GET".equals(method) && path.startsWith("/packs/")) {
+            packFile(exchange, path);
+        } else if ("GET".equals(method) && SOUND.matcher(path).matches()) {
+            soundFile(exchange, path);
+        } else if ("GET".equals(method) && "/api/debug".equals(path) && debug != null) {
+            json(exchange, 200, debug.get());
+        } else if (path.startsWith("/api/")) {
+            api(exchange, path.substring("/api/".length()), "http://" + host);
+        } else {
+            send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
+        }
+    }
+
+    /** A sound effect file, if that slot has one yet (the page stays silent for missing ones). */
+    private void soundFile(HttpExchange exchange, String path) throws IOException {
+        try (InputStream sound = ExploreWebServer.class.getResourceAsStream("/campus/explore" + path)) {
+            if (sound == null) {
+                send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
+            } else {
+                send(exchange, 200, "audio/mpeg", sound.readAllBytes());
+            }
+        }
+    }
+
+    /**
+     * The pack index or a listed pack; anything else under /packs/ is not found. Stored clue photos are not served by
+     * building: a round's photo arrives inlined in its start response, so the page can't tell which building it shows.
+     */
+    private void packFile(HttpExchange exchange, String path) throws IOException {
+        if ("/packs/index.json".equals(path)) {
+            sendEncoded(exchange, JSON_TYPE, Encoded.of(packs.rawIndex().getBytes(StandardCharsets.UTF_8)), true);
+            return;
+        }
+        String file = path.substring("/packs/".length());
+        var pack = packs.rawPack(file);
+        if (pack.isPresent()) {
+            Encoded encoded = encodedPacks.computeIfAbsent(file,
+                    ignored -> Encoded.of(pack.get().getBytes(StandardCharsets.UTF_8)));
+            sendEncoded(exchange, JSON_TYPE, encoded, true);
+        } else {
+            send(exchange, 404, "text/plain", "Not found".getBytes(StandardCharsets.UTF_8));
         }
     }
 
@@ -131,6 +188,38 @@ public final class ExploreWebServer implements AutoCloseable {
 
     private static void json(HttpExchange exchange, int status, Map<String, Object> body) throws IOException {
         send(exchange, status, "application/json; charset=utf-8", Json.write(body).getBytes(StandardCharsets.UTF_8));
+    }
+
+    /**
+     * Sends a text body gzipped when the browser accepts it. {@code revalidate}: the browser may keep it but must ask
+     * first, and gets 304 Not Modified (no body) when its copy is current; otherwise it is never stored.
+     */
+    private static void sendEncoded(HttpExchange exchange, String type, Encoded body, boolean revalidate)
+            throws IOException {
+        var headers = exchange.getResponseHeaders();
+        String accept = exchange.getRequestHeaders().getFirst("Accept-Encoding");
+        boolean gzip = accept != null && accept.toLowerCase(java.util.Locale.ROOT).contains("gzip");
+        if (revalidate && body.etag().equals(exchange.getRequestHeaders().getFirst("If-None-Match"))) {
+            headers.set("ETag", body.etag());
+            headers.set("Cache-Control", "no-cache");
+            exchange.sendResponseHeaders(304, -1);
+            return;
+        }
+        headers.set("Content-Type", type);
+        headers.set("Cache-Control", revalidate ? "no-cache" : "no-store");
+        headers.set("X-Content-Type-Options", "nosniff");
+        headers.set("Vary", "Accept-Encoding");
+        if (revalidate) {
+            headers.set("ETag", body.etag());
+        }
+        byte[] bytes = gzip ? body.gzip() : body.plain();
+        if (gzip) {
+            headers.set("Content-Encoding", "gzip");
+        }
+        exchange.sendResponseHeaders(200, bytes.length == 0 ? -1 : bytes.length);
+        if (bytes.length > 0) {
+            exchange.getResponseBody().write(bytes);
+        }
     }
 
     private static void send(HttpExchange exchange, int status, String type, byte[] bytes) throws IOException {

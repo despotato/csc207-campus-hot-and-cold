@@ -18,10 +18,6 @@ public final class Round {
 
     private CompletedRoundResult completedResult;
 
-    public Round(List<Landmark> landmarks, Landmark target) {
-        this(Campus.ST_GEORGE, landmarks, target);
-    }
-
     public Round(Campus campus, List<Landmark> landmarks, Landmark target) {
         this.campus = Objects.requireNonNull(campus);
         if (campus.name() == null || campus.name().isBlank()) {

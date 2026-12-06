@@ -17,10 +17,14 @@ _spec = importlib.util.spec_from_file_location("build_pack", pathlib.Path(__file
 build_pack = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_pack)
 
+_codes_spec = importlib.util.spec_from_file_location("daily_codes", pathlib.Path(__file__).with_name("daily_codes.py"))
+daily_codes = importlib.util.module_from_spec(_codes_spec)   # the stored daily schedule is encoded (daily_codes.py)
+_codes_spec.loader.exec_module(daily_codes)
+
 
 def main(config_path, pack_path, first):
     config = json.load(open(config_path))
-    pack = json.load(open(pack_path))
+    pack = daily_codes.unpack(json.load(open(pack_path)))
     bounds = pack["bounds"]
     lat0 = (bounds["south"] + bounds["north"]) / 2
     walk = pack["walkways"]
@@ -32,7 +36,8 @@ def main(config_path, pack_path, first):
     for date in sorted(d for d in pack["daily"] if d >= first):
         puzzle = pack["daily"][date]
         zone = puzzle["zone"]
-        ring = [p for p in network if build_pack.MIN_START <= build_pack.metres(p, zone, lat0) <= build_pack.MAX_START]
+        low, high = build_pack.start_range(build_pack.puzzle_radius(puzzle))
+        ring = [p for p in network if low <= build_pack.metres(p, zone, lat0) <= high]
         starts = build_pack.on_campus(ring, centres, lat0)
         if not starts or puzzle["start"] in starts:
             continue
@@ -43,7 +48,7 @@ def main(config_path, pack_path, first):
             puzzle["start"] = start
             moved += 1
     with open(pack_path, "w") as out:
-        json.dump(pack, out, separators=(",", ":"), ensure_ascii=False)
+        json.dump(daily_codes.pack(pack), out, separators=(",", ":"), ensure_ascii=False)
     print(f"{pack['id']}: {moved} daily starts moved onto campus from {first}")
 
 
