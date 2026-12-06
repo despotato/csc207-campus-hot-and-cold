@@ -27,13 +27,16 @@ class DifficultyPresetTest {
 
     @Test void everyPresetStartsTwentyRoundsOnEveryCampus() throws IOException {
         PackCatalog catalog = new PackCatalog();
+        Instant now = Instant.parse("2026-11-28T12:00:00Z");
         int seed = 1;
         for (String campusId : catalog.campusIds()) {
             CampusMap map = catalog.campus(campusId).orElseThrow();
             for (Difficulty difficulty : Difficulty.presets()) {
                 for (int round = 0; round < 20; round++) {
-                    Expedition expedition = Expedition.begin(difficulty, map, new Random(seed++),
-                            Instant.parse("2026-11-28T12:00:00Z"));
+                    int roundSeed = seed++;
+                    Expedition expedition = assertDoesNotThrow(
+                            () -> Expedition.begin(difficulty, map, new Random(roundSeed), now),
+                            () -> campusId + " " + difficulty.name() + " could not start with seed " + roundSeed);
                     assertEquals(difficulty.checks(), expedition.checksRemaining(),
                             campusId + " starts with the selected check count on " + difficulty.name());
                     assertTrue(map.openSpace().isOpen(expedition.start()));

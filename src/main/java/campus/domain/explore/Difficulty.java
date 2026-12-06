@@ -9,7 +9,7 @@ public record Difficulty(String name, int checks, double zoneRadius, double minS
                          double maxStartDistance) {
     public static final Difficulty NORMAL = new Difficulty("normal", 6, 90, 450, 900);
     public static final Difficulty EASY = new Difficulty("easy", 8, 130, 250, 600);
-    public static final Difficulty HARD = new Difficulty("hard", 4, 75, 475, 800);
+    public static final Difficulty HARD = new Difficulty("hard", 4, 88, 475, 800);
     private static final java.util.List<Difficulty> PRESETS = java.util.List.of(EASY, NORMAL, HARD);
 
     /** All selectable presets in title-screen order. */
