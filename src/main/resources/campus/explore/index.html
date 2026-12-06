@@ -3336,6 +3336,8 @@ function countUp(el, target) {
 }
 
 async function openHistory() {
+  $('historyTab').className = '';
+  $('statsTab').className = 'secondary';
   show('history');
   show('historyList');
   hide('statsView');
@@ -3360,9 +3362,9 @@ async function openHistory() {
     button.type = 'button';
     button.className = 'historyRow';
     const date = document.createElement('span');
-    date.textContent = round.dailyDate || round.finishedAt.slice(0, 10);
+    date.textContent = round.dailyDate || new Date(round.finishedAt).toLocaleDateString('en-CA');
     const target = document.createElement('small');
-    target.textContent = `${round.campusId} · ${round.target} · ${round.difficulty.toLower ? round.difficulty.toLower() : round.difficulty}`;
+    target.textContent = `${campusIndex.find(c => c.id === round.campusId)?.short || round.campusId} · ${round.target} · ${round.difficulty}`;
     const score = document.createElement('b');
     score.textContent = `${round.score}/1000`;
     button.append(date, target, score);
@@ -3372,6 +3374,8 @@ async function openHistory() {
 }
 
 async function openStats() {
+  $('historyTab').className = 'secondary';
+  $('statsTab').className = '';
   show('history');
   hide('historyList');
   show('statsView');
@@ -3405,7 +3409,7 @@ async function openStats() {
   view.append(campusTitle);
   for (const [campus, score] of Object.entries(stats.bestScorePerCampus || {})) {
     const p = document.createElement('p');
-    p.textContent = `${campus}: ${score}`;
+    p.textContent = `${campusIndex.find(c => c.id === campus)?.short || campus}: ${score}`;
     view.append(p);
   }
   const histogramTitle = document.createElement('h3');
