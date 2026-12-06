@@ -3180,7 +3180,9 @@ const frameLoaded = (frame, ms) => new Promise(res => {
 function clueMode(words) {
   const text = words && !!game.clueText;
   $('cluePhoto').classList.toggle('hidden', text); $('clueCredit').classList.toggle('hidden', text);
-  $('clueSwap').classList.toggle('hidden', text || !game.clueText);
+  // Either way round: a written clue for a photo that won't load, and back to the photo when there is one.
+  $('clueSwap').classList.toggle('hidden', text ? !game.cluePhoto : !game.clueText);
+  $('clueSwap').textContent = text ? 'Back to the photo' : "Photo didn't load? Read a written clue instead";
   $('clueWords').classList.toggle('hidden', !text);
   $('clueWords').textContent = game.clueText || '';
   $('clueTitle').textContent = text ? 'A clue to the zone' : 'Photographed inside the zone';
@@ -3228,7 +3230,7 @@ function openClueCard() {
   $('clueClose').focus();
   return new Promise(res => { closeClueCard = () => { pinClue(); sound('photo-close'); closeClueCard = () => {}; res(); }; });
 }
-$('clueSwap').addEventListener('click', () => clueMode(true));
+$('clueSwap').addEventListener('click', () => clueMode(!game.clueWords));
 // Stop here: the click would otherwise reach the card, which (now pinned) would enlarge itself straight away.
 $('clueClose').addEventListener('click', e => { e.stopPropagation(); closeClueCard(); });
 $('clueCard').addEventListener('click', e => {
