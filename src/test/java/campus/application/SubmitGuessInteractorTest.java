@@ -15,6 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SubmitGuessInteractorTest {
     private static final Landmark TARGET = atDistance(99, "Target", 0);
+    private static final SubmitGuessResponse.RevealedLandmark ANSWER =
+            new SubmitGuessResponse.RevealedLandmark(99, "Target");
 
     @Test
     void validGuessUsesControllerAndPresentsOnlyPublicFeedback() {
@@ -139,6 +141,81 @@ class SubmitGuessInteractorTest {
 
         assertFalse(presenter.viewModel().guessAccepted());
         assertEquals("Start a round first.", presenter.viewModel().status());
+    }
+
+    @Test
+    void aGuessWithoutALandmarkIsRejected() {
+        var harness = harness(roundWithDistances(700, 600, 500, 400, 300, 200, 100));
+        var interactor = new SubmitGuessInteractor(sessionWith(harness.round), new SubmitGuessOutputBoundary() {
+            @Override
+            public void present(SubmitGuessResponse response) {
+                harness.capture.response = response;
+                harness.presenter.present(response);
+            }
+
+            @Override
+            public void presentFailure(String message) {
+                harness.capture.response = null;
+                harness.presenter.presentFailure(message);
+            }
+        });
+
+        interactor.execute(null);
+
+        assertFalse(harness.presenter.viewModel().guessAccepted());
+        assertEquals("Choose a landmark before guessing.", harness.presenter.viewModel().status());
+        assertNull(harness.capture.response);
+        assertEquals(6, harness.round.guessesRemaining());
+        assertTrue(harness.round.guesses().isEmpty());
+    }
+
+    @Test
+    void aResponseWithoutAStatusIsRejected() {
+        assertThrows(IllegalArgumentException.class,
+                () -> response(false, null, List.of(hiddenFeedback()), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> response(false, "  ", List.of(hiddenFeedback()), null));
+    }
+
+    @Test
+    void aResponseRevealsTheAnswerOnlyWhenComplete() {
+        assertThrows(IllegalArgumentException.class,
+                () -> response(true, "Round over.", List.of(exactFeedback()), null));
+        assertThrows(IllegalArgumentException.class,
+                () -> response(false, "Keep going.", List.of(hiddenFeedback()), ANSWER));
+    }
+
+    @Test
+    void anActiveRoundResponseHidesExactDistances() {
+        assertThrows(IllegalArgumentException.class,
+                () -> response(false, "Keep going.", List.of(exactFeedback()), null));
+    }
+
+    @Test
+    void aCompletedRecapNeedsEveryExactDistance() {
+        assertThrows(IllegalArgumentException.class,
+                () -> response(true, "Round over.", List.of(exactFeedback(), hiddenFeedback()), ANSWER));
+    }
+
+    private static SubmitGuessResponse response(boolean completed, String status,
+                                                List<SubmitGuessResponse.Feedback> feedback,
+                                                SubmitGuessResponse.RevealedLandmark answer) {
+        return new SubmitGuessResponse(true, completed, false, completed ? 0 : 5, 0, status,
+                List.of(new StartRoundResponse.Candidate(1, "Landmark 1")), feedback, answer);
+    }
+
+    private static SubmitGuessResponse.Feedback hiddenFeedback() {
+        return new SubmitGuessResponse.Feedback(1, "Landmark 1", Guess.Heat.COLD, Guess.Trend.FIRST, null);
+    }
+
+    private static SubmitGuessResponse.Feedback exactFeedback() {
+        return new SubmitGuessResponse.Feedback(1, "Landmark 1", Guess.Heat.COLD, Guess.Trend.FIRST, 700.0);
+    }
+
+    private static GameSession sessionWith(Round round) {
+        var session = new GameSession();
+        session.start(round);
+        return session;
     }
 
     private static void assertHeat(double distance, Guess.Heat expected) {
