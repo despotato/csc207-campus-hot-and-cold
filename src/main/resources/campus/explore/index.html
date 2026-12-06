@@ -816,7 +816,13 @@ function showGuideLandmark(entry) {
   }).catch(() => { loading.textContent = 'Could not load this landmark.'; });
 }
 async function openCampusGuide() {
+  // The guide shows each landmark's hint facts, so it's closed during a round, including a daily left unfinished.
   if (!['title', 'done'].includes(game.phase)) return;
+  const dailyUnfinished = STATIC ? Boolean(storedDailyRun()) : serverDaily?.status === 'inProgress';
+  if (game.phase === 'title' && dailyUnfinished) {
+    toast('GUIDE CLOSED', 'warm', "Finish today's daily first: the campus guide opens between rounds.");
+    return;
+  }
   const response = await api('guide', { campus: pack.id });
   if (response.status !== 200) { toast('GUIDE UNAVAILABLE', 'warm', response.body.error || 'Try again later.'); return; }
   $('guideCampus').textContent = response.body.campus;
@@ -4475,7 +4481,7 @@ for (const b of document.querySelectorAll('#modeChoice button')) {
 /** Java app only: ask Java about today's daily (not started, in progress, finished with result, or used). */
 let serverDaily = null, serverDailyLoading = false;
 async function refreshServerDaily() {
-  if (STATIC || !pack?.daily) return;
+  if (STATIC || !pack) return;   // the served pack has no daily list (Java keeps the answer key)
   serverDailyLoading = true;
   if (game.phase === 'title') renderChoices();
   const r = await api('dailyStatus', { campus: pack.id }).catch(() => null);
@@ -4629,6 +4635,7 @@ markPractice();
 async function startRound(practiceRound = false) {
   // Practice never touches the daily, so it starts even when today's daily is done (Start is disabled then).
   if (game.phase !== 'title' || (practiceRound !== true && $('startBtn').disabled)) return;
+  closeCampusGuide();   // never open during a round
   practice.on = practiceRound === true;
   if (!practice.on && chosenMode === 'daily' && !STATIC && serverDaily?.status === 'inProgress') {
     game.phase = 'starting';   // Enter on the focused button also clicks it: only one resume may run
