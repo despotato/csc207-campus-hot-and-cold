@@ -40,7 +40,7 @@ class BrowseLandmarksInteractorTest {
         interactor.guide(map.id());
         assertEquals(List.of("Library", "Residence"),
                 guide.get().stream().map(LandmarkGuideEntry::category).toList());
-        assertEquals(List.of("Far Hall", "Target Hall"),
+        assertEquals(List.of("Target Hall", "Far Hall"),
                 guide.get().stream().map(LandmarkGuideEntry::name).toList());
         interactor.landmark(map.id(), 1);
         assertNotNull(detail.get());

@@ -38,13 +38,31 @@ class DifficultyPresetTest {
                             campusId + " starts with the selected check count on " + difficulty.name());
                     assertTrue(map.openSpace().isOpen(expedition.start()));
                     assertEquals(difficulty.zoneRadius(), expedition.snapshot().zoneRadius());
-                    assertTrue(map.metresFromCampus(expedition.start()) <= 120,
-                            campusId + " start remains on campus on " + difficulty.name());
-                    double zoneDistance = expedition.start().distanceTo(expedition.zoneForDiagnostics().centre());
-                    assertTrue(zoneDistance >= difficulty.minStartDistance() - 1.5,
-                            campusId + " start is far enough on " + difficulty.name());
+                    GeoPoint centre = expedition.zoneForDiagnostics().centre();
+                    assertTrue(inStartRange(expedition.start(), centre, difficulty),
+                            campusId + " start is within the " + difficulty.name() + " distance range");
+                    assertStartNearCampus(map, expedition.start(), centre, difficulty);
                 }
             }
         }
+    }
+
+    private static boolean inStartRange(GeoPoint point, GeoPoint centre, Difficulty difficulty) {
+        double distance = point.distanceTo(centre);
+        return distance >= difficulty.minStartDistance() && distance <= difficulty.maxStartDistance();
+    }
+
+    private static void assertStartNearCampus(CampusMap map, GeoPoint start, GeoPoint centre, Difficulty difficulty) {
+        double distance = map.metresFromCampus(start);
+        if (distance <= Expedition.CAMPUS_REACH) {
+            return;
+        }
+        // On compact maps the allowed start ring can miss campus. Check the fallback against the nearest candidate.
+        double nearest = map.openSpace().openCells(3).stream()
+                .filter(point -> inStartRange(point, centre, difficulty))
+                .mapToDouble(map::metresFromCampus).min().orElseThrow();
+        assertTrue(distance <= nearest + Expedition.CAMPUS_REACH / 2,
+                () -> map.id() + " " + difficulty.name() + ": start " + distance + " m from campus, nearest "
+                        + nearest + " m");
     }
 }
