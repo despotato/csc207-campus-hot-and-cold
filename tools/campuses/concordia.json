@@ -63,14 +63,19 @@
       "category": "Teaching",
       "wikipedia": null,
       "facts": [
-        "It opened in 2005 and joins two faculties under one roof, with art studios and labs."
+        "It opened in 2005 and brings two faculties together with laboratories and studios.",
+        "One tower contains studio spaces and rooms for traditional and digital media."
       ]
     },
     {
       "osm": "w103248050",
       "name": "FG - Le Faubourg",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "This site has a food court and houses the Centre for Continuing Education and the Mel Hoppenheim School of Cinema.",
+        "A motor showroom opened here in 1927; a remodelled urban market followed in 1985."
+      ]
     },
     {
       "osm": "w22080581",
@@ -78,14 +83,19 @@
       "category": "Teaching",
       "wikipedia": null,
       "facts": [
-        "It opened in 2009 beside Guy-Concordia metro station."
+        "It opened in 2009 beside Guy-Concordia metro station.",
+        "Its solar wall generates electricity, and the building earned LEED Silver certification."
       ]
     },
     {
       "osm": "w103248058",
       "name": "FB - Faubourg Tower",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "University Advancement and the Equity Office are among the administrative units here.",
+        "Concordia acquired it in 1997; it was initially intended to be a hotel."
+      ]
     },
     {
       "osm": "w103248055",
@@ -97,13 +107,21 @@
       "osm": "w86068897",
       "name": "GM - Guy Metro Building",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Students can find Health Services and accessibility support in this administrative building.",
+        "Concordia bought it in 1998 after the Commerce faculty had used it since 1979."
+      ]
     },
     {
       "osm": "w979438074",
       "name": "LS - Concordia Learning Square",
       "category": "Teaching",
-      "wikipedia": null
+      "wikipedia": null,
+      "facts": [
+        "Eight large classrooms here can accommodate about 650 students.",
+        "It was installed in 2019 as classroom space during major renovations to the Hall Building."
+      ]
     },
     {
       "osm": "w103248049",
