@@ -4,6 +4,7 @@ import campus.adapters.SavedResultsController;
 import campus.adapters.SavedResultsPresenter;
 import campus.adapters.SavedResultsViewModel;
 import campus.domain.Campus;
+import campus.domain.CompletedRoundResult;
 import campus.domain.Landmark;
 import campus.domain.Round;
 import campus.infrastructure.FileRoundRepository;
@@ -16,6 +17,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.LongStream;
 
@@ -142,6 +144,67 @@ class SavedResultsInteractorTest {
         assertDoesNotThrow(failingMap::openCurrentMap);
         assertTrue(assertInstanceOf(SavedResultsViewModel.Status.class, presenter.viewModel())
                 .message().contains("map"));
+    }
+
+    @Test
+    void reportsHistoryReadFailure() {
+        var interactor = new SavedResultsInteractor(
+                session, new FailingRepository(), opened::add, presenter);
+
+        interactor.showHistory();
+
+        var status = assertInstanceOf(
+                SavedResultsViewModel.Status.class, presenter.viewModel());
+
+        assertEquals("Could not load history. Read failed", status.message());
+    }
+
+    @Test
+    void reportsSavedRoundReadFailure() {
+        var interactor = new SavedResultsInteractor(
+                session, new FailingRepository(), opened::add, presenter);
+
+        interactor.reopen(UUID.randomUUID());
+
+        var status = assertInstanceOf(
+                SavedResultsViewModel.Status.class, presenter.viewModel());
+
+        assertEquals("Could not read this saved round. Check the file and retry.",
+                status.message());
+    }
+
+    @Test
+    void reportsSavedMapReadFailure() {
+        var interactor = new SavedResultsInteractor(
+                session, new FailingRepository(), opened::add, presenter);
+
+        interactor.openSavedMap(UUID.randomUUID(), 1);
+
+        var status = assertInstanceOf(
+                SavedResultsViewModel.Status.class, presenter.viewModel());
+
+        assertEquals("Could not read this saved round. Check the file and retry.",
+                status.message());
+
+        assertTrue(opened.isEmpty());
+    }
+
+    private static class FailingRepository implements RoundRepository {
+
+        @Override
+        public void save(CompletedRoundResult result) throws IOException {
+            throw new IOException("Save failed");
+        }
+
+        @Override
+        public Optional<CompletedRoundResult> find(UUID id) throws IOException {
+            throw new IOException("Read failed");
+        }
+
+        @Override
+        public List<CompletedRoundResult> list() throws IOException {
+            throw new IOException("Read failed");
+        }
     }
 
     private Round start() {
