@@ -67,11 +67,7 @@ public final class StartExpeditionInteractor implements StartExpeditionInputBoun
             return;
         }
         if (daily) {
-            try {
-                session.startDaily(expedition, map.id(), today);
-            } catch (IOException exception) {
-                session.start(expedition);   // still playable; just not resumable after a restart
-            }
+            session.startDaily(expedition, map.id(), today);   // a failed save is retried at the next checkpoint
         } else {
             session.start(expedition);
         }

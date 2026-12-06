@@ -14,7 +14,6 @@ import java.util.Random;
 import static campus.domain.explore.ExpeditionTest.START;
 import static campus.domain.explore.ExpeditionTest.T0;
 import static campus.domain.explore.ExpeditionTest.at;
-import static campus.domain.explore.ExpeditionTest.square;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Invalid input and rarely reached branches of the Explore entities. */
@@ -41,17 +40,6 @@ class EntityEdgeCaseTest {
         return round;
     }
 
-    /** 100 m x 80 m: five tall buildings close together, so zones fit but no start is far enough away. */
-    private static CampusMap tinyCampus() {
-        List<Building> buildings = List.of(new Building(1, "A Hall", at(30, 40), 11),
-                new Building(2, "B Hall", at(50, 40), 11), new Building(3, "C Hall", at(70, 40), 11),
-                new Building(4, null, at(50, 15), 11), new Building(5, null, at(50, 65), 11));
-        OpenSpace ground = new OpenSpace(at(0, 0), at(100, 80), 1.5, List.of(square(30, 40, 4),
-                square(50, 40, 4), square(70, 40, 4), square(50, 15, 4), square(50, 65, 4)));
-        return new CampusMap("tiny", "Tiny campus", ZoneOffset.UTC, Map.of(), buildings,
-                List.of(new CampusLandmark(1, 1, "A Hall", "Teaching", null)), ground);
-    }
-
     @Test void aRoundRejectsAStartInABuildingATargetOutsideItsZoneAndAStartInsideIt() {
         CampusMap map = ExpeditionTest.campus();
         CampusLandmark target = map.landmarks().getFirst();
@@ -63,7 +51,7 @@ class EntityEdgeCaseTest {
     }
 
     @Test void aCampusTooSmallForAWalkCannotStartARoundOrAPractice() {
-        CampusMap map = tinyCampus();
+        CampusMap map = TestCampus.tiny();
         assertThrows(IllegalStateException.class, () -> Expedition.begin(map, new Random(1), T0));
         assertThrows(IllegalStateException.class, () -> Expedition.practice(map, new Random(1), T0));
     }
