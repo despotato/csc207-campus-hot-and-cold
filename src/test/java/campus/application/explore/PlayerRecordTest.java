@@ -1,8 +1,7 @@
-package campus.domain.explore;
+package campus.application.explore;
 
-import campus.application.explore.ExploreResponse;
-import campus.application.explore.SavedExpedition;
 import campus.domain.explore.Expedition.HintLevel;
+import campus.domain.explore.GeoPoint;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

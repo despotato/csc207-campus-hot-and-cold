@@ -1,6 +1,4 @@
-package campus.domain.explore;
-
-import campus.application.explore.SavedExpedition;
+package campus.application.explore;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
