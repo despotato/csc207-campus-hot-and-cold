@@ -1,7 +1,5 @@
 package campus.application.explore;
 
-import campus.domain.explore.PlayerRecord;
-
 public interface PlayerStatsOutputBoundary {
     void presentStats(PlayerRecord record);
 

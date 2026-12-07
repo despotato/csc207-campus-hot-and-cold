@@ -1,7 +1,6 @@
 package campus.application.explore;
 
 import campus.domain.explore.CampusMap;
-import campus.domain.explore.PlayerRecord;
 
 import java.io.IOException;
 import java.time.Clock;

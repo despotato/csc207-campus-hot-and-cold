@@ -5,7 +5,6 @@ import campus.domain.explore.CampusMap;
 import campus.domain.explore.Expedition;
 import campus.domain.explore.Expedition.HintLevel;
 import campus.domain.explore.GeoPoint;
-import campus.domain.explore.PlayerRecord;
 import campus.domain.explore.TestCampus;
 import org.junit.jupiter.api.Test;
 

@@ -1,7 +1,7 @@
 package campus.adapters.explore;
 
 import campus.application.explore.PlayerStatsOutputBoundary;
-import campus.domain.explore.PlayerRecord;
+import campus.application.explore.PlayerRecord;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
